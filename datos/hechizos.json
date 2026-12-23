@@ -7,7 +7,7 @@
   "clase": "curacion",
   "grado": 1,
   "coste_mana": 16,
-  "enfriamiento": 10,
+  "enfriamiento": 6,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -124,7 +124,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 16,
-  "enfriamiento": 14,
+  "enfriamiento": 8,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -146,7 +146,7 @@
   "clase": "curacion",
   "grado": 1,
   "coste_mana": 18,
-  "enfriamiento": 12,
+  "enfriamiento": 6,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -168,7 +168,7 @@
   "clase": "curacion",
   "grado": 1,
   "coste_mana": 20,
-  "enfriamiento": 14,
+  "enfriamiento": 8,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -191,7 +191,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 16,
-  "enfriamiento": 14,
+  "enfriamiento": 10,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -465,7 +465,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 20,
-  "enfriamiento": 18,
+  "enfriamiento": 5,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -693,7 +693,7 @@
   "clase": "ataque",
   "grado": 1,
   "coste_mana": 18,
-  "enfriamiento": 4,
+  "enfriamiento": 3,
   "circulo": "objetivo",
   "alcance": 24,
   "efecto": {
@@ -842,7 +842,7 @@
   "clase": "curacion",
   "grado": 1,
   "coste_mana": 20,
-  "enfriamiento": 14,
+  "enfriamiento": 12,
   "circulo": "objetivo",
   "alcance": 12,
   "efecto": {
@@ -885,7 +885,7 @@
   "clase": "curacion",
   "grado": 1,
   "coste_mana": 20,
-  "enfriamiento": 14,
+  "enfriamiento": 8,
   "circulo": "objetivo",
   "alcance": 16,
   "efecto": {
@@ -928,7 +928,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 15,
-  "enfriamiento": 15,
+  "enfriamiento": 10,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -979,7 +979,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 20,
-  "enfriamiento": 10,
+  "enfriamiento": 8,
   "circulo": "objetivo",
   "alcance": 16,
   "efecto": {
@@ -1091,7 +1091,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 14,
-  "enfriamiento": 6,
+  "enfriamiento": 3,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -1115,7 +1115,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 16,
-  "enfriamiento": 16,
+  "enfriamiento": 10,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -1381,7 +1381,7 @@
   "clase": "curacion",
   "grado": 1,
   "coste_mana": 22,
-  "enfriamiento": 16,
+  "enfriamiento": 10,
   "circulo": "objetivo",
   "alcance": 12,
   "efecto": {
@@ -1460,7 +1460,7 @@
   "clase": "ataque",
   "grado": 1,
   "coste_mana": 16,
-  "enfriamiento": 6,
+  "enfriamiento": 3,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -1484,7 +1484,7 @@
   "clase": "ataque",
   "grado": 1,
   "coste_mana": 20,
-  "enfriamiento": 8,
+  "enfriamiento": 3,
   "circulo": "objetivo",
   "alcance": 20,
   "efecto": {
@@ -1532,7 +1532,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 18,
-  "enfriamiento": 16,
+  "enfriamiento": 8,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
@@ -1609,7 +1609,7 @@
   "clase": "defensa",
   "grado": 1,
   "coste_mana": 14,
-  "enfriamiento": 14,
+  "enfriamiento": 4,
   "circulo": "pies",
   "alcance": 4,
   "efecto": {
