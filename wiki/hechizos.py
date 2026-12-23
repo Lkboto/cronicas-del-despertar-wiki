@@ -2,8 +2,8 @@
 from .base import *
 
 EFECTO = {'regeneration': 'Regeneración', 'resistance': 'Resistencia', 'slowness': 'Lentitud', 'absorption': 'Absorción', 'blindness': 'Ceguera', 'invisibility': 'Invisibilidad', 'speed': 'Velocidad', 'strength': 'Fuerza', 'fire_resistance': 'Resistencia al fuego', 'weakness': 'Debilidad',
-    'inamovible': 'Sin retroceso', 'inmovil': 'Inmóvil', 'manto_igneo': 'Manto ígneo', 'barrera_viento': 'Barrera de viento', 'poison': 'Veneno', 'wither': 'Wither'}
-SIN_NIVEL = ('inamovible', 'inmovil', 'manto_igneo', 'barrera_viento', 'invisibility', 'blindness', 'fire_resistance')
+    'inamovible': 'Sin retroceso', 'inmovil': 'Inmóvil', 'manto_igneo': 'Manto ígneo', 'water_breathing': 'Respiración acuática', 'barrera_viento': 'Barrera de viento', 'poison': 'Veneno', 'wither': 'Wither'}
+SIN_NIVEL = ('water_breathing', 'inamovible', 'inmovil', 'manto_igneo', 'barrera_viento', 'invisibility', 'blindness', 'fire_resistance')
 NODO = {}
 for a_ in ARBOLES:
     for n_ in a_['nodos']:
@@ -86,7 +86,7 @@ def detalle(f, h):
 NOTAS = {
     'brasa_vital': 'La Regeneración va poco a poco: lánzala antes de que te haga falta.',
     'aliento_llamas': 'Da a todo lo que haya en el cono a la vez. Rinde contra grupos pegados a ti.',
-    'estallido_brasas': 'No rompe ni quema bloques.', 'saeta_ignea': 'El ataque más barato de Fuego. Va recta, sin caída.',
+    'estallido_brasas': 'No rompe bloques, pero <a href="lanzar.html#terreno">prende fuego</a> donde cae.', 'saeta_ignea': 'El ataque más barato de Fuego. Va recta, sin caída.',
     'muro_llamas': 'Se levanta de través a donde miras y empuja hacia delante a quien lo cruza. Los proyectiles lo atraviesan.',
     'manto_igneo': 'Solo prende a quien te pega con la mano o con un arma, no a quien dispara. También te deja pisar lava 10 segundos.',
     'onda_calor': 'No hace daño: sirve para quitarte a los que te rodean.', 'llama_hogar': 'La hoguera se queda donde la pones. Si te vas del mundo deja de curar.',
@@ -95,7 +95,7 @@ NOTAS = {
     'lanza_solar': 'Las tres salen en menos de medio segundo. Contra un solo enemigo solo cuenta la primera, por la <a href="combate.html#varios-golpes-seguidos">protección entre golpes</a>.',
     'ocaso_carmesi': 'Los 40 tardan 6 segundos en caer y cubren un círculo de 24 bloques de lado a lado.',
     'esfera_agua': 'Contra Fuego hace la mitad más de daño, pero apaga lo que otro haya prendido.', 'geiser': 'El radio es de bloque y medio: apunta al enemigo, no al suelo de al lado.', 'latigo_agua': 'Si no hay nadie a 8 bloques, falla y pagas igual.',
-    'ola_marea': 'No hace daño. Aparta y te apaga.', 'burbuja_protectora': 'Son 4 corazones dorados.', 'velo_niebla': 'La nube te sigue. Solo eres invisible los 3 primeros segundos.',
+    'ola_marea': 'No hace daño. Aparta y te apaga.', 'burbuja_protectora': 'Son 4 corazones dorados y 10 segundos respirando bajo el agua.', 'velo_niebla': 'La nube te sigue. Solo eres invisible los 3 primeros segundos.',
     'purificar': 'Vale también para tu mascota domada. Es el único hechizo de grado I que quita cualquier efecto negativo.', 'lluvia_curativa': 'Alcanza a todos los jugadores que estén dentro.', 'agua_sanadora': 'Solo te cura a ti. Para otros, Purificar o Lluvia curativa.',
     'chorro_presion': 'Fuera del agua empuja más que Propulsión ígnea. Dentro, los 8 segundos de nado se renuevan cada vez.', 'prision_agua': 'Los sujeta en el centro. Buena antes de un hechizo de zona.', 'marea_vital': 'Cura a cualquier jugador cercano, no solo a tu grupo.',
     'colmillo_marea': 'Cada esfera sale hacia donde miras en ese momento. Contra un solo enemigo solo cuenta la primera, por la <a href="combate.html#varios-golpes-seguidos">protección entre golpes</a>.', 'diluvio_primordial': 'Medio segundo después de empezar, suelta también una onda de 20 de daño desde donde estás.',
@@ -104,8 +104,8 @@ NOTAS = {
     'abrazo_tierra': 'Sobre tierra o piedra natural cura 8 y la Regeneración dura 12 segundos. Los adoquines y las tablas no cuentan.', 'reposo_mineral': 'La cura instantánea más grande de grado I. Los 2 segundos quieto son lo que pagas.', 'santuario_piedra': 'La Resistencia desaparece 3 segundos después de salir.',
     'roca_flotante': 'La más barata de mantener. Sirve para construir más que para huir.', 'coraza_monte': 'Dura 12 segundos y tarda 35 en volver.', 'estalagmitas': 'Se para si el terreno cambia más de 6 bloques de altura.', 'lluvia_rocas': 'Levanta un poco a quien le da.', 'despertar_titan': 'Quien esté a menos de 8 bloques recibe las tres ondas, si no lo han empujado fuera.',
     'cuchilla_viento': 'La más rápida de grado I. Ponlos en fila.', 'rafaga': 'Empuja mucho más de lo que daña. Buena al borde de un barranco.', 'torbellino': 'Junta a los enemigos en un punto. Lánzalo antes que otro hechizo de zona.', 'repulsion': 'El empujón más fuerte de grado I, en todas direcciones.',
-    'barrera_viento': 'Devuelve flechas, bolas de fuego y proyectiles mágicos. No para golpes ni zonas.', 'velo_viento': 'La armadura y lo que llevas en la mano se siguen viendo, como con cualquier invisibilidad.', 'aliento_fresco': 'Los 30 de estamina dan para otro impulso.', 'soplo_restaurador': 'No te cura a ti. Hay que acertar a otro jugador o a tu mascota.',
-    'brisa_reparadora': 'La Regeneración de Minecraft no crece con tus estadísticas.', 'vuelo_viento': 'Vuela como en creativo: doble espacio para despegar, agacharte para bajar.', 'danza_cuchillas': 'De cerca pueden darle varias al mismo, pero solo cuenta una.', 'ojo_calma': 'Te sigue mientras te mueves.', 'ciclon': 'Los 6 segundos cuentan enteros si no salen del centro.', 'cielo_cortado': 'Cinco abanicos en un segundo. Puedes girar entre uno y otro.',
+    'barrera_viento': 'Devuelve flechas, bolas de fuego y proyectiles mágicos. No para golpes ni zonas. Si te metes en el agua, la aparta a tu alrededor.', 'velo_viento': 'La armadura y lo que llevas en la mano se siguen viendo, como con cualquier invisibilidad.', 'aliento_fresco': 'Los 30 de estamina dan para otro impulso.', 'soplo_restaurador': 'No te cura a ti. Hay que acertar a otro jugador o a tu mascota.',
+    'brisa_reparadora': 'La Regeneración de Minecraft no crece con tus estadísticas.', 'vuelo_viento': 'Vuela como en creativo: doble espacio para despegar, agacharte para bajar. Al correr en el aire te tumbas como con los élitros.', 'danza_cuchillas': 'De cerca pueden darle varias al mismo, pero solo cuenta una.', 'ojo_calma': 'Te sigue mientras te mueves. También aparta el agua.', 'ciclon': 'Los 6 segundos cuentan enteros si no salen del centro.', 'cielo_cortado': 'Cinco abanicos en un segundo. Puedes girar entre uno y otro.',
     'velo_vapor': 'Te sigue y te oculta los 8 segundos enteros.', 'caldera': 'El golpe instantáneo más fuerte antes de las definitivas.', 'rio_lava': 'No deja lava en el suelo.', 'erupcion': 'Primero la columna y luego las bombas, que caen al azar.', 'tornado_fuego': 'Se queda donde lo pones.', 'aliento_dragon': 'Más del doble de largo que Aliento de llamas.',
     'raices_atadura': 'No pueden andar ni saltar, pero sí disparar.', 'savia_vieja': 'La cura más grande del mod.', 'esquirlas_hielo': 'Cada una congela a dos enemigos como mucho.', 'invierno_subito': 'Alcanza todo a tu alrededor. Lentitud V casi no deja moverse.'}
 CIRCULO = {'mano': 'en la mano', 'pies': 'a tus pies', 'ambos': 'en la mano y a tus pies', 'objetivo': 'donde apuntas'}
@@ -264,7 +264,7 @@ def arbol(a):
                + cuadro(['Nodo', 'Qué da', 'Poder', 'Nivel', 'Reino', 'Antes'], filas, (2, 3, 4)) + '</div>', a['id'])
 
 
-DUDAS = {'Más daño': 'Foco e Intensidad en tu afinidad, y Calma en Espíritu', 'Subir más deprisa': 'Respirar, Hondura y Vacío en Meditación', 'Aguantar más': 'Fibra, Piel dura y Hueso de hierro en Cuerpo', 'Lanzar más veces': 'Canal y Ahorro en Meridianos, Fluidez en tu afinidad y Memoria en Espíritu', 'Moverte mejor': 'Segundo impulso y Salto en el aire en Cuerpo'}
+DUDAS = {'Más daño': 'Foco e Intensidad en tu afinidad, y Calma en Espíritu', 'Subir más deprisa': 'Respirar, Hondura y Vacío en Meditación', 'Aguantar más': 'Fibra, Piel dura y Hueso de hierro en Cuerpo', 'Lanzar más veces': 'Canal y Ahorro en Meridianos, Fluidez en tu afinidad y Memoria en Espíritu, que además da más hechizos por hueco', 'Moverte mejor': 'Segundo impulso y Salto en el aire en Cuerpo'}
 nn = sum(len(a['nodos']) for a in ARBOLES)
 pagina('arboles', 'Árboles de habilidades', f'Los {len(ARBOLES)} árboles con sus {nn} nodos: qué da cada uno, cuánto Poder cuesta y qué pide.', f'''
 {sec('Qué comprar primero', cuadro(['Si quieres', 'Empieza por'], list(DUDAS.items())) + P('Se compran con el <a href="poder.html">Poder</a> de cada árbol, meditando o en el Mundo Interior. No se pueden devolver. En los dibujos, los cuadros claros dan un hechizo.'))}
