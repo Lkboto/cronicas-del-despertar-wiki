@@ -89,3 +89,16 @@ footer ul{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;list-style:none;padding:1
  table,tbody,tr,th,td{display:block}thead{display:none}tr{padding:1rem 0;border-bottom:4px solid var(--tinta)}tr[hidden]{display:none}
  th,td{border:0;padding:0 0 .25rem}td.n{text-align:left}td[data-t]::before{content:attr(data-t) ": ";font-weight:700}tbody th{white-space:normal;font-size:1.8rem;padding-bottom:.5rem}
 }
+
+/* Árboles y recetas */
+.indice{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;list-style:none;padding:0;margin:2rem 0 0;font:400 1.6rem/1 Bloque,monospace}
+.pasos h2{font-size:clamp(2.1rem,3.4vw,2.8rem)}
+.ramas{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:clamp(1.25rem,3vw,3rem);align-items:start}
+.dibujo,.receta svg{display:block;width:100%;height:auto;shape-rendering:crispEdges;background:var(--suelo)}
+.dibujo path{fill:none;stroke:var(--tinta);stroke-width:.18}
+.dibujo rect{fill:var(--tinta)}
+.dibujo text{font:400 1.7px Bloque,monospace;fill:var(--suelo);text-anchor:middle}
+.receta{max-width:12rem}
+.receta rect{fill:none;stroke:var(--tinta);stroke-width:.06}
+.receta text{font:400 .8px Bloque,monospace;fill:var(--tinta);text-anchor:middle}
+@media(max-width:62rem){.ramas{grid-template-columns:1fr}.dibujo{max-width:20rem}}

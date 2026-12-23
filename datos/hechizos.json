@@ -41,6 +41,46 @@
   }
  },
  {
+  "id": "alas_fenix",
+  "nombre": "Alas de brasa",
+  "desc": "Vuelas envuelto en brasas. Gasta 6 de maná por segundo.",
+  "afinidad": "fuego",
+  "clase": "movilidad",
+  "grado": 2,
+  "coste_mana": 14,
+  "enfriamiento": 2,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "vuelo",
+   "coste_por_segundo": 6,
+   "velocidad": 0.06
+  }
+ },
+ {
+  "id": "aliento_dragon",
+  "nombre": "Aliento abrasador",
+  "desc": "Cono de 11 bloques: 13 de daño y fuego 8 s.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 3,
+  "coste_mana": 48,
+  "enfriamiento": 9,
+  "circulo": "mano",
+  "alcance": 11,
+  "efecto": {
+   "tipo": "cono",
+   "alcance": 11,
+   "angulo": 60,
+   "dano": 13,
+   "segundos_fuego": 8,
+   "empuje": 0.6
+  },
+  "fusion": "llama_abrasadora",
+  "color": "#FFD23C",
+  "coste_esencia": 20
+ },
+ {
   "id": "aliento_fresco",
   "nombre": "Aliento fresco",
   "desc": "Cura 5 y recupera 30 de estamina.",
@@ -166,6 +206,28 @@
   }
  },
  {
+  "id": "caldera",
+  "nombre": "Caldera",
+  "desc": "Estallido de vapor de radio 4,5: 15 de daño y lanza por los aires.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 3,
+  "coste_mana": 50,
+  "enfriamiento": 12,
+  "circulo": "objetivo",
+  "alcance": 26,
+  "efecto": {
+   "tipo": "explosion",
+   "radio": 4.5,
+   "dano": 15,
+   "elevar": 0.6,
+   "empuje": 0.6
+  },
+  "fusion": "vapor",
+  "color": "#D8E4EA",
+  "coste_esencia": 20
+ },
+ {
   "id": "cauterizar",
   "nombre": "Cauterizar",
   "desc": "Cura 6 al instante y quita veneno y marchitamiento.",
@@ -202,6 +264,173 @@
    "vertical": 0.35,
    "segundos_sin_caida": 3,
    "segundos_delfin": 8
+  }
+ },
+ {
+  "id": "ciclon",
+  "nombre": "Ciclón",
+  "desc": "Torbellino de radio 5 durante 6 s: 2,5 de daño cada medio segundo; atrae y levanta.",
+  "afinidad": "viento",
+  "clase": "ataque",
+  "grado": 3,
+  "coste_mana": 46,
+  "enfriamiento": 14,
+  "circulo": "objetivo",
+  "alcance": 28,
+  "efecto": {
+   "tipo": "zona",
+   "radio": 5,
+   "segundos": 6,
+   "cada_ticks": 10,
+   "dano_por_pulso": 2.5,
+   "atraer": 0.4,
+   "elevar": 0.22,
+   "estilo": "torbellino"
+  }
+ },
+ {
+  "id": "cielo_cortado",
+  "nombre": "Cielo cortado",
+  "desc": "Definitiva. Cinco abanicos de nueve cuchillas: 14 de daño cada cuchilla; lo atraviesan todo.",
+  "afinidad": "viento",
+  "clase": "ataque",
+  "grado": 6,
+  "coste_mana": 220,
+  "enfriamiento": 120,
+  "circulo": "ambos",
+  "alcance": 48,
+  "efecto": {
+   "tipo": "multiple",
+   "cada_ticks": 5,
+   "efectos": [
+    {
+     "tipo": "abanico",
+     "cantidad": 9,
+     "angulo": 90,
+     "velocidad": 2.6,
+     "dano": 14,
+     "atraviesa": 8,
+     "tamano": 2.2
+    },
+    {
+     "tipo": "abanico",
+     "cantidad": 9,
+     "angulo": 90,
+     "velocidad": 2.6,
+     "dano": 14,
+     "atraviesa": 8,
+     "tamano": 2.2
+    },
+    {
+     "tipo": "abanico",
+     "cantidad": 9,
+     "angulo": 90,
+     "velocidad": 2.6,
+     "dano": 14,
+     "atraviesa": 8,
+     "tamano": 2.2
+    },
+    {
+     "tipo": "abanico",
+     "cantidad": 9,
+     "angulo": 90,
+     "velocidad": 2.6,
+     "dano": 14,
+     "atraviesa": 8,
+     "tamano": 2.2
+    },
+    {
+     "tipo": "abanico",
+     "cantidad": 9,
+     "angulo": 90,
+     "velocidad": 2.6,
+     "dano": 14,
+     "atraviesa": 8,
+     "tamano": 2.2
+    }
+   ]
+  }
+ },
+ {
+  "id": "colmillo_marea",
+  "nombre": "Colmillos de marea",
+  "desc": "Cuatro esferas seguidas: 6 de daño y empujan.",
+  "afinidad": "agua",
+  "clase": "ataque",
+  "grado": 3,
+  "coste_mana": 42,
+  "enfriamiento": 9,
+  "circulo": "mano",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "multiple",
+   "cada_ticks": 3,
+   "efectos": [
+    {
+     "tipo": "proyectil",
+     "velocidad": 1.6,
+     "dano": 6,
+     "empuje": 0.8,
+     "apaga_fuego": true,
+     "tamano": 1.5
+    },
+    {
+     "tipo": "proyectil",
+     "velocidad": 1.6,
+     "dano": 6,
+     "empuje": 0.8,
+     "apaga_fuego": true,
+     "tamano": 1.5
+    },
+    {
+     "tipo": "proyectil",
+     "velocidad": 1.6,
+     "dano": 6,
+     "empuje": 0.8,
+     "apaga_fuego": true,
+     "tamano": 1.5
+    },
+    {
+     "tipo": "proyectil",
+     "velocidad": 1.6,
+     "dano": 6,
+     "empuje": 0.8,
+     "apaga_fuego": true,
+     "tamano": 1.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "coraza_monte",
+  "nombre": "Coraza del monte",
+  "desc": "Resistencia II, 12 de vida extra y sin retroceso durante 12 s.",
+  "afinidad": "tierra",
+  "clase": "defensa",
+  "grado": 2,
+  "coste_mana": 30,
+  "enfriamiento": 35,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "efectos": [
+    {
+     "efecto": "minecraft:resistance",
+     "segundos": 12,
+     "nivel": 2
+    },
+    {
+     "efecto": "minecraft:absorption",
+     "segundos": 12,
+     "nivel": 3
+    },
+    {
+     "efecto": "cronicas_despertar:inamovible",
+     "segundos": 12,
+     "nivel": 1
+    }
+   ]
   }
  },
  {
@@ -243,6 +472,151 @@
   }
  },
  {
+  "id": "danza_cuchillas",
+  "nombre": "Danza de cuchillas",
+  "desc": "Cinco cuchillas en abanico: 5 de daño; atraviesan a dos enemigos.",
+  "afinidad": "viento",
+  "clase": "ataque",
+  "grado": 2,
+  "coste_mana": 26,
+  "enfriamiento": 7,
+  "circulo": "mano",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "abanico",
+   "cantidad": 5,
+   "angulo": 50,
+   "velocidad": 2,
+   "dano": 5,
+   "atraviesa": 2
+  }
+ },
+ {
+  "id": "despertar_titan",
+  "nombre": "Despertar del titán",
+  "desc": "Definitiva. Tres ondas de 8, 14 y 20 bloques: 24 de daño cada una; después, Resistencia III y Fuerza II 20 s.",
+  "afinidad": "tierra",
+  "clase": "ataque",
+  "grado": 6,
+  "coste_mana": 220,
+  "enfriamiento": 120,
+  "circulo": "ambos",
+  "alcance": 20,
+  "efecto": {
+   "tipo": "multiple",
+   "cada_ticks": 12,
+   "efectos": [
+    {
+     "tipo": "onda",
+     "radio": 8,
+     "dano": 24,
+     "empuje": 0.8
+    },
+    {
+     "tipo": "onda",
+     "radio": 14,
+     "dano": 24,
+     "empuje": 1.2
+    },
+    {
+     "tipo": "onda",
+     "radio": 20,
+     "dano": 24,
+     "empuje": 1.6
+    },
+    {
+     "tipo": "propio",
+     "efectos": [
+      {
+       "efecto": "minecraft:resistance",
+       "segundos": 20,
+       "nivel": 3
+      },
+      {
+       "efecto": "minecraft:strength",
+       "segundos": 20,
+       "nivel": 2
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "diluvio_primordial",
+  "nombre": "Diluvio primordial",
+  "desc": "Definitiva. Diluvio de radio 10 durante 10 s: 4 de daño cada medio segundo; cura a tus aliados.",
+  "afinidad": "agua",
+  "clase": "ataque",
+  "grado": 6,
+  "coste_mana": 220,
+  "enfriamiento": 120,
+  "circulo": "ambos",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "multiple",
+   "cada_ticks": 10,
+   "efectos": [
+    {
+     "tipo": "zona",
+     "radio": 10,
+     "segundos": 10,
+     "cada_ticks": 10,
+     "dano_por_pulso": 4,
+     "atraer": 0.3,
+     "elevar": 0.1,
+     "estilo": "lluvia",
+     "aliados": {
+      "cura": 1
+     }
+    },
+    {
+     "tipo": "onda",
+     "radio": 14,
+     "dano": 20,
+     "empuje": 1.2
+    }
+   ]
+  }
+ },
+ {
+  "id": "erupcion",
+  "nombre": "Erupción",
+  "desc": "Columna de 10 de daño y 10 bombas de lava alrededor: 6 cada una.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 3,
+  "coste_mana": 55,
+  "enfriamiento": 15,
+  "circulo": "objetivo",
+  "alcance": 28,
+  "efecto": {
+   "tipo": "multiple",
+   "cada_ticks": 6,
+   "efectos": [
+    {
+     "tipo": "explosion",
+     "radio": 3,
+     "dano": 10,
+     "elevar": 0.6,
+     "columna": true
+    },
+    {
+     "tipo": "meteoros",
+     "cantidad": 10,
+     "radio": 6,
+     "cada_ticks": 3,
+     "dano": 6,
+     "radio_impacto": 1.8,
+     "segundos_fuego": 5
+    }
+   ]
+  },
+  "fusion": "lava",
+  "color": "#FF4A12",
+  "coste_esencia": 20
+ },
+ {
   "id": "esfera_agua",
   "nombre": "Esfera de agua",
   "desc": "Proyectil: 4 de daño, empuja y apaga el fuego.",
@@ -260,6 +634,50 @@
    "empuje": 0.8,
    "apaga_fuego": true,
    "tamano": 1.3
+  }
+ },
+ {
+  "id": "esquirlas_hielo",
+  "nombre": "Esquirlas de hielo",
+  "desc": "Seis esquirlas en abanico: 5 de daño y congelan 4 s.",
+  "afinidad": "agua",
+  "clase": "ataque",
+  "grado": 2,
+  "coste_mana": 28,
+  "enfriamiento": 7,
+  "circulo": "mano",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "abanico",
+   "cantidad": 6,
+   "angulo": 36,
+   "velocidad": 2.2,
+   "dano": 5,
+   "atraviesa": 1,
+   "segundos_hielo": 4
+  },
+  "fusion": "hielo",
+  "color": "#A8ECFF",
+  "coste_esencia": 10
+ },
+ {
+  "id": "estalagmitas",
+  "nombre": "Fila de estalagmitas",
+  "desc": "Púas que avanzan 12 bloques en línea: 7 de daño y levantan.",
+  "afinidad": "tierra",
+  "clase": "ataque",
+  "grado": 2,
+  "coste_mana": 30,
+  "enfriamiento": 9,
+  "circulo": "mano",
+  "alcance": 14,
+  "efecto": {
+   "tipo": "fila",
+   "largo": 12,
+   "cada_ticks": 2,
+   "dano": 7,
+   "radio": 1.4,
+   "elevar": 0.5
   }
  },
  {
@@ -295,9 +713,42 @@
    "tipo": "explosion",
    "radio": 1.5,
    "dano": 5,
-   "elevar": 1.1,
+   "elevar": 0.55,
    "columna": true
   }
+ },
+ {
+  "id": "invierno_subito",
+  "nombre": "Invierno súbito",
+  "desc": "Onda helada de 9 bloques: 11 de daño y casi paraliza 5 s.",
+  "afinidad": "viento",
+  "clase": "ataque",
+  "grado": 3,
+  "coste_mana": 52,
+  "enfriamiento": 18,
+  "circulo": "pies",
+  "alcance": 9,
+  "efecto": {
+   "tipo": "onda",
+   "radio": 9,
+   "dano": 11,
+   "empuje": 0.3,
+   "efectos": [
+    {
+     "efecto": "minecraft:slowness",
+     "segundos": 5,
+     "nivel": 5
+    },
+    {
+     "efecto": "minecraft:weakness",
+     "segundos": 5,
+     "nivel": 2
+    }
+   ]
+  },
+  "fusion": "hielo",
+  "color": "#A8ECFF",
+  "coste_esencia": 20
  },
  {
   "id": "lanza_piedra",
@@ -317,6 +768,48 @@
    "dano": 7,
    "empuje": 0.6,
    "tamano": 1.4
+  }
+ },
+ {
+  "id": "lanza_solar",
+  "nombre": "Lanza ígnea triple",
+  "desc": "Tres lanzas seguidas: 8 de daño y fuego 5 s. Cada una atraviesa a un enemigo.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 3,
+  "coste_mana": 45,
+  "enfriamiento": 8,
+  "circulo": "mano",
+  "alcance": 40,
+  "efecto": {
+   "tipo": "multiple",
+   "cada_ticks": 4,
+   "efectos": [
+    {
+     "tipo": "proyectil",
+     "velocidad": 2.2,
+     "dano": 8,
+     "segundos_fuego": 5,
+     "tamano": 1.4,
+     "atraviesa": 1
+    },
+    {
+     "tipo": "proyectil",
+     "velocidad": 2.2,
+     "dano": 8,
+     "segundos_fuego": 5,
+     "tamano": 1.4,
+     "atraviesa": 1
+    },
+    {
+     "tipo": "proyectil",
+     "velocidad": 2.2,
+     "dano": 8,
+     "segundos_fuego": 5,
+     "tamano": 1.4,
+     "atraviesa": 1
+    }
+   ]
   }
  },
  {
@@ -359,6 +852,27 @@
   }
  },
  {
+  "id": "lluvia_ascuas",
+  "nombre": "Lluvia de ascuas",
+  "desc": "8 ascuas caen en un radio de 4 bloques: 4 de daño cada una y fuego 3 s.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 2,
+  "coste_mana": 30,
+  "enfriamiento": 10,
+  "circulo": "objetivo",
+  "alcance": 26,
+  "efecto": {
+   "tipo": "meteoros",
+   "cantidad": 8,
+   "radio": 4,
+   "cada_ticks": 4,
+   "dano": 4,
+   "radio_impacto": 1.6,
+   "segundos_fuego": 3
+  }
+ },
+ {
   "id": "lluvia_curativa",
   "nombre": "Lluvia curativa",
   "desc": "Lluvia de 4 bloques durante 8 s que cura poco a poco a los jugadores dentro.",
@@ -378,6 +892,27 @@
     "cura": 1
    },
    "estilo": "lluvia"
+  }
+ },
+ {
+  "id": "lluvia_rocas",
+  "nombre": "Lluvia de rocas",
+  "desc": "9 rocas en un radio de 5 bloques: 9 de daño cada una.",
+  "afinidad": "tierra",
+  "clase": "ataque",
+  "grado": 3,
+  "coste_mana": 48,
+  "enfriamiento": 14,
+  "circulo": "objetivo",
+  "alcance": 30,
+  "efecto": {
+   "tipo": "meteoros",
+   "cantidad": 9,
+   "radio": 5,
+   "cada_ticks": 5,
+   "dano": 9,
+   "radio_impacto": 2,
+   "elevar": 0.25
   }
  },
  {
@@ -402,6 +937,30 @@
     {
      "efecto": "minecraft:fire_resistance",
      "segundos": 10,
+     "nivel": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "marea_vital",
+  "nombre": "Marea vital",
+  "desc": "Cura 8 a ti y a tus aliados a 6 bloques, y da Regeneración 5 s.",
+  "afinidad": "agua",
+  "clase": "curacion",
+  "grado": 2,
+  "coste_mana": 35,
+  "enfriamiento": 18,
+  "circulo": "pies",
+  "alcance": 6,
+  "efecto": {
+   "tipo": "propio",
+   "curar": 8,
+   "radio_aliados": 6,
+   "efectos": [
+    {
+     "efecto": "minecraft:regeneration",
+     "segundos": 5,
      "nivel": 1
     }
    ]
@@ -449,6 +1008,55 @@
    "ancho": 3,
    "alto": 3,
    "segundos": 10
+  }
+ },
+ {
+  "id": "ocaso_carmesi",
+  "nombre": "Ocaso carmesí",
+  "desc": "Definitiva. 40 meteoros en un radio de 12 bloques: 16 de daño cada uno.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 6,
+  "coste_mana": 220,
+  "enfriamiento": 120,
+  "circulo": "ambos",
+  "alcance": 48,
+  "efecto": {
+   "tipo": "meteoros",
+   "cantidad": 40,
+   "radio": 12,
+   "cada_ticks": 3,
+   "dano": 16,
+   "radio_impacto": 3.5,
+   "segundos_fuego": 8
+  }
+ },
+ {
+  "id": "ojo_calma",
+  "nombre": "Ojo de la calma",
+  "desc": "Remolino de radio 5 a tu alrededor durante 7 s: aparta a los enemigos y desvía flechas.",
+  "afinidad": "viento",
+  "clase": "defensa",
+  "grado": 2,
+  "coste_mana": 28,
+  "enfriamiento": 25,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "zona",
+   "en_lanzador": true,
+   "radio": 5,
+   "segundos": 7,
+   "cada_ticks": 5,
+   "empuje": 0.5,
+   "estilo": "torbellino",
+   "efectos_lanzador": [
+    {
+     "efecto": "cronicas_despertar:barrera_viento",
+     "segundos": 7,
+     "nivel": 1
+    }
+   ]
   }
  },
  {
@@ -527,6 +1135,34 @@
   }
  },
  {
+  "id": "prision_agua",
+  "nombre": "Prisión de agua",
+  "desc": "Atrapa 5 s a los enemigos en un radio de 2,5 bloques: 1 de daño cada medio segundo.",
+  "afinidad": "agua",
+  "clase": "ataque",
+  "grado": 2,
+  "coste_mana": 28,
+  "enfriamiento": 12,
+  "circulo": "objetivo",
+  "alcance": 22,
+  "efecto": {
+   "tipo": "zona",
+   "radio": 2.5,
+   "segundos": 5,
+   "cada_ticks": 10,
+   "dano_por_pulso": 1,
+   "atraer": 0.35,
+   "efectos_enemigos": [
+    {
+     "efecto": "minecraft:slowness",
+     "segundos": 1,
+     "nivel": 4
+    }
+   ],
+   "estilo": "lluvia"
+  }
+ },
+ {
   "id": "propulsion_ignea",
   "nombre": "Propulsión ígnea",
   "desc": "Cada pulsación te lanza hacia donde miras con una estela de fuego; sin daño de caída mientras dura.",
@@ -559,7 +1195,7 @@
    "tipo": "explosion",
    "radio": 1.5,
    "dano": 5,
-   "elevar": 0.9,
+   "elevar": 0.55,
    "columna": true
   }
  },
@@ -602,6 +1238,36 @@
   }
  },
  {
+  "id": "raices_atadura",
+  "nombre": "Raíces de atadura",
+  "desc": "Inmoviliza 6 s a los enemigos en un radio de 4 bloques: 1,5 de daño por segundo.",
+  "afinidad": "tierra",
+  "clase": "ataque",
+  "grado": 2,
+  "coste_mana": 30,
+  "enfriamiento": 12,
+  "circulo": "objetivo",
+  "alcance": 22,
+  "efecto": {
+   "tipo": "zona",
+   "radio": 4,
+   "segundos": 6,
+   "cada_ticks": 20,
+   "dano_por_pulso": 1.5,
+   "efectos_enemigos": [
+    {
+     "efecto": "cronicas_despertar:inmovil",
+     "segundos": 1.5,
+     "nivel": 1
+    }
+   ],
+   "estilo": "santuario"
+  },
+  "fusion": "madera",
+  "color": "#7BCB4A",
+  "coste_esencia": 10
+ },
+ {
   "id": "reposo_mineral",
   "nombre": "Reposo mineral",
   "desc": "Cura 10, pero te deja inmóvil 2 s.",
@@ -640,6 +1306,29 @@
    "radio": 5,
    "empuje": 1.8
   }
+ },
+ {
+  "id": "rio_lava",
+  "nombre": "Río de lava",
+  "desc": "Lava que avanza 14 bloques: 8 de daño y fuego 6 s.",
+  "afinidad": "tierra",
+  "clase": "ataque",
+  "grado": 2,
+  "coste_mana": 34,
+  "enfriamiento": 11,
+  "circulo": "mano",
+  "alcance": 14,
+  "efecto": {
+   "tipo": "fila",
+   "largo": 14,
+   "cada_ticks": 2,
+   "dano": 8,
+   "radio": 1.5,
+   "segundos_fuego": 6
+  },
+  "fusion": "lava",
+  "color": "#FF4A12",
+  "coste_esencia": 10
  },
  {
   "id": "roca_flotante",
@@ -709,6 +1398,38 @@
   }
  },
  {
+  "id": "savia_vieja",
+  "nombre": "Savia vieja",
+  "desc": "Cura 14 a los aliados a 8 bloques y da Regeneración II 10 s.",
+  "afinidad": "agua",
+  "clase": "curacion",
+  "grado": 3,
+  "coste_mana": 60,
+  "enfriamiento": 40,
+  "circulo": "pies",
+  "alcance": 8,
+  "efecto": {
+   "tipo": "propio",
+   "curar": 14,
+   "radio_aliados": 8,
+   "efectos": [
+    {
+     "efecto": "minecraft:regeneration",
+     "segundos": 10,
+     "nivel": 2
+    },
+    {
+     "efecto": "minecraft:absorption",
+     "segundos": 20,
+     "nivel": 2
+    }
+   ]
+  },
+  "fusion": "madera",
+  "color": "#7BCB4A",
+  "coste_esencia": 20
+ },
+ {
   "id": "soplo_restaurador",
   "nombre": "Soplo restaurador",
   "desc": "Proyectil de aire que cura 6 al jugador que toca.",
@@ -773,6 +1494,32 @@
   }
  },
  {
+  "id": "tornado_fuego",
+  "nombre": "Tornado de fuego",
+  "desc": "Torbellino en llamas de radio 4 durante 5 s: 2 de daño cada medio segundo.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 2,
+  "coste_mana": 36,
+  "enfriamiento": 12,
+  "circulo": "objetivo",
+  "alcance": 24,
+  "efecto": {
+   "tipo": "zona",
+   "radio": 4,
+   "segundos": 5,
+   "cada_ticks": 10,
+   "dano_por_pulso": 2,
+   "segundos_fuego": 4,
+   "atraer": 0.35,
+   "elevar": 0.15,
+   "estilo": "torbellino"
+  },
+  "fusion": "llama_abrasadora",
+  "color": "#FFD23C",
+  "coste_esencia": 10
+ },
+ {
   "id": "velo_niebla",
   "nombre": "Velo de niebla",
   "desc": "Nube de 4 bloques durante 8 s: ciega a los mobs dentro y te vuelve invisible 3 s.",
@@ -805,6 +1552,49 @@
    ],
    "estilo": "niebla"
   }
+ },
+ {
+  "id": "velo_vapor",
+  "nombre": "Velo de vapor",
+  "desc": "Niebla ardiente de radio 6: te oculta 8 s, ciega y quema a los enemigos.",
+  "afinidad": "agua",
+  "clase": "defensa",
+  "grado": 2,
+  "coste_mana": 30,
+  "enfriamiento": 20,
+  "circulo": "pies",
+  "alcance": 6,
+  "efecto": {
+   "tipo": "zona",
+   "en_lanzador": true,
+   "radio": 6,
+   "segundos": 8,
+   "cada_ticks": 20,
+   "dano_por_pulso": 1.5,
+   "efectos_enemigos": [
+    {
+     "efecto": "minecraft:blindness",
+     "segundos": 2,
+     "nivel": 1
+    },
+    {
+     "efecto": "minecraft:slowness",
+     "segundos": 2,
+     "nivel": 2
+    }
+   ],
+   "efectos_lanzador": [
+    {
+     "efecto": "minecraft:invisibility",
+     "segundos": 8,
+     "nivel": 1
+    }
+   ],
+   "estilo": "niebla"
+  },
+  "fusion": "vapor",
+  "color": "#D8E4EA",
+  "coste_esencia": 10
  },
  {
   "id": "velo_viento",

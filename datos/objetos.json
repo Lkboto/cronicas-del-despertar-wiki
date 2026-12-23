@@ -1,0 +1,509 @@
+{
+ "nombres": {
+  "nucleo_e": "Núcleo de rango E",
+  "nucleo_e.desc": "Medita con él en el inventario para absorber su energía.",
+  "nucleo_d": "Núcleo de rango D",
+  "nucleo_d.desc": "Medita con él en el inventario para absorber su energía.",
+  "nucleo_c": "Núcleo de rango C",
+  "nucleo_c.desc": "Medita con él en el inventario para absorber su energía.",
+  "nucleo_b": "Núcleo de rango B",
+  "nucleo_b.desc": "Medita con él en el inventario para absorber su energía.",
+  "nucleo_a": "Núcleo de rango A",
+  "nucleo_a.desc": "Medita con él en el inventario para absorber su energía.",
+  "nucleo_s": "Núcleo de rango S",
+  "nucleo_s.desc": "Medita con él en el inventario para absorber su energía.",
+  "amatista_tallada": "Amatista tallada",
+  "amatista_tallada.desc": "Base de las piedras rúnicas. Úsala en un altar de runas con un catalizador en la otra mano.",
+  "runa_fehu": "Piedra rúnica: Fehu, la riqueza",
+  "runa_fehu.desc": "Al matar, 35 % de que caiga una unidad más de algo. Se graba en un altar de runas.",
+  "runa_uruz": "Piedra rúnica: Uruz, la fuerza",
+  "runa_uruz.desc": "+20 % de daño y más empuje. Se graba en un altar de runas.",
+  "runa_kenaz": "Piedra rúnica: Kenaz, la antorcha",
+  "runa_kenaz.desc": "Prende fuego 4 s al golpear. Se graba en un altar de runas.",
+  "runa_raidho": "Piedra rúnica: Raidho, el viaje",
+  "runa_raidho.desc": "En la armadura: +10 % de velocidad. Se graba en un altar de runas.",
+  "runa_isa": "Piedra rúnica: Isa, el hielo",
+  "runa_isa.desc": "Ralentiza 3 s al golpear. Se graba en un altar de runas.",
+  "runa_algiz": "Piedra rúnica: Algiz, la protección",
+  "runa_algiz.desc": "En la armadura: 8 % menos de daño por pieza. Se graba en un altar de runas.",
+  "runa_sowilo": "Piedra rúnica: Sowilo, el sol",
+  "runa_sowilo.desc": "+40 % de daño a no muertos. Se graba en un altar de runas.",
+  "runa_tiwaz": "Piedra rúnica: Tiwaz, la victoria",
+  "runa_tiwaz.desc": "+15 % de daño a jefes y jugadores. Se graba en un altar de runas.",
+  "cristal_mana": "Cristal de maná",
+  "cristal_mana.desc": "Se carga meditando. Úsalo para recuperar el maná que guarda.",
+  "incienso": "Incienso",
+  "incienso.desc": "Úsalo antes de meditar: +50 % al multiplicador durante 5 minutos.",
+  "cojin_runico": "Cojín rúnico",
+  "cojin_runico.desc": "Llévalo encima al meditar: +25 % al multiplicador.",
+  "grimorio_fuego": "Grimorio de Fuego",
+  "grimorio_fuego.desc": "Medita con él en la mano secundaria para estudiarlo. Si ya tienes esta afinidad, la potencia un 10 %.",
+  "grimorio_agua": "Grimorio de Agua",
+  "grimorio_agua.desc": "Medita con él en la mano secundaria para estudiarlo. Si ya tienes esta afinidad, la potencia un 10 %.",
+  "grimorio_tierra": "Grimorio de Tierra",
+  "grimorio_tierra.desc": "Medita con él en la mano secundaria para estudiarlo. Si ya tienes esta afinidad, la potencia un 10 %.",
+  "grimorio_viento": "Grimorio de Viento",
+  "grimorio_viento.desc": "Medita con él en la mano secundaria para estudiarlo. Si ya tienes esta afinidad, la potencia un 10 %.",
+  "fragmento_ascension": "Fragmento de Ascensión",
+  "fragmento_ascension.desc": "Lo sueltan los jefes. Hace falta para el ritual de Ascensión y las últimas rupturas.",
+  "piedra_renacer": "Piedra del Renacer",
+  "piedra_renacer.desc": "Vuelve a tirar tu despertar: afinidad, eco y talento. No se puede deshacer.",
+  "llave_brecha": "Llave de Brecha",
+  "llave_brecha.desc": "Abre una Brecha de tu rango donde estés.",
+  "huevo_elemental_fuego": "Huevo de Ascua errante",
+  "huevo_elemental_agua": "Huevo de Ondina de charca",
+  "huevo_elemental_tierra": "Huevo de Peñasco vivo",
+  "huevo_elemental_viento": "Huevo de Silbo",
+  "huevo_coloso_brasa": "Huevo de Coloso de la Fragua",
+  "huevo_dama_marea": "Huevo de Dama de la Marea"
+ },
+ "bloques": {
+  "tierra_conjurada": "Tierra conjurada",
+  "roca_conjurada": "Roca conjurada",
+  "altar_runas": "Altar de runas"
+ },
+ "runas": {
+  "fehu": "Fehu, la riqueza",
+  "uruz": "Uruz, la fuerza",
+  "kenaz": "Kenaz, la antorcha",
+  "raidho": "Raidho, el viaje",
+  "isa": "Isa, el hielo",
+  "algiz": "Algiz, la protección",
+  "sowilo": "Sowilo, el sol",
+  "tiwaz": "Tiwaz, la victoria"
+ },
+ "encantamientos": {
+  "conducto_mana": "Conducto de maná",
+  "eco_hechizo": "Eco de hechizo",
+  "absorcion_vital": "Absorción vital"
+ },
+ "inscripciones": {
+  "fehu": {
+   "catalizador": "minecraft:gold_ingot",
+   "resultado": "cronicas_despertar:runa_fehu",
+   "mana": 40
+  },
+  "kenaz": {
+   "catalizador": "minecraft:blaze_powder",
+   "resultado": "cronicas_despertar:runa_kenaz",
+   "mana": 40
+  },
+  "tiwaz": {
+   "catalizador": "minecraft:iron_ingot",
+   "resultado": "cronicas_despertar:runa_tiwaz",
+   "mana": 40
+  },
+  "algiz": {
+   "catalizador": "minecraft:turtle_scute",
+   "resultado": "cronicas_despertar:runa_algiz",
+   "mana": 40
+  },
+  "isa": {
+   "catalizador": "minecraft:snowball",
+   "resultado": "cronicas_despertar:runa_isa",
+   "mana": 40
+  },
+  "uruz": {
+   "catalizador": "minecraft:leather",
+   "resultado": "cronicas_despertar:runa_uruz",
+   "mana": 40
+  },
+  "raidho": {
+   "catalizador": "minecraft:feather",
+   "resultado": "cronicas_despertar:runa_raidho",
+   "mana": 40
+  },
+  "sowilo": {
+   "catalizador": "minecraft:glowstone_dust",
+   "resultado": "cronicas_despertar:runa_sowilo",
+   "mana": 40
+  }
+ },
+ "recetas": {
+  "llave_brecha": {
+   "pattern": [
+    " n ",
+    "nan",
+    " n "
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_e",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:llave_brecha",
+    "count": 1
+   }
+  },
+  "nucleo_c": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_d",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_c",
+    "count": 1
+   }
+  },
+  "altar_runas": {
+   "pattern": [
+    "aba",
+    " o ",
+    "ooo"
+   ],
+   "key": {
+    "a": "cronicas_despertar:amatista_tallada",
+    "b": "minecraft:book",
+    "o": "minecraft:deepslate_tiles"
+   },
+   "result": {
+    "id": "cronicas_despertar:altar_runas",
+    "count": 1
+   }
+  },
+  "cristal_mana": {
+   "pattern": [
+    " a ",
+    "ala",
+    " a "
+   ],
+   "key": {
+    "a": "cronicas_despertar:amatista_tallada",
+    "l": "minecraft:lapis_block"
+   },
+   "result": {
+    "id": "cronicas_despertar:cristal_mana",
+    "count": 1
+   }
+  },
+  "amatista_tallada": {
+   "pattern": [
+    "aa",
+    "aa"
+   ],
+   "key": {
+    "a": "minecraft:amethyst_shard"
+   },
+   "result": {
+    "id": "cronicas_despertar:amatista_tallada",
+    "count": 1
+   }
+  },
+  "nucleo_d": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_e",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_d",
+    "count": 1
+   }
+  },
+  "cojin_runico": {
+   "pattern": [
+    "lal",
+    "www"
+   ],
+   "key": {
+    "l": "minecraft:leather",
+    "a": "cronicas_despertar:amatista_tallada",
+    "w": "#minecraft:wool"
+   },
+   "result": {
+    "id": "cronicas_despertar:cojin_runico",
+    "count": 1
+   }
+  },
+  "nucleo_b": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_c",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_b",
+    "count": 1
+   }
+  },
+  "nucleo_s": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_a",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_s",
+    "count": 1
+   }
+  },
+  "incienso": {
+   "pattern": [
+    "h",
+    "c",
+    "l"
+   ],
+   "key": {
+    "h": "minecraft:honeycomb",
+    "c": "minecraft:charcoal",
+    "l": "#minecraft:small_flowers"
+   },
+   "result": {
+    "id": "cronicas_despertar:incienso",
+    "count": 2
+   }
+  },
+  "nucleo_a": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_b",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_a",
+    "count": 1
+   }
+  }
+ },
+ "tratos": {
+  "1": [
+   {
+    "wants": {
+     "id": "minecraft:amethyst_shard",
+     "count": 12
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 1
+    },
+    "max_uses": 16,
+    "xp": 2,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 3
+    },
+    "gives": {
+     "id": "cronicas_despertar:incienso",
+     "count": 2
+    },
+    "max_uses": 12,
+    "xp": 1,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "minecraft:lapis_lazuli",
+     "count": 16
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 1
+    },
+    "max_uses": 16,
+    "xp": 2,
+    "reputation_discount": 0.05
+   }
+  ],
+  "2": [
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 6
+    },
+    "gives": {
+     "id": "cronicas_despertar:amatista_tallada",
+     "count": 1
+    },
+    "max_uses": 12,
+    "xp": 5,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "cronicas_despertar:nucleo_e",
+     "count": 2
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 3
+    },
+    "max_uses": 16,
+    "xp": 10,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "minecraft:book",
+     "count": 5
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 1
+    },
+    "max_uses": 12,
+    "xp": 10,
+    "reputation_discount": 0.05
+   }
+  ],
+  "3": [
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 14
+    },
+    "gives": {
+     "id": "cronicas_despertar:cristal_mana",
+     "count": 1
+    },
+    "max_uses": 4,
+    "xp": 10,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 9
+    },
+    "gives": {
+     "id": "cronicas_despertar:cojin_runico",
+     "count": 1
+    },
+    "max_uses": 4,
+    "xp": 10,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "cronicas_despertar:nucleo_d",
+     "count": 1
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 5
+    },
+    "max_uses": 12,
+    "xp": 20,
+    "reputation_discount": 0.05
+   }
+  ],
+  "4": [
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 18
+    },
+    "gives": {
+     "id": "cronicas_despertar:runa_algiz",
+     "count": 1
+    },
+    "max_uses": 3,
+    "xp": 15,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 18
+    },
+    "gives": {
+     "id": "cronicas_despertar:runa_uruz",
+     "count": 1
+    },
+    "max_uses": 3,
+    "xp": 15,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 18
+    },
+    "gives": {
+     "id": "cronicas_despertar:runa_raidho",
+     "count": 1
+    },
+    "max_uses": 3,
+    "xp": 15,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "cronicas_despertar:nucleo_c",
+     "count": 1
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 14
+    },
+    "max_uses": 12,
+    "xp": 30,
+    "reputation_discount": 0.05
+   }
+  ],
+  "5": [
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 48
+    },
+    "gives": {
+     "id": "cronicas_despertar:llave_brecha",
+     "count": 1
+    },
+    "max_uses": 3,
+    "xp": 30,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 30
+    },
+    "gives": {
+     "id": "cronicas_despertar:runa_kenaz",
+     "count": 1
+    },
+    "max_uses": 3,
+    "xp": 30,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "minecraft:emerald",
+     "count": 30
+    },
+    "gives": {
+     "id": "cronicas_despertar:runa_isa",
+     "count": 1
+    },
+    "max_uses": 3,
+    "xp": 30,
+    "reputation_discount": 0.05
+   }
+  ]
+ }
+}

@@ -6,7 +6,7 @@ Aquí solo está la wiki. El código del mod no es público y todavía no hay de
 
 ## Cambiar la wiki
 
-- Los hechizos salen de `datos/hechizos.json`.
+- Los datos (`datos/*.json`: hechizos, árboles, objetos y textos) se sacan del mod con una herramienta suya. No se editan a mano.
 - Los textos y las páginas están en `generar.py`; el aspecto, en `recursos/estilo.css`.
 - Después de un cambio, ejecuta `python generar.py` (Python 3.12 o posterior, sin instalar nada) y sube los `.html` que genera.
 

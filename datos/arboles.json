@@ -1,0 +1,1398 @@
+[
+ {
+  "id": "fuego",
+  "nombre": "Fuego",
+  "orden": 0,
+  "afinidad": "fuego",
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "foco",
+    "nombre": "Foco",
+    "x": 0,
+    "y": 0,
+    "coste": 20,
+    "nivel": 1,
+    "reino": 1,
+    "requiere": [],
+    "ascension": null,
+    "da": "+10 % de daño mágico de Fuego"
+   },
+   {
+    "id": "fluidez",
+    "nombre": "Fluidez",
+    "x": -1,
+    "y": 1,
+    "coste": 40,
+    "nivel": 4,
+    "reino": 1,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Fuego"
+   },
+   {
+    "id": "segundo",
+    "nombre": "Segundo grado",
+    "x": 1,
+    "y": 1,
+    "coste": 60,
+    "nivel": 8,
+    "reino": 2,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "hechizo": "lluvia_ascuas"
+   },
+   {
+    "id": "segundo_b",
+    "nombre": "Segundo grado, otra vía",
+    "x": -2,
+    "y": 2,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [
+     "fluidez"
+    ],
+    "ascension": null,
+    "hechizo": "alas_fenix"
+   },
+   {
+    "id": "ardor",
+    "nombre": "Intensidad",
+    "x": 0,
+    "y": 2,
+    "coste": 90,
+    "nivel": 14,
+    "reino": 2,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "da": "+15 % de daño mágico de Fuego"
+   },
+   {
+    "id": "presteza",
+    "nombre": "Presteza",
+    "x": 2,
+    "y": 2,
+    "coste": 100,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "segundo"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Fuego"
+   },
+   {
+    "id": "tercero",
+    "nombre": "Tercer grado",
+    "x": 1,
+    "y": 3,
+    "coste": 180,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "ardor",
+     "segundo"
+    ],
+    "ascension": null,
+    "hechizo": "lanza_solar"
+   },
+   {
+    "id": "dominio",
+    "nombre": "Dominio",
+    "x": -1,
+    "y": 3,
+    "coste": 220,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "ardor"
+    ],
+    "ascension": null,
+    "da": "+25 % de daño mágico de Fuego"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 4,
+    "coste": 400,
+    "nivel": 40,
+    "reino": 4,
+    "requiere": [
+     "dominio"
+    ],
+    "ascension": 1,
+    "da": "+30 % de daño mágico de Fuego"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 4,
+    "coste": 600,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Fuego"
+   },
+   {
+    "id": "definitiva",
+    "nombre": "Definitiva",
+    "x": 0,
+    "y": 5,
+    "coste": 1200,
+    "nivel": 70,
+    "reino": 6,
+    "requiere": [
+     "tercero",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "ocaso_carmesi"
+   }
+  ]
+ },
+ {
+  "id": "agua",
+  "nombre": "Agua",
+  "orden": 1,
+  "afinidad": "agua",
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "foco",
+    "nombre": "Foco",
+    "x": 0,
+    "y": 0,
+    "coste": 20,
+    "nivel": 1,
+    "reino": 1,
+    "requiere": [],
+    "ascension": null,
+    "da": "+10 % de daño mágico de Agua"
+   },
+   {
+    "id": "fluidez",
+    "nombre": "Fluidez",
+    "x": -1,
+    "y": 1,
+    "coste": 40,
+    "nivel": 4,
+    "reino": 1,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Agua"
+   },
+   {
+    "id": "segundo",
+    "nombre": "Segundo grado",
+    "x": 1,
+    "y": 1,
+    "coste": 60,
+    "nivel": 8,
+    "reino": 2,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "hechizo": "prision_agua"
+   },
+   {
+    "id": "segundo_b",
+    "nombre": "Segundo grado, otra vía",
+    "x": -2,
+    "y": 2,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [
+     "fluidez"
+    ],
+    "ascension": null,
+    "hechizo": "marea_vital"
+   },
+   {
+    "id": "ardor",
+    "nombre": "Intensidad",
+    "x": 0,
+    "y": 2,
+    "coste": 90,
+    "nivel": 14,
+    "reino": 2,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "da": "+15 % de daño mágico de Agua"
+   },
+   {
+    "id": "presteza",
+    "nombre": "Presteza",
+    "x": 2,
+    "y": 2,
+    "coste": 100,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "segundo"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Agua"
+   },
+   {
+    "id": "tercero",
+    "nombre": "Tercer grado",
+    "x": 1,
+    "y": 3,
+    "coste": 180,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "ardor",
+     "segundo"
+    ],
+    "ascension": null,
+    "hechizo": "colmillo_marea"
+   },
+   {
+    "id": "dominio",
+    "nombre": "Dominio",
+    "x": -1,
+    "y": 3,
+    "coste": 220,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "ardor"
+    ],
+    "ascension": null,
+    "da": "+25 % de daño mágico de Agua"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 4,
+    "coste": 400,
+    "nivel": 40,
+    "reino": 4,
+    "requiere": [
+     "dominio"
+    ],
+    "ascension": 1,
+    "da": "+30 % de daño mágico de Agua"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 4,
+    "coste": 600,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Agua"
+   },
+   {
+    "id": "definitiva",
+    "nombre": "Definitiva",
+    "x": 0,
+    "y": 5,
+    "coste": 1200,
+    "nivel": 70,
+    "reino": 6,
+    "requiere": [
+     "tercero",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "diluvio_primordial"
+   }
+  ]
+ },
+ {
+  "id": "tierra",
+  "nombre": "Tierra",
+  "orden": 2,
+  "afinidad": "tierra",
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "foco",
+    "nombre": "Foco",
+    "x": 0,
+    "y": 0,
+    "coste": 20,
+    "nivel": 1,
+    "reino": 1,
+    "requiere": [],
+    "ascension": null,
+    "da": "+10 % de daño mágico de Tierra"
+   },
+   {
+    "id": "fluidez",
+    "nombre": "Fluidez",
+    "x": -1,
+    "y": 1,
+    "coste": 40,
+    "nivel": 4,
+    "reino": 1,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Tierra"
+   },
+   {
+    "id": "segundo",
+    "nombre": "Segundo grado",
+    "x": 1,
+    "y": 1,
+    "coste": 60,
+    "nivel": 8,
+    "reino": 2,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "hechizo": "estalagmitas"
+   },
+   {
+    "id": "segundo_b",
+    "nombre": "Segundo grado, otra vía",
+    "x": -2,
+    "y": 2,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [
+     "fluidez"
+    ],
+    "ascension": null,
+    "hechizo": "coraza_monte"
+   },
+   {
+    "id": "ardor",
+    "nombre": "Intensidad",
+    "x": 0,
+    "y": 2,
+    "coste": 90,
+    "nivel": 14,
+    "reino": 2,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "da": "+15 % de daño mágico de Tierra"
+   },
+   {
+    "id": "presteza",
+    "nombre": "Presteza",
+    "x": 2,
+    "y": 2,
+    "coste": 100,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "segundo"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Tierra"
+   },
+   {
+    "id": "tercero",
+    "nombre": "Tercer grado",
+    "x": 1,
+    "y": 3,
+    "coste": 180,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "ardor",
+     "segundo"
+    ],
+    "ascension": null,
+    "hechizo": "lluvia_rocas"
+   },
+   {
+    "id": "dominio",
+    "nombre": "Dominio",
+    "x": -1,
+    "y": 3,
+    "coste": 220,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "ardor"
+    ],
+    "ascension": null,
+    "da": "+25 % de daño mágico de Tierra"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 4,
+    "coste": 400,
+    "nivel": 40,
+    "reino": 4,
+    "requiere": [
+     "dominio"
+    ],
+    "ascension": 1,
+    "da": "+30 % de daño mágico de Tierra"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 4,
+    "coste": 600,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Tierra"
+   },
+   {
+    "id": "definitiva",
+    "nombre": "Definitiva",
+    "x": 0,
+    "y": 5,
+    "coste": 1200,
+    "nivel": 70,
+    "reino": 6,
+    "requiere": [
+     "tercero",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "despertar_titan"
+   }
+  ]
+ },
+ {
+  "id": "viento",
+  "nombre": "Viento",
+  "orden": 3,
+  "afinidad": "viento",
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "foco",
+    "nombre": "Foco",
+    "x": 0,
+    "y": 0,
+    "coste": 20,
+    "nivel": 1,
+    "reino": 1,
+    "requiere": [],
+    "ascension": null,
+    "da": "+10 % de daño mágico de Viento"
+   },
+   {
+    "id": "fluidez",
+    "nombre": "Fluidez",
+    "x": -1,
+    "y": 1,
+    "coste": 40,
+    "nivel": 4,
+    "reino": 1,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Viento"
+   },
+   {
+    "id": "segundo",
+    "nombre": "Segundo grado",
+    "x": 1,
+    "y": 1,
+    "coste": 60,
+    "nivel": 8,
+    "reino": 2,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "hechizo": "danza_cuchillas"
+   },
+   {
+    "id": "segundo_b",
+    "nombre": "Segundo grado, otra vía",
+    "x": -2,
+    "y": 2,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [
+     "fluidez"
+    ],
+    "ascension": null,
+    "hechizo": "ojo_calma"
+   },
+   {
+    "id": "ardor",
+    "nombre": "Intensidad",
+    "x": 0,
+    "y": 2,
+    "coste": 90,
+    "nivel": 14,
+    "reino": 2,
+    "requiere": [
+     "foco"
+    ],
+    "ascension": null,
+    "da": "+15 % de daño mágico de Viento"
+   },
+   {
+    "id": "presteza",
+    "nombre": "Presteza",
+    "x": 2,
+    "y": 2,
+    "coste": 100,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "segundo"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Viento"
+   },
+   {
+    "id": "tercero",
+    "nombre": "Tercer grado",
+    "x": 1,
+    "y": 3,
+    "coste": 180,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "ardor",
+     "segundo"
+    ],
+    "ascension": null,
+    "hechizo": "ciclon"
+   },
+   {
+    "id": "dominio",
+    "nombre": "Dominio",
+    "x": -1,
+    "y": 3,
+    "coste": 220,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "ardor"
+    ],
+    "ascension": null,
+    "da": "+25 % de daño mágico de Viento"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 4,
+    "coste": 400,
+    "nivel": 40,
+    "reino": 4,
+    "requiere": [
+     "dominio"
+    ],
+    "ascension": 1,
+    "da": "+30 % de daño mágico de Viento"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 4,
+    "coste": 600,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Viento"
+   },
+   {
+    "id": "definitiva",
+    "nombre": "Definitiva",
+    "x": 0,
+    "y": 5,
+    "coste": 1200,
+    "nivel": 70,
+    "reino": 6,
+    "requiere": [
+     "tercero",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "cielo_cortado"
+   }
+  ]
+ },
+ {
+  "id": "vapor",
+  "nombre": "Vapor",
+  "orden": 4,
+  "afinidad": null,
+  "fusion": [
+   "fuego",
+   "agua"
+  ],
+  "nodos": [
+   {
+    "id": "union",
+    "nombre": "Unión",
+    "x": 0,
+    "y": 0,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [],
+    "ascension": null,
+    "hechizo": "velo_vapor"
+   },
+   {
+    "id": "armonia",
+    "nombre": "Armonía",
+    "x": -1,
+    "y": 1,
+    "coste": 120,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "+12 % de daño mágico"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Culmen",
+    "x": 1,
+    "y": 1,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "hechizo": "caldera"
+   }
+  ]
+ },
+ {
+  "id": "lava",
+  "nombre": "Lava",
+  "orden": 5,
+  "afinidad": null,
+  "fusion": [
+   "fuego",
+   "tierra"
+  ],
+  "nodos": [
+   {
+    "id": "union",
+    "nombre": "Unión",
+    "x": 0,
+    "y": 0,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [],
+    "ascension": null,
+    "hechizo": "rio_lava"
+   },
+   {
+    "id": "armonia",
+    "nombre": "Armonía",
+    "x": -1,
+    "y": 1,
+    "coste": 120,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "+12 % de daño mágico"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Culmen",
+    "x": 1,
+    "y": 1,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "hechizo": "erupcion"
+   }
+  ]
+ },
+ {
+  "id": "llama_abrasadora",
+  "nombre": "Llama abrasadora",
+  "orden": 6,
+  "afinidad": null,
+  "fusion": [
+   "fuego",
+   "viento"
+  ],
+  "nodos": [
+   {
+    "id": "union",
+    "nombre": "Unión",
+    "x": 0,
+    "y": 0,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [],
+    "ascension": null,
+    "hechizo": "tornado_fuego"
+   },
+   {
+    "id": "armonia",
+    "nombre": "Armonía",
+    "x": -1,
+    "y": 1,
+    "coste": 120,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "+12 % de daño mágico"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Culmen",
+    "x": 1,
+    "y": 1,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "hechizo": "aliento_dragon"
+   }
+  ]
+ },
+ {
+  "id": "madera",
+  "nombre": "Madera",
+  "orden": 7,
+  "afinidad": null,
+  "fusion": [
+   "agua",
+   "tierra"
+  ],
+  "nodos": [
+   {
+    "id": "union",
+    "nombre": "Unión",
+    "x": 0,
+    "y": 0,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [],
+    "ascension": null,
+    "hechizo": "raices_atadura"
+   },
+   {
+    "id": "armonia",
+    "nombre": "Armonía",
+    "x": -1,
+    "y": 1,
+    "coste": 120,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "+12 % de daño mágico"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Culmen",
+    "x": 1,
+    "y": 1,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "hechizo": "savia_vieja"
+   }
+  ]
+ },
+ {
+  "id": "hielo",
+  "nombre": "Hielo",
+  "orden": 8,
+  "afinidad": null,
+  "fusion": [
+   "agua",
+   "viento"
+  ],
+  "nodos": [
+   {
+    "id": "union",
+    "nombre": "Unión",
+    "x": 0,
+    "y": 0,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [],
+    "ascension": null,
+    "hechizo": "esquirlas_hielo"
+   },
+   {
+    "id": "armonia",
+    "nombre": "Armonía",
+    "x": -1,
+    "y": 1,
+    "coste": 120,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "+12 % de daño mágico"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Culmen",
+    "x": 1,
+    "y": 1,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "hechizo": "invierno_subito"
+   }
+  ]
+ },
+ {
+  "id": "cuerpo",
+  "nombre": "Cuerpo",
+  "orden": 9,
+  "afinidad": null,
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "fibra",
+    "nombre": "Fibra",
+    "x": 0,
+    "y": 0,
+    "coste": 20,
+    "nivel": 1,
+    "reino": 1,
+    "requiere": [],
+    "ascension": null,
+    "da": "+4 de vida máxima"
+   },
+   {
+    "id": "zancada",
+    "nombre": "Zancada",
+    "x": -1,
+    "y": 1,
+    "coste": 40,
+    "nivel": 5,
+    "reino": 1,
+    "requiere": [
+     "fibra"
+    ],
+    "ascension": null,
+    "da": "+6 % de velocidad"
+   },
+   {
+    "id": "impulso",
+    "nombre": "Segundo impulso",
+    "x": 1,
+    "y": 1,
+    "coste": 50,
+    "nivel": 6,
+    "reino": 1,
+    "requiere": [
+     "fibra"
+    ],
+    "ascension": null,
+    "da": "+1 cargas de impulso"
+   },
+   {
+    "id": "salto",
+    "nombre": "Salto en el aire",
+    "x": 2,
+    "y": 2,
+    "coste": 90,
+    "nivel": 10,
+    "reino": 2,
+    "requiere": [
+     "impulso"
+    ],
+    "ascension": null,
+    "da": "+1 saltos en el aire"
+   },
+   {
+    "id": "piel",
+    "nombre": "Piel dura",
+    "x": -2,
+    "y": 2,
+    "coste": 90,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [
+     "zancada"
+    ],
+    "ascension": null,
+    "da": "+4 de armadura"
+   },
+   {
+    "id": "pulmon",
+    "nombre": "Pulmón",
+    "x": 0,
+    "y": 2,
+    "coste": 80,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [
+     "fibra"
+    ],
+    "ascension": null,
+    "da": "+50 de estamina máxima"
+   },
+   {
+    "id": "salto_2",
+    "nombre": "Otro salto en el aire",
+    "x": 2,
+    "y": 3,
+    "coste": 200,
+    "nivel": 25,
+    "reino": 3,
+    "requiere": [
+     "salto"
+    ],
+    "ascension": null,
+    "da": "+1 saltos en el aire"
+   },
+   {
+    "id": "hueso",
+    "nombre": "Hueso de hierro",
+    "x": -1,
+    "y": 3,
+    "coste": 220,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "piel"
+    ],
+    "ascension": null,
+    "da": "+10 de vida máxima"
+   },
+   {
+    "id": "centinela",
+    "nombre": "Centinela del cuerpo",
+    "x": 0,
+    "y": 4,
+    "coste": 260,
+    "nivel": 30,
+    "reino": 3,
+    "requiere": [
+     "hueso"
+    ],
+    "ascension": null,
+    "da": "−50 % de daño recibido meditando"
+   }
+  ]
+ },
+ {
+  "id": "espiritu",
+  "nombre": "Espíritu",
+  "orden": 10,
+  "afinidad": null,
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "calma",
+    "nombre": "Calma",
+    "x": 0,
+    "y": 0,
+    "coste": 20,
+    "nivel": 1,
+    "reino": 1,
+    "requiere": [],
+    "ascension": null,
+    "da": "+6 % de daño mágico"
+   },
+   {
+    "id": "voz",
+    "nombre": "Voz que cura",
+    "x": -1,
+    "y": 1,
+    "coste": 45,
+    "nivel": 6,
+    "reino": 1,
+    "requiere": [
+     "calma"
+    ],
+    "ascension": null,
+    "da": "+15 % de curación"
+   },
+   {
+    "id": "memoria",
+    "nombre": "Memoria",
+    "x": 1,
+    "y": 1,
+    "coste": 120,
+    "nivel": 10,
+    "reino": 2,
+    "requiere": [
+     "calma"
+    ],
+    "ascension": null,
+    "da": "+1 hechizos por hueco"
+   },
+   {
+    "id": "mente",
+    "nombre": "Mente ágil",
+    "x": 0,
+    "y": 2,
+    "coste": 100,
+    "nivel": 14,
+    "reino": 2,
+    "requiere": [
+     "calma"
+    ],
+    "ascension": null,
+    "da": "−8 % de enfriamiento"
+   },
+   {
+    "id": "memoria_2",
+    "nombre": "Memoria honda",
+    "x": 1,
+    "y": 3,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "memoria"
+    ],
+    "ascension": null,
+    "da": "+1 hechizos por hueco"
+   },
+   {
+    "id": "memoria_3",
+    "nombre": "Memoria perfecta",
+    "x": 1,
+    "y": 4,
+    "coste": 600,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "memoria_2"
+    ],
+    "ascension": null,
+    "da": "+1 hechizos por hueco"
+   },
+   {
+    "id": "sabio",
+    "nombre": "Sabio",
+    "x": -1,
+    "y": 3,
+    "coste": 240,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "mente"
+    ],
+    "ascension": null,
+    "da": "+50 % de velocidad de estudio"
+   }
+  ]
+ },
+ {
+  "id": "meridianos",
+  "nombre": "Meridianos",
+  "orden": 11,
+  "afinidad": null,
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "canal",
+    "nombre": "Canal",
+    "x": 0,
+    "y": 0,
+    "coste": 20,
+    "nivel": 1,
+    "reino": 1,
+    "requiere": [],
+    "ascension": null,
+    "da": "+25 de maná máximo"
+   },
+   {
+    "id": "pulso",
+    "nombre": "Pulso",
+    "x": -1,
+    "y": 1,
+    "coste": 45,
+    "nivel": 5,
+    "reino": 1,
+    "requiere": [
+     "canal"
+    ],
+    "ascension": null,
+    "da": "+15 % de regeneración"
+   },
+   {
+    "id": "ahorro",
+    "nombre": "Ahorro",
+    "x": 1,
+    "y": 1,
+    "coste": 60,
+    "nivel": 8,
+    "reino": 1,
+    "requiere": [
+     "canal"
+    ],
+    "ascension": null,
+    "da": "−6 % de coste de maná"
+   },
+   {
+    "id": "canal_2",
+    "nombre": "Canal ancho",
+    "x": 0,
+    "y": 2,
+    "coste": 100,
+    "nivel": 14,
+    "reino": 2,
+    "requiere": [
+     "canal"
+    ],
+    "ascension": null,
+    "da": "+60 de maná máximo"
+   },
+   {
+    "id": "viajero",
+    "nombre": "Viajero",
+    "x": 2,
+    "y": 2,
+    "coste": 110,
+    "nivel": 15,
+    "reino": 2,
+    "requiere": [
+     "ahorro"
+    ],
+    "ascension": null,
+    "da": "−25 % de coste del Viaje del Viento"
+   },
+   {
+    "id": "canal_3",
+    "nombre": "Canal maestro",
+    "x": 0,
+    "y": 3,
+    "coste": 260,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "canal_2"
+    ],
+    "ascension": null,
+    "da": "+150 de maná máximo"
+   },
+   {
+    "id": "esencia",
+    "nombre": "Pozo de esencia",
+    "x": -1,
+    "y": 3,
+    "coste": 200,
+    "nivel": 25,
+    "reino": 3,
+    "requiere": [
+     "pulso"
+    ],
+    "ascension": null,
+    "da": "+50 de esencia máxima"
+   }
+  ]
+ },
+ {
+  "id": "meditacion",
+  "nombre": "Meditación",
+  "orden": 12,
+  "afinidad": null,
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "respirar",
+    "nombre": "Respirar",
+    "x": 0,
+    "y": 0,
+    "coste": 15,
+    "nivel": 1,
+    "reino": 1,
+    "requiere": [],
+    "ascension": null,
+    "da": "+15 % de Poder y experiencia al meditar"
+   },
+   {
+    "id": "silencio",
+    "nombre": "Silencio",
+    "x": -1,
+    "y": 1,
+    "coste": 40,
+    "nivel": 5,
+    "reino": 1,
+    "requiere": [
+     "respirar"
+    ],
+    "ascension": null,
+    "da": "+15 % de regeneración"
+   },
+   {
+    "id": "guardia",
+    "nombre": "Guardia quieta",
+    "x": 1,
+    "y": 1,
+    "coste": 60,
+    "nivel": 8,
+    "reino": 1,
+    "requiere": [
+     "respirar"
+    ],
+    "ascension": null,
+    "da": "−30 % de daño recibido meditando"
+   },
+   {
+    "id": "hondura",
+    "nombre": "Hondura",
+    "x": 0,
+    "y": 2,
+    "coste": 120,
+    "nivel": 15,
+    "reino": 2,
+    "requiere": [
+     "silencio"
+    ],
+    "ascension": null,
+    "da": "+25 % de Poder y experiencia al meditar"
+   },
+   {
+    "id": "vacio",
+    "nombre": "Vacío",
+    "x": 0,
+    "y": 3,
+    "coste": 280,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "hondura"
+    ],
+    "ascension": null,
+    "da": "+40 % de Poder y experiencia al meditar"
+   }
+  ]
+ },
+ {
+  "id": "ojos",
+  "nombre": "Ojos",
+  "orden": 13,
+  "afinidad": null,
+  "fusion": [],
+  "nodos": [
+   {
+    "id": "parpado",
+    "nombre": "Párpado",
+    "x": 0,
+    "y": 0,
+    "coste": 60,
+    "nivel": 10,
+    "reino": 3,
+    "requiere": [],
+    "ascension": null,
+    "da": "−15 % de gasto del ojo"
+   },
+   {
+    "id": "iris",
+    "nombre": "Iris",
+    "x": -1,
+    "y": 1,
+    "coste": 140,
+    "nivel": 25,
+    "reino": 3,
+    "requiere": [
+     "parpado"
+    ],
+    "ascension": null,
+    "da": "−20 % de gasto del ojo"
+   },
+   {
+    "id": "pupila",
+    "nombre": "Pupila",
+    "x": 1,
+    "y": 1,
+    "coste": 200,
+    "nivel": 30,
+    "reino": 3,
+    "requiere": [
+     "parpado"
+    ],
+    "ascension": null,
+    "da": "+10 % de daño mágico"
+   },
+   {
+    "id": "mirada",
+    "nombre": "Mirada",
+    "x": 0,
+    "y": 2,
+    "coste": 400,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "iris",
+     "pupila"
+    ],
+    "ascension": null,
+    "da": "−25 % de gasto del ojo"
+   }
+  ]
+ }
+]
