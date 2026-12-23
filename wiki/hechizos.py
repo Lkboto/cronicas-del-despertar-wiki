@@ -204,13 +204,14 @@ INTRO = {
     'agua': ('Mueve a los enemigos: los atrae, los lanza al aire o los aparta. Es la que más cura de más formas.', 'Pega menos que Fuego y Tierra en grado I. Flojea contra Tierra.'),
     'tierra': ('Aguanta. Levanta muros y cúpulas que se deshacen solos y golpea lento y fuerte.', 'Casi todo es lento o de corto alcance. Flojea contra Viento.'),
     'viento': ('Aparta, desvía proyectiles y desaparece. Tiene el único vuelo libre de grado I.', 'Hace poco daño hasta el grado II. Flojea contra Fuego.')}
+DON = {'fuego': 'inmune a las llamas', 'agua': 'nadas un 60 % más rápido', 'tierra': 'corres y saltas más sobre suelo natural', 'viento': 'corres y saltas más'}
 for a in AF:
     suyos = sorted((h for h in HECHIZOS if h['afinidad'] == a and not h.get('fusion')), key=lambda h: (h['grado'], h['nombre']))
     porclase = [(cn, [h for h in suyos if h['clase'] == c]) for c, cn in CLASES.items()]
     resumen = cuadro(['Hechizo', 'Clase', 'Grado', 'Maná', 'Espera', 'Qué hace'], [(f'<a href="#{h["id"]}">{e(h["nombre"])}</a>', CLASES[h['clase']], ROMANO[h['grado']], num(h['coste_mana']), num(h['enfriamiento'], 1) + ' s', e(h['desc'])) for _, hs in porclase for h in hs], (3, 4))
     fus = [f'<a href="fusiones.html#{f}">{n}</a> (con {AF[y if x == a else x]})' for f, (n, x, y) in FUSIONES.items() if a in (x, y)]
     pagina(a, AF[a], f'Los 14 hechizos de {AF[a]}, con daño, zona, duración, coste, enfriamiento y cómo conseguir cada uno.',
-           f'{ficha([("Vence a", af(VENCE[a])), ("Pierde contra", af(VENCIDA[a])), ("Fusiones", ", ".join(fus)), ("Árbol", f"<a href={chr(34)}arboles.html#{a}{chr(34)}>11 nodos</a>")])}<p>{INTRO[a][1]}</p>'
+           f'{ficha([("Vence a", af(VENCE[a])), ("Pierde contra", af(VENCIDA[a])), ("Siempre activo", DON[a]), ("Fusiones", ", ".join(fus)), ("Árbol", f"<a href={chr(34)}arboles.html#{a}{chr(34)}>11 nodos</a>")])}<p>{INTRO[a][1]}</p>'
            + sec('De un vistazo', resumen) + ''.join(sec(cn, (LEER if i == 0 else '') + ''.join(ficha_h(h) for h in hs), ancla(cn)) for i, (cn, hs) in enumerate(porclase)),
            entrada=INTRO[a][0], clase=a, subs=[('De un vistazo', 'de-un-vistazo')] + [(h['nombre'], h['id']) for _, hs in porclase for h in hs])
 for h in HECHIZOS:

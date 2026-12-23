@@ -147,6 +147,10 @@ pagina('poder', 'Poder y dominio', 'Qué es el Poder, cómo se gana en cada árb
 
 # --- Afinidades ---
 pagina('afinidades', 'Afinidades', 'Cómo se consiguen la segunda y la tercera afinidad, qué parte del árbol abre cada una y qué fusiones dan.', f'''
+{sec('Lo que te da cada una', P('Es tuyo desde que descifras la runa, siempre y sin gastar maná. Una afinidad al 60 % da el 60 %.') + cuadro(['Afinidad', 'Siempre activo'], [
+    (af('fuego'), 'Las llamas no te hacen daño y la lava, la mitad'), (af('agua'), 'Nadas un 60 % más rápido'),
+    (af('tierra'), 'Corres un 20 % más y saltas más alto mientras pisas tierra, césped, arena, grava o piedra natural'), (af('viento'), 'Corres un 20 % más y saltas más alto en cualquier suelo')])
+    + P('Viento y Tierra se suman si tienes las dos.'), 'dones')}
 {sec('Las cuatro', cuadro(['Afinidad', 'Se mueve con', 'Vence a', 'Pierde contra', 'Su estilo'], [(af(a), hech(m), af(VENCE[a]), af(VENCIDA[a]), t) for a, m, t in [
     ('fuego', 'propulsion_ignea', 'Quema. Casi todos sus ataques dejan ardiendo.'), ('agua', 'chorro_presion', 'Mueve al rival y cura de más formas.'), ('tierra', 'roca_flotante', 'Aguanta. Muros, cúpula y la cura instantánea más grande de grado I.'), ('viento', 'vuelo_viento', 'Controla. Aparta, desvía proyectiles y vuela libre.')]]))}
 {sec('Conseguir otra', def_([
