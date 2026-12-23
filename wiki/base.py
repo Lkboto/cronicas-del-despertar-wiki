@@ -1,5 +1,5 @@
 """Datos del mod, piezas de HTML y montaje de las páginas."""
-import json, math, pathlib, re, unicodedata
+import hashlib, json, math, pathlib, re, unicodedata
 from html import escape as e, unescape
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -127,9 +127,25 @@ def _indice(actual):
     return s
 
 
+# La versión cambia con el contenido: así el navegador no usa una copia vieja.
+ver = lambda f: hashlib.md5((RAIZ / 'recursos' / f).read_bytes()).hexdigest()[:8]
+
+
 def montar():
     orden_ = [r for _, rs in GRUPOS for r in rs]
     busca = []
+    for r in orden_:
+        p = PAGINAS[r]
+        if r != 'index':
+            busca.append((p['nombre'], f'{r}.html', 'Página', p['desc']))
+            for i_, t, c in re.findall(r'<section id="([^"]+)"[^>]*><h2>(.*?)</h2>(.*?)(?=<section|$)', p['cuerpo'], re.S):
+                busca.append((texto(t), f'{r}.html#{i_}', p['nombre'], texto(c)[:260]))
+    busca = [x for x in EXTRA] + busca
+    vistos, limpio = set(), []
+    for x in busca:
+        if (x[0], x[1]) not in vistos:
+            vistos.add((x[0], x[1])); limpio.append(x)
+    (RAIZ / 'recursos/indice.js').write_text('window.INDICE=' + json.dumps(limpio, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     for r in ['index'] + orden_:
         p = PAGINAS[r]
         i = orden_.index(r) if r in orden_ else -1
@@ -147,10 +163,10 @@ def montar():
 <title>{e(tit)}</title>
 <meta name="description" content="{e(p["desc"])}">
 <link rel="icon" href="recursos/icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="recursos/estilo.css">
+<link rel="stylesheet" href="recursos/estilo.css?v={ver("estilo.css")}">
 <script>document.documentElement.classList.add("js")</script>
-<script src="recursos/indice.js" defer></script>
-<script src="recursos/wiki.js" defer></script>
+<script src="recursos/indice.js?v={ver("indice.js")}" defer></script>
+<script src="recursos/wiki.js?v={ver("wiki.js")}" defer></script>
 </head>
 <body class="{p["clase"]}">
 <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -167,16 +183,6 @@ def montar():
 </body>
 </html>
 ''', encoding='utf-8')
-        if r != 'index':
-            busca.append((p['nombre'], f'{r}.html', 'Página', p['desc']))
-            for i_, t, c in re.findall(r'<section id="([^"]+)"[^>]*><h2>(.*?)</h2>(.*?)(?=<section|$)', p['cuerpo'], re.S):
-                busca.append((texto(t), f'{r}.html#{i_}', p['nombre'], texto(c)[:260]))
-    busca = [x for x in EXTRA] + busca
-    vistos, limpio = set(), []
-    for x in busca:
-        if (x[0], x[1]) not in vistos:
-            vistos.add((x[0], x[1])); limpio.append(x)
-    (RAIZ / 'recursos/indice.js').write_text('window.INDICE=' + json.dumps(limpio, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     # Direcciones de la wiki anterior
     for vieja, nueva in {'guia': 'index', 'progresion': 'reinos', 'mundo': 'lugares', 'ojos-y-movimiento': 'moverse'}.items():
         (RAIZ / f'{vieja}.html').write_text(f'<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Página movida</title><meta http-equiv="refresh" content="0;url={nueva}.html"><link rel="canonical" href="{nueva}.html"><p>Esta página está ahora en <a href="{nueva}.html">{nueva}</a>.</p></html>\n', encoding='utf-8')
