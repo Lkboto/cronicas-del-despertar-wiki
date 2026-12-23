@@ -1,0 +1,853 @@
+[
+ {
+  "id": "abrazo_tierra",
+  "nombre": "Abrazo de la tierra",
+  "desc": "Cura 4 y Regeneración I 6 s; el doble si pisas piedra o tierra natural.",
+  "afinidad": "tierra",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 16,
+  "enfriamiento": 10,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "curar": 4,
+   "efectos": [
+    {
+     "efecto": "minecraft:regeneration",
+     "segundos": 6,
+     "nivel": 1
+    }
+   ],
+   "bonus_sobre_tierra": 2
+  }
+ },
+ {
+  "id": "agua_sanadora",
+  "nombre": "Agua sanadora",
+  "desc": "Cura 6 al instante y apaga tu fuego.",
+  "afinidad": "agua",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 16,
+  "enfriamiento": 8,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "curar": 6,
+   "apagar_fuego": true
+  }
+ },
+ {
+  "id": "aliento_fresco",
+  "nombre": "Aliento fresco",
+  "desc": "Cura 5 y recupera 30 de estamina.",
+  "afinidad": "viento",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 14,
+  "enfriamiento": 8,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "curar": 5,
+   "estamina": 30
+  }
+ },
+ {
+  "id": "aliento_llamas",
+  "nombre": "Aliento de llamas",
+  "desc": "Cono de 5 bloques: 3 de daño y fuego 4 s a todo lo que alcanza.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 15,
+  "enfriamiento": 3,
+  "circulo": "mano",
+  "alcance": 8,
+  "efecto": {
+   "tipo": "cono",
+   "alcance": 5,
+   "angulo": 50,
+   "dano": 3,
+   "segundos_fuego": 4
+  }
+ },
+ {
+  "id": "barrera_viento",
+  "nombre": "Barrera de viento",
+  "desc": "Durante 8 s desvía los proyectiles que van a darte.",
+  "afinidad": "viento",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 16,
+  "enfriamiento": 14,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "efectos": [
+    {
+     "efecto": "cronicas_despertar:barrera_viento",
+     "segundos": 8,
+     "nivel": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "brasa_vital",
+  "nombre": "Brasa vital",
+  "desc": "Regeneración II durante 6 s.",
+  "afinidad": "fuego",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 18,
+  "enfriamiento": 12,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "efectos": [
+    {
+     "efecto": "minecraft:regeneration",
+     "segundos": 6,
+     "nivel": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "brisa_reparadora",
+  "nombre": "Brisa reparadora",
+  "desc": "Regeneración I durante 8 s a los jugadores a 5 bloques, tú incluido.",
+  "afinidad": "viento",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 20,
+  "enfriamiento": 14,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "efectos": [
+    {
+     "efecto": "minecraft:regeneration",
+     "segundos": 8,
+     "nivel": 1
+    }
+   ],
+   "radio_aliados": 5
+  }
+ },
+ {
+  "id": "burbuja_protectora",
+  "nombre": "Burbuja protectora",
+  "desc": "Escudo que absorbe hasta 8 de daño durante 10 s (Absorción II).",
+  "afinidad": "agua",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 16,
+  "enfriamiento": 14,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "efectos": [
+    {
+     "efecto": "minecraft:absorption",
+     "segundos": 10,
+     "nivel": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "cauterizar",
+  "nombre": "Cauterizar",
+  "desc": "Cura 6 al instante y quita veneno y marchitamiento.",
+  "afinidad": "fuego",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 16,
+  "enfriamiento": 8,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "curar": 6,
+   "quitar": [
+    "minecraft:poison",
+    "minecraft:wither"
+   ]
+  }
+ },
+ {
+  "id": "chorro_presion",
+  "nombre": "Chorro a presión",
+  "desc": "Te impulsa con un chorro de agua hacia donde miras; en el agua, nado muy rápido 8 s.",
+  "afinidad": "agua",
+  "clase": "movilidad",
+  "grado": 1,
+  "coste_mana": 9,
+  "enfriamiento": 0.8,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "impulso",
+   "fuerza": 1.6,
+   "vertical": 0.35,
+   "segundos_sin_caida": 3,
+   "segundos_delfin": 8
+  }
+ },
+ {
+  "id": "cuchilla_viento",
+  "nombre": "Cuchilla de viento",
+  "desc": "Proyectil muy rápido que atraviesa hasta 3 enemigos: 4 de daño.",
+  "afinidad": "viento",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 12,
+  "enfriamiento": 1.5,
+  "circulo": "mano",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "proyectil",
+   "velocidad": 2.4,
+   "dano": 4,
+   "atraviesa": 2,
+   "tamano": 0.8
+  }
+ },
+ {
+  "id": "cupula_roca",
+  "nombre": "Cúpula de roca",
+  "desc": "Cúpula de piedra a tu alrededor que se deshace a los 5 s.",
+  "afinidad": "tierra",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 20,
+  "enfriamiento": 18,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "bloques",
+   "forma": "cupula",
+   "bloque": "cronicas_despertar:roca_conjurada",
+   "radio": 3,
+   "segundos": 5
+  }
+ },
+ {
+  "id": "esfera_agua",
+  "nombre": "Esfera de agua",
+  "desc": "Proyectil: 4 de daño, empuja y apaga el fuego.",
+  "afinidad": "agua",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 10,
+  "enfriamiento": 1.2,
+  "circulo": "mano",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "proyectil",
+   "velocidad": 1.5,
+   "dano": 4,
+   "empuje": 0.8,
+   "apaga_fuego": true,
+   "tamano": 1.3
+  }
+ },
+ {
+  "id": "estallido_brasas",
+  "nombre": "Estallido de brasas",
+  "desc": "Explosión de 2,5 bloques en el punto apuntado: 4 de daño y fuego, sin romper bloques.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 18,
+  "enfriamiento": 4,
+  "circulo": "objetivo",
+  "alcance": 24,
+  "efecto": {
+   "tipo": "explosion",
+   "radio": 2.5,
+   "dano": 4,
+   "segundos_fuego": 3
+  }
+ },
+ {
+  "id": "geiser",
+  "nombre": "Géiser",
+  "desc": "Columna de agua en el punto apuntado: 5 de daño y lanza hacia arriba.",
+  "afinidad": "agua",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 18,
+  "enfriamiento": 5,
+  "circulo": "objetivo",
+  "alcance": 20,
+  "efecto": {
+   "tipo": "explosion",
+   "radio": 1.5,
+   "dano": 5,
+   "elevar": 1.1,
+   "columna": true
+  }
+ },
+ {
+  "id": "lanza_piedra",
+  "nombre": "Lanza de piedra",
+  "desc": "Proyectil pesado y lento que cae con la gravedad: 7 de daño.",
+  "afinidad": "tierra",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 14,
+  "enfriamiento": 2,
+  "circulo": "mano",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "proyectil",
+   "velocidad": 1.3,
+   "gravedad": true,
+   "dano": 7,
+   "empuje": 0.6,
+   "tamano": 1.4
+  }
+ },
+ {
+  "id": "latigo_agua",
+  "nombre": "Látigo de agua",
+  "desc": "Golpe a 8 bloques: 4 de daño y atrae al objetivo hacia ti.",
+  "afinidad": "agua",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 12,
+  "enfriamiento": 3,
+  "circulo": "mano",
+  "alcance": 8,
+  "efecto": {
+   "tipo": "rayo",
+   "dano": 4,
+   "atraer": 0.9
+  }
+ },
+ {
+  "id": "llama_hogar",
+  "nombre": "Llama del hogar",
+  "desc": "Hoguera mágica de 12 s que cura poco a poco a los jugadores a 3 bloques.",
+  "afinidad": "fuego",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 20,
+  "enfriamiento": 14,
+  "circulo": "objetivo",
+  "alcance": 12,
+  "efecto": {
+   "tipo": "zona",
+   "radio": 3,
+   "segundos": 12,
+   "cada_ticks": 40,
+   "aliados": {
+    "cura": 1
+   },
+   "estilo": "hoguera"
+  }
+ },
+ {
+  "id": "lluvia_curativa",
+  "nombre": "Lluvia curativa",
+  "desc": "Lluvia de 4 bloques durante 8 s que cura poco a poco a los jugadores dentro.",
+  "afinidad": "agua",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 20,
+  "enfriamiento": 14,
+  "circulo": "objetivo",
+  "alcance": 16,
+  "efecto": {
+   "tipo": "zona",
+   "radio": 4,
+   "segundos": 8,
+   "cada_ticks": 30,
+   "aliados": {
+    "cura": 1
+   },
+   "estilo": "lluvia"
+  }
+ },
+ {
+  "id": "manto_igneo",
+  "nombre": "Manto ígneo",
+  "desc": "10 s de resistencia al fuego; quien te golpea cuerpo a cuerpo arde.",
+  "afinidad": "fuego",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 15,
+  "enfriamiento": 15,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "efectos": [
+    {
+     "efecto": "cronicas_despertar:manto_igneo",
+     "segundos": 10,
+     "nivel": 1
+    },
+    {
+     "efecto": "minecraft:fire_resistance",
+     "segundos": 10,
+     "nivel": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "muro_llamas",
+  "nombre": "Muro de llamas",
+  "desc": "Muro de fuego de 5 × 2 durante 8 s que quema y empuja a los mobs que lo cruzan.",
+  "afinidad": "fuego",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 20,
+  "enfriamiento": 10,
+  "circulo": "objetivo",
+  "alcance": 16,
+  "efecto": {
+   "tipo": "zona",
+   "forma": "muro",
+   "ancho": 5,
+   "alto": 2,
+   "segundos": 8,
+   "cada_ticks": 10,
+   "dano_por_pulso": 1,
+   "segundos_fuego": 3,
+   "empuje": 0.5,
+   "estilo": "llamas"
+  }
+ },
+ {
+  "id": "muro_tierra",
+  "nombre": "Muro de tierra",
+  "desc": "Muro de 3 × 3 que se deshace a los 10 s; solo ocupa huecos de aire.",
+  "afinidad": "tierra",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 18,
+  "enfriamiento": 10,
+  "circulo": "objetivo",
+  "alcance": 12,
+  "efecto": {
+   "tipo": "bloques",
+   "forma": "muro",
+   "bloque": "cronicas_despertar:tierra_conjurada",
+   "ancho": 3,
+   "alto": 3,
+   "segundos": 10
+  }
+ },
+ {
+  "id": "ola_marea",
+  "nombre": "Ola de marea",
+  "desc": "Ola de 5 bloques que empuja hacia atrás todo lo que tienes delante y apaga el fuego.",
+  "afinidad": "agua",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 14,
+  "enfriamiento": 5,
+  "circulo": "mano",
+  "alcance": 8,
+  "efecto": {
+   "tipo": "cono",
+   "alcance": 5,
+   "angulo": 70,
+   "empuje": 1.3,
+   "apaga_fuego": true
+  }
+ },
+ {
+  "id": "onda_calor",
+  "nombre": "Onda de calor",
+  "desc": "Empuja todo lo que esté a 4 bloques y lo ralentiza 3 s.",
+  "afinidad": "fuego",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 14,
+  "enfriamiento": 6,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "onda",
+   "radio": 4,
+   "empuje": 1.0,
+   "efectos": [
+    {
+     "efecto": "minecraft:slowness",
+     "segundos": 3,
+     "nivel": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "piel_piedra",
+  "nombre": "Piel de piedra",
+  "desc": "10 s de Resistencia I y sin retroceso, a cambio de Lentitud I.",
+  "afinidad": "tierra",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 16,
+  "enfriamiento": 16,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "efectos": [
+    {
+     "efecto": "minecraft:resistance",
+     "segundos": 10,
+     "nivel": 1
+    },
+    {
+     "efecto": "cronicas_despertar:inamovible",
+     "segundos": 10,
+     "nivel": 1
+    },
+    {
+     "efecto": "minecraft:slowness",
+     "segundos": 10,
+     "nivel": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "propulsion_ignea",
+  "nombre": "Propulsión ígnea",
+  "desc": "Cada pulsación te lanza hacia donde miras con una estela de fuego; sin daño de caída mientras dura.",
+  "afinidad": "fuego",
+  "clase": "movilidad",
+  "grado": 1,
+  "coste_mana": 8,
+  "enfriamiento": 0.6,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "impulso",
+   "fuerza": 1.4,
+   "vertical": 0.3,
+   "segundos_sin_caida": 4
+  }
+ },
+ {
+  "id": "puas_tierra",
+  "nombre": "Púas de tierra",
+  "desc": "Púas que salen del suelo en el punto apuntado: 5 de daño y lanzan hacia arriba.",
+  "afinidad": "tierra",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 16,
+  "enfriamiento": 4,
+  "circulo": "objetivo",
+  "alcance": 20,
+  "efecto": {
+   "tipo": "explosion",
+   "radio": 1.5,
+   "dano": 5,
+   "elevar": 0.9,
+   "columna": true
+  }
+ },
+ {
+  "id": "purificar",
+  "nombre": "Purificar",
+  "desc": "Quita los efectos negativos y cura 2 al jugador apuntado, o a ti si no apuntas a nadie.",
+  "afinidad": "agua",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 12,
+  "enfriamiento": 6,
+  "circulo": "ambos",
+  "alcance": 16,
+  "efecto": {
+   "tipo": "rayo",
+   "al_aliado": true,
+   "cura": 2,
+   "quitar_negativos": true,
+   "a_ti_si_falla": true
+  }
+ },
+ {
+  "id": "rafaga",
+  "nombre": "Ráfaga",
+  "desc": "Cono de 6 bloques: 2 de daño y empuje fuerte.",
+  "afinidad": "viento",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 12,
+  "enfriamiento": 3,
+  "circulo": "mano",
+  "alcance": 8,
+  "efecto": {
+   "tipo": "cono",
+   "alcance": 6,
+   "angulo": 50,
+   "dano": 2,
+   "empuje": 1.6
+  }
+ },
+ {
+  "id": "reposo_mineral",
+  "nombre": "Reposo mineral",
+  "desc": "Cura 10, pero te deja inmóvil 2 s.",
+  "afinidad": "tierra",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 18,
+  "enfriamiento": 12,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "curar": 10,
+   "efectos": [
+    {
+     "efecto": "cronicas_despertar:inmovil",
+     "segundos": 2,
+     "nivel": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "repulsion",
+  "nombre": "Repulsión",
+  "desc": "Empuja con fuerza todo lo que esté a 5 bloques.",
+  "afinidad": "viento",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 14,
+  "enfriamiento": 6,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "onda",
+   "radio": 5,
+   "empuje": 1.8
+  }
+ },
+ {
+  "id": "roca_flotante",
+  "nombre": "Roca flotante",
+  "desc": "Vuelas despacio de pie sobre una roca; gasta maná por segundo. Lánzalo otra vez para bajar.",
+  "afinidad": "tierra",
+  "clase": "movilidad",
+  "grado": 1,
+  "coste_mana": 10,
+  "enfriamiento": 2,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "vuelo",
+   "coste_por_segundo": 3,
+   "velocidad": 0.03,
+   "roca": true,
+   "segundos_caida_lenta": 5
+  }
+ },
+ {
+  "id": "saeta_ignea",
+  "nombre": "Saeta ígnea",
+  "desc": "Proyectil rápido: 5 de daño y prende fuego 3 s.",
+  "afinidad": "fuego",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 12,
+  "enfriamiento": 1.5,
+  "circulo": "mano",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "proyectil",
+   "velocidad": 1.8,
+   "dano": 5,
+   "segundos_fuego": 3,
+   "tamano": 1.0
+  }
+ },
+ {
+  "id": "santuario_piedra",
+  "nombre": "Santuario de piedra",
+  "desc": "Círculo de 3 bloques durante 10 s: cura poco a poco y da Resistencia I a los jugadores dentro.",
+  "afinidad": "tierra",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 22,
+  "enfriamiento": 16,
+  "circulo": "objetivo",
+  "alcance": 12,
+  "efecto": {
+   "tipo": "zona",
+   "radio": 3,
+   "segundos": 10,
+   "cada_ticks": 40,
+   "aliados": {
+    "cura": 1,
+    "efectos": [
+     {
+      "efecto": "minecraft:resistance",
+      "segundos": 3,
+      "nivel": 1
+     }
+    ]
+   },
+   "estilo": "santuario"
+  }
+ },
+ {
+  "id": "soplo_restaurador",
+  "nombre": "Soplo restaurador",
+  "desc": "Proyectil de aire que cura 6 al jugador que toca.",
+  "afinidad": "viento",
+  "clase": "curacion",
+  "grado": 1,
+  "coste_mana": 14,
+  "enfriamiento": 6,
+  "circulo": "ambos",
+  "alcance": 32,
+  "efecto": {
+   "tipo": "proyectil",
+   "velocidad": 1.4,
+   "cura": 6,
+   "tamano": 1.0
+  }
+ },
+ {
+  "id": "temblor",
+  "nombre": "Temblor",
+  "desc": "Onda de 4 bloques a tu alrededor: 3 de daño y Lentitud II 3 s.",
+  "afinidad": "tierra",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 16,
+  "enfriamiento": 6,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "onda",
+   "radio": 4,
+   "dano": 3,
+   "efectos": [
+    {
+     "efecto": "minecraft:slowness",
+     "segundos": 3,
+     "nivel": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "torbellino",
+  "nombre": "Torbellino",
+  "desc": "Remolino de 3 bloques durante 3 s que atrae, eleva y hace 1 de daño por segundo.",
+  "afinidad": "viento",
+  "clase": "ataque",
+  "grado": 1,
+  "coste_mana": 20,
+  "enfriamiento": 8,
+  "circulo": "objetivo",
+  "alcance": 20,
+  "efecto": {
+   "tipo": "zona",
+   "radio": 3,
+   "segundos": 3,
+   "cada_ticks": 10,
+   "dano_por_pulso": 0.5,
+   "atraer": 0.3,
+   "elevar": 0.12,
+   "estilo": "torbellino"
+  }
+ },
+ {
+  "id": "velo_niebla",
+  "nombre": "Velo de niebla",
+  "desc": "Nube de 4 bloques durante 8 s: ciega a los mobs dentro y te vuelve invisible 3 s.",
+  "afinidad": "agua",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 18,
+  "enfriamiento": 16,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "zona",
+   "en_lanzador": true,
+   "radio": 4,
+   "segundos": 8,
+   "cada_ticks": 20,
+   "efectos_enemigos": [
+    {
+     "efecto": "minecraft:blindness",
+     "segundos": 2,
+     "nivel": 1
+    }
+   ],
+   "efectos_lanzador": [
+    {
+     "efecto": "minecraft:invisibility",
+     "segundos": 3,
+     "nivel": 1
+    }
+   ],
+   "estilo": "niebla"
+  }
+ },
+ {
+  "id": "velo_viento",
+  "nombre": "Velo del viento",
+  "desc": "Invisibilidad y Velocidad II durante 4 s.",
+  "afinidad": "viento",
+  "clase": "defensa",
+  "grado": 1,
+  "coste_mana": 14,
+  "enfriamiento": 14,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "propio",
+   "efectos": [
+    {
+     "efecto": "minecraft:invisibility",
+     "segundos": 4,
+     "nivel": 1
+    },
+    {
+     "efecto": "minecraft:speed",
+     "segundos": 4,
+     "nivel": 2
+    }
+   ]
+  }
+ },
+ {
+  "id": "vuelo_viento",
+  "nombre": "Vuelo del viento",
+  "desc": "Vuelo libre que gasta maná por segundo; sin maná, 5 s de caída lenta. Lánzalo otra vez para dejar de volar.",
+  "afinidad": "viento",
+  "clase": "movilidad",
+  "grado": 1,
+  "coste_mana": 10,
+  "enfriamiento": 2,
+  "circulo": "pies",
+  "alcance": 4,
+  "efecto": {
+   "tipo": "vuelo",
+   "coste_por_segundo": 4,
+   "segundos_caida_lenta": 5
+  }
+ }
+]

@@ -1,0 +1,91 @@
+@font-face{font-family:Bloque;src:url(jersey-10-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Texto;src:url(atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Texto;src:url(atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--fuego:#ff8b36;--agua:#5aa8ff;--tierra:#c79a62;--viento:#8fe8c4;--piedra:#c9ccca;--suelo:var(--piedra);--tinta:#16191a;--raya:rgb(22 25 26/.28)}
+.fuego{--suelo:var(--fuego);--tinta:#220d02}.agua{--suelo:var(--agua);--tinta:#04162b}
+.tierra{--suelo:var(--tierra);--tinta:#1e1206}.viento{--suelo:var(--viento);--tinta:#06231a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--suelo);color:var(--tinta);font:1.125rem/1.55 Texto,system-ui,sans-serif;padding-bottom:7rem}
+a{color:inherit;text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid var(--tinta);outline-offset:3px}
+h1,h2,h3{font-family:Bloque,monospace;line-height:.9;margin:0;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(4.2rem,15vw,12rem)}
+h2{font-size:clamp(2.7rem,5.5vw,4.4rem)}
+h3{font-size:clamp(2.1rem,3.4vw,2.8rem)}
+p{margin:0 0 1em;max-width:62ch}
+main{padding:clamp(1.25rem,4vw,4rem)}
+kbd{font:400 1.25em/.9 Bloque,monospace;background:var(--tinta);color:var(--suelo);padding:.12em .42em;display:inline-block}
+code{font:.95em ui-monospace,Consolas,monospace}
+section{margin-top:clamp(3rem,7vw,6rem)}
+section>h2{margin-bottom:1.5rem}
+.entrada{font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.4;margin-top:1.5rem;max-width:46ch}
+.runa{display:block;fill:currentColor;shape-rendering:crispEdges}
+.saltar{position:absolute;left:-99rem}.saltar:focus{left:1rem;top:1rem;background:var(--tinta);color:var(--suelo);padding:.5rem 1rem;z-index:9}
+
+/* Portada: las cuatro afinidades ocupan la pantalla */
+.bandas{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none}
+.bandas a{display:flex;flex-direction:column;justify-content:space-between;gap:2rem;min-height:62vh;padding:clamp(1rem,2vw,2rem);background:var(--suelo);color:var(--tinta);text-decoration:none}
+.bandas .runa{height:clamp(9rem,30vh,18rem);width:auto;align-self:flex-start}
+.bandas a:hover .runa{transform:translateY(-12px)}
+.bandas strong{font:400 clamp(2.8rem,5.6vw,5.4rem)/.9 Bloque,monospace;display:block}
+.bandas span{display:block;margin-top:.5rem;line-height:1.35}
+@media(prefers-reduced-motion:no-preference){.bandas .runa{transition:transform .15s steps(3)}}
+
+/* Página de afinidad */
+.cabecera{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,5vw,5rem);align-items:end}
+.cabecera .runa{height:clamp(8rem,28vw,24rem);width:auto}
+.hechizo{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:clamp(1.25rem,3vw,3rem);padding:2rem 0;border-top:4px solid var(--tinta);align-items:start}
+.hechizo p{margin:.75rem 0 1.25rem;font-size:1.2rem;line-height:1.45}
+.datos{display:flex;flex-wrap:wrap;gap:.5rem 2.25rem;margin:0}
+.datos div{display:flex;flex-direction:column-reverse}
+.datos dt{font-size:1rem}.datos dd{margin:0;font:700 1.6rem/1.15 Texto,sans-serif;font-variant-numeric:tabular-nums}
+.plano{display:block;width:100%;height:auto;shape-rendering:crispEdges}
+.plano .c{fill:none;stroke:var(--raya);stroke-width:.05}
+.plano .z{fill:var(--tinta)}.plano .v{fill:var(--tinta);opacity:.38}
+.plano .j{fill:var(--suelo);stroke:var(--tinta);stroke-width:.24}
+figure{margin:0}figcaption{font-size:1rem;margin-top:.4rem;line-height:1.35}
+.nota{border-left:.5rem solid var(--tinta);padding-left:1rem}
+
+/* Pasos, tablas */
+.pasos{list-style:none;padding:0;margin:0}
+.pasos li{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:.5rem 3rem;padding:1.5rem 0;border-top:4px solid var(--tinta)}
+.pasos p:last-child{margin-bottom:0}
+.rueda{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font:400 1.5rem/1 Bloque,monospace;text-align:left;vertical-align:bottom}
+th,td{padding:.6rem 1.25rem .6rem 0;border-bottom:2px solid var(--raya);vertical-align:top}
+thead th{border-bottom:4px solid var(--tinta)}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody th{white-space:nowrap}
+.marca{display:inline-block;width:.8em;height:.8em;background:var(--suelo);outline:2px solid #16191a;margin-right:.5em}
+.filtros{display:flex;flex-wrap:wrap;gap:1.25rem 2.5rem;margin:2.5rem 0 1.5rem;align-items:end}
+.filtros label,.filtros legend{font:400 1.5rem/1 Bloque,monospace;display:block;margin:0 0 .5rem;padding:0}
+.filtros fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.filtros input{font:inherit;padding:.55rem .75rem;border:3px solid var(--tinta);background:#fff;color:#16191a;width:min(20rem,80vw);border-radius:0}
+.filtros button{font:inherit;padding:.55rem .9rem;border:3px solid var(--tinta);background:none;color:inherit;cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--tinta);color:var(--suelo)}
+.estado{font:400 1.5rem/1 Bloque,monospace}
+footer{padding:0 clamp(1.25rem,4vw,4rem) 2rem}
+footer p{font-size:1rem}
+footer ul{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;list-style:none;padding:1.5rem 0;margin:0;border-top:4px solid var(--tinta)}
+
+/* Navegación: una barra rápida como la del juego */
+.barra{position:fixed;inset:auto 0 0;display:flex;justify-content:center;padding:0 .5rem .5rem;z-index:5;pointer-events:none}
+.barra ol{pointer-events:auto;display:flex;list-style:none;margin:0;padding:4px;background:#16191a;gap:4px;max-width:100%}
+.barra li{min-width:0;flex:0 1 auto}
+.barra a{display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:5.6rem;height:4.4rem;padding:.4rem .2rem;background:#565c5e;color:#fff;text-decoration:none;font:400 1.2rem/1 Bloque,monospace;text-align:center}
+.barra a.f{background:var(--suelo);color:var(--tinta)}
+.barra a:hover{outline:3px solid #fff}
+.barra a[aria-current]{outline:4px solid #fff;outline-offset:0;position:relative;z-index:1}
+.barra a:focus-visible{outline:4px solid #fff;outline-offset:0}
+.barra b{font-weight:400;font-size:1.9rem;line-height:1}
+@media(max-width:62rem){.barra a{width:4rem;height:3.9rem;font-size:1.05rem}}
+@media(max-width:44rem){
+ .barra{padding:0}.barra ol{width:100%;gap:2px}.barra li{flex:1 1 0}.barra a{width:100%;height:3.4rem;justify-content:center}.barra b{display:none}.barra li{flex:1 1 auto}.barra ol{padding:3px 2px;gap:1px}.barra a{font-size:min(.86rem,3.5vw);padding:0 1px}
+ .bandas{grid-template-columns:1fr}.bandas a{min-height:0;flex-direction:row-reverse;align-items:center;justify-content:space-between}.bandas .runa{height:7rem;align-self:center;flex:none}
+ .cabecera{grid-template-columns:1fr}.cabecera .runa{height:9rem}
+ .hechizo,.pasos li{grid-template-columns:1fr}.hechizo figure{max-width:17rem}
+ table,tbody,tr,th,td{display:block}thead{display:none}tr{padding:1rem 0;border-bottom:4px solid var(--tinta)}tr[hidden]{display:none}
+ th,td{border:0;padding:0 0 .25rem}td.n{text-align:left}td[data-t]::before{content:attr(data-t) ": ";font-weight:700}tbody th{white-space:normal;font-size:1.8rem;padding-bottom:.5rem}
+}
