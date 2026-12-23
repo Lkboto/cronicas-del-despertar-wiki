@@ -10,11 +10,11 @@ TECLAS = {
     'Z': ('Conjuro 1', 'Lanza el hechizo que el hueco elegido tiene en la primera tecla.', 'El maná del hechizo', 'Al descifrar tu runa', 'lanzar', [
         'Tus cinco primeros hechizos quedan en los huecos 1 a 5, todos en Z. Eliges el hueco con el número o la rueda y pulsas Z.',
         'No importa qué objeto lleves en ese hueco: el hechizo va con el hueco, no con el objeto.']),
-    'X': ('Conjuro 2', 'Segunda tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Nodo Memoria (nivel 10, reino 2)', 'lanzar', [
-        'Al principio en cada hueco cabe un solo hechizo, así que X, C y V están vacías hasta que compras Memoria en el árbol Espíritu.',
-        'Lo que limita el nodo es cuántos hechizos caben, no en qué tecla: con uno por hueco puedes ponerlo en X si te resulta más cómodo.']),
-    'C': ('Conjuro 3', 'Tercera tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Nodo Memoria honda (nivel 24, reino 3)', 'lanzar', ['Funciona igual que X: hace falta sitio en el hueco.']),
-    'V': ('Conjuro 4', 'Cuarta tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Nodo Memoria perfecta (nivel 45, reino 4)', 'lanzar', ['Con los tres nodos Memoria tienes sitio para 36 hechizos: 4 en cada uno de los 9 huecos.']),
+    'X': ('Conjuro 2', 'Segunda tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Al descifrar tu runa', 'lanzar', [
+        'En cada hueco caben cuatro hechizos desde el principio, uno por tecla. Empiezas con X, C y V vacías: las llenas en el panel de conjuros.',
+        'Así puedes juntar varios en el hueco de tu arma y lanzarlos sin cambiar de objeto.']),
+    'C': ('Conjuro 3', 'Tercera tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Al descifrar tu runa', 'lanzar', ['Funciona igual que X.']),
+    'V': ('Conjuro 4', 'Cuarta tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Al descifrar tu runa', 'lanzar', ['Con las cuatro teclas y los nueve huecos tienes sitio para 36 hechizos.']),
     'K': ('Panel de conjuros', 'Cambia qué hechizo va en cada hueco y tecla.', 'Nada', 'Siempre', 'lanzar', [
         'A la izquierda, tus hechizos; a la derecha, los 9 huecos por las 4 teclas. Clic en un hechizo y clic en una casilla para ponerlo.',
         'Clic derecho vacía la casilla. Sin nada elegido, un clic en una casilla ocupada coge ese hechizo para moverlo.']),
@@ -64,7 +64,7 @@ def panel(k):
 
 PAGNOM = {'meditar': 'Meditar', 'lanzar': 'Lanzar hechizos', 'reinos': 'Niveles y reinos', 'mundo-interior': 'Mundo Interior', 'moverse': 'Moverse', 'ojos': 'Ojos místicos'}
 RESUMEN_REINO = {
-    1: 'Descubres tu afinidad, reúnes maná y consigues un núcleo E.', 2: 'Grado II, Viaje del Viento y segundo hechizo por hueco.', 3: 'Esencia, paso de sombra, ojos y los primeros jefes.',
+    1: 'Descubres tu afinidad, reúnes maná y consigues un núcleo E.', 2: 'Grado II, Viaje del Viento, saltos en el aire y PvP.', 3: 'Esencia, paso de sombra, ojos y los primeros jefes.',
     4: 'Velo Astral y primera Ascensión.', 5: 'Segunda Ascensión. Hay que haber vencido a los dos jefes.', 6: 'La definitiva de tu afinidad.', 7: 'El último tramo, hasta el nivel 100.'}
 
 # --- Portada ---
@@ -180,8 +180,8 @@ pagina('camino', 'Qué hacer en cada reino', 'Guía por reinos: qué estrenas en
     'Busca una <a href="lugares.html#torre-del-mago">torre del mago</a>: dentro hay un altar de runas ya puesto y un arcanista.'], [
     '<h3>Consigue un núcleo E</h3><p>Elementales a menos de 1.500 bloques del centro del mundo (55 %), el cofre de una torre del mago o 2 por cerrar una Brecha E.</p>',
     '<h3>Medita en el nivel 10 con él encima</h3><p>El núcleo se gasta y empieza la ruptura. Aguanta 8 segundos sentado. Si te levantas o te pegan, falla y el núcleo se pierde.</p>'])}
-{paso(2, [f'Hechizos de grado II, que se compran en los árboles.', f'El <a href="moverse.html#viaje-del-viento">Viaje del Viento</a> ({tecla("U")}), hasta 900 bloques.', 'El segundo hechizo por hueco, con Memoria.', 'El PvP: desde aquí los hechizos de otros jugadores del reino 2 o más te dañan, y los tuyos a ellos.'], [
-    'Compra Memoria (nivel 10) en Espíritu y Salto en el aire (nivel 10) en Cuerpo.', 'Fabrica una <a href="objetos.html#llave-de-brecha">llave de Brecha</a> con 4 núcleos E. A tu reino abre una de rango D: 3 oleadas sin jefe.', 'Cambia los núcleos E que te sobren al arcanista: 3 esmeraldas por cada 2.'], [
+{paso(2, [f'Hechizos de grado II, que se compran en los árboles.', f'El <a href="moverse.html#viaje-del-viento">Viaje del Viento</a> ({tecla("U")}), hasta 900 bloques.', 'El PvP: desde aquí los hechizos de otros jugadores del reino 2 o más te dañan, y los tuyos a ellos.'], [
+    'Compra Salto en el aire (nivel 10) en Cuerpo y Memoria (nivel 10) en Espíritu, que abarata todos los hechizos un 5 %.', 'Fabrica una <a href="objetos.html#llave-de-brecha">llave de Brecha</a> con 4 núcleos E. A tu reino abre una de rango D: 3 oleadas sin jefe.', 'Cambia los núcleos E que te sobren al arcanista: 3 esmeraldas por cada 2.'], [
     '<h3>Consigue un núcleo D</h3><p>Elementales a partir de 1.500 bloques, una Brecha D, los guardianes de una arena u ocho núcleos E con una amatista tallada.</p>',
     '<h3>Prepárate para pelear</h3><p>Al empezar te levantas solo y aparecen cinco elementales de rango D a 7 bloques: dos Silbos, un Ascua errante, una Ondina y un Peñasco vivo. Hazlo con el maná lleno, en terreno abierto y fuera del Mundo Interior.</p>',
     '<h3>Medita en el nivel 20</h3><p>Tienes 3 minutos para acabar con los cinco.</p>'])}

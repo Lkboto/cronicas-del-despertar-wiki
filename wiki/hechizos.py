@@ -264,7 +264,7 @@ def arbol(a):
                + cuadro(['Nodo', 'Qué da', 'Poder', 'Nivel', 'Reino', 'Antes'], filas, (2, 3, 4)) + '</div>', a['id'])
 
 
-DUDAS = {'Más daño': 'Foco e Intensidad en tu afinidad, y Calma en Espíritu', 'Subir más deprisa': 'Respirar, Hondura y Vacío en Meditación', 'Aguantar más': 'Fibra, Piel dura y Hueso de hierro en Cuerpo', 'Lanzar más veces': 'Canal y Ahorro en Meridianos, y Fluidez en tu afinidad', 'Tener más hechizos a mano': 'Memoria en Espíritu', 'Moverte mejor': 'Segundo impulso y Salto en el aire en Cuerpo'}
+DUDAS = {'Más daño': 'Foco e Intensidad en tu afinidad, y Calma en Espíritu', 'Subir más deprisa': 'Respirar, Hondura y Vacío en Meditación', 'Aguantar más': 'Fibra, Piel dura y Hueso de hierro en Cuerpo', 'Lanzar más veces': 'Canal y Ahorro en Meridianos, Fluidez en tu afinidad y Memoria en Espíritu', 'Moverte mejor': 'Segundo impulso y Salto en el aire en Cuerpo'}
 nn = sum(len(a['nodos']) for a in ARBOLES)
 pagina('arboles', 'Árboles de habilidades', f'Los {len(ARBOLES)} árboles con sus {nn} nodos: qué da cada uno, cuánto Poder cuesta y qué pide.', f'''
 {sec('Qué comprar primero', cuadro(['Si quieres', 'Empieza por'], list(DUDAS.items())) + P('Se compran con el <a href="poder.html">Poder</a> de cada árbol, meditando o en el Mundo Interior. No se pueden devolver. En los dibujos, los cuadros claros dan un hechizo.'))}
