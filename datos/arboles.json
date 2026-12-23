@@ -1089,7 +1089,7 @@
      "calma"
     ],
     "ascension": null,
-    "da": "+1 hechizos por hueco"
+    "da": "−5 % de coste de maná"
    },
    {
     "id": "mente",
@@ -1117,7 +1117,7 @@
      "memoria"
     ],
     "ascension": null,
-    "da": "+1 hechizos por hueco"
+    "da": "−5 % de coste de maná"
    },
    {
     "id": "memoria_3",
@@ -1131,7 +1131,7 @@
      "memoria_2"
     ],
     "ascension": null,
-    "da": "+1 hechizos por hueco"
+    "da": "−8 % de coste de maná"
    },
    {
     "id": "sabio",
