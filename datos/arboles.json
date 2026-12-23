@@ -89,19 +89,18 @@
     "da": "−10 % de enfriamiento de Fuego"
    },
    {
-    "id": "tercero",
-    "nombre": "Tercer grado",
-    "x": 1,
+    "id": "segundo_c",
+    "nombre": "Segundo grado, tercera vía",
+    "x": -3,
     "y": 3,
-    "coste": 180,
-    "nivel": 22,
-    "reino": 3,
+    "coste": 110,
+    "nivel": 17,
+    "reino": 2,
     "requiere": [
-     "ardor",
-     "segundo"
+     "segundo_b"
     ],
     "ascension": null,
-    "hechizo": "lanza_solar"
+    "hechizo": "ceniza_viva"
    },
    {
     "id": "dominio",
@@ -118,9 +117,53 @@
     "da": "+25 % de daño mágico de Fuego"
    },
    {
+    "id": "tercero",
+    "nombre": "Tercer grado",
+    "x": 1,
+    "y": 3,
+    "coste": 180,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "ardor",
+     "segundo"
+    ],
+    "ascension": null,
+    "hechizo": "lanza_solar"
+   },
+   {
+    "id": "caudal",
+    "nombre": "Caudal",
+    "x": 3,
+    "y": 3,
+    "coste": 190,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "presteza"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Fuego"
+   },
+   {
+    "id": "tercero_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": -2,
+    "y": 4,
+    "coste": 260,
+    "nivel": 30,
+    "reino": 3,
+    "requiere": [
+     "segundo_b",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "anillo_igneo"
+   },
+   {
     "id": "ascenso_1",
     "nombre": "Ascensión I",
-    "x": -2,
+    "x": 0,
     "y": 4,
     "coste": 400,
     "nivel": 40,
@@ -132,30 +175,114 @@
     "da": "+30 % de daño mágico de Fuego"
    },
    {
-    "id": "ascenso_2",
-    "nombre": "Ascensión II",
+    "id": "temple",
+    "nombre": "Temple",
     "x": 2,
     "y": 4,
+    "coste": 280,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Fuego y −5 % de coste de maná de Fuego"
+   },
+   {
+    "id": "cuarto",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 420,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "tercero_b"
+    ],
+    "ascension": null,
+    "hechizo": "ola_incendiaria"
+   },
+   {
+    "id": "cuarto_b",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 480,
+    "nivel": 42,
+    "reino": 4,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": null,
+    "hechizo": "embestida_cometa"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 3,
+    "y": 5,
     "coste": 600,
     "nivel": 55,
     "reino": 5,
     "requiere": [
-     "tercero"
+     "temple"
     ],
     "ascension": 2,
     "da": "−20 % de enfriamiento de Fuego"
    },
    {
+    "id": "caracter",
+    "nombre": "Carácter",
+    "x": -2,
+    "y": 6,
+    "coste": 450,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto"
+    ],
+    "ascension": null,
+    "da": "+6 de vida máxima"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 850,
+    "nivel": 56,
+    "reino": 5,
+    "requiere": [
+     "cuarto_b",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "sol_menor"
+   },
+   {
+    "id": "maestria",
+    "nombre": "Maestría",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Fuego"
+   },
+   {
     "id": "definitiva",
     "nombre": "Definitiva",
     "x": 0,
-    "y": 5,
+    "y": 7,
     "coste": 1200,
     "nivel": 70,
     "reino": 6,
     "requiere": [
-     "tercero",
-     "dominio"
+     "quinto"
     ],
     "ascension": null,
     "hechizo": "ocaso_carmesi"
@@ -252,19 +379,18 @@
     "da": "−10 % de enfriamiento de Agua"
    },
    {
-    "id": "tercero",
-    "nombre": "Tercer grado",
-    "x": 1,
+    "id": "segundo_c",
+    "nombre": "Segundo grado, tercera vía",
+    "x": -3,
     "y": 3,
-    "coste": 180,
-    "nivel": 22,
-    "reino": 3,
+    "coste": 110,
+    "nivel": 17,
+    "reino": 2,
     "requiere": [
-     "ardor",
-     "segundo"
+     "segundo_b"
     ],
     "ascension": null,
-    "hechizo": "colmillo_marea"
+    "hechizo": "escudo_corriente"
    },
    {
     "id": "dominio",
@@ -281,9 +407,53 @@
     "da": "+25 % de daño mágico de Agua"
    },
    {
+    "id": "tercero",
+    "nombre": "Tercer grado",
+    "x": 1,
+    "y": 3,
+    "coste": 180,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "ardor",
+     "segundo"
+    ],
+    "ascension": null,
+    "hechizo": "colmillo_marea"
+   },
+   {
+    "id": "caudal",
+    "nombre": "Caudal",
+    "x": 3,
+    "y": 3,
+    "coste": 190,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "presteza"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Agua"
+   },
+   {
+    "id": "tercero_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": -2,
+    "y": 4,
+    "coste": 260,
+    "nivel": 30,
+    "reino": 3,
+    "requiere": [
+     "segundo_b",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "remolino_abisal"
+   },
+   {
     "id": "ascenso_1",
     "nombre": "Ascensión I",
-    "x": -2,
+    "x": 0,
     "y": 4,
     "coste": 400,
     "nivel": 40,
@@ -295,30 +465,114 @@
     "da": "+30 % de daño mágico de Agua"
    },
    {
-    "id": "ascenso_2",
-    "nombre": "Ascensión II",
+    "id": "temple",
+    "nombre": "Temple",
     "x": 2,
     "y": 4,
+    "coste": 280,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Agua y −5 % de coste de maná de Agua"
+   },
+   {
+    "id": "cuarto",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 420,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "tercero_b"
+    ],
+    "ascension": null,
+    "hechizo": "fuente_vida"
+   },
+   {
+    "id": "cuarto_b",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 480,
+    "nivel": 42,
+    "reino": 4,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": null,
+    "hechizo": "tres_mareas"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 3,
+    "y": 5,
     "coste": 600,
     "nivel": 55,
     "reino": 5,
     "requiere": [
-     "tercero"
+     "temple"
     ],
     "ascension": 2,
     "da": "−20 % de enfriamiento de Agua"
    },
    {
+    "id": "caracter",
+    "nombre": "Carácter",
+    "x": -2,
+    "y": 6,
+    "coste": 450,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto"
+    ],
+    "ascension": null,
+    "da": "+15 % de curación"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 850,
+    "nivel": 56,
+    "reino": 5,
+    "requiere": [
+     "cuarto_b",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "luna_llena"
+   },
+   {
+    "id": "maestria",
+    "nombre": "Maestría",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Agua"
+   },
+   {
     "id": "definitiva",
     "nombre": "Definitiva",
     "x": 0,
-    "y": 5,
+    "y": 7,
     "coste": 1200,
     "nivel": 70,
     "reino": 6,
     "requiere": [
-     "tercero",
-     "dominio"
+     "quinto"
     ],
     "ascension": null,
     "hechizo": "diluvio_primordial"
@@ -415,19 +669,18 @@
     "da": "−10 % de enfriamiento de Tierra"
    },
    {
-    "id": "tercero",
-    "nombre": "Tercer grado",
-    "x": 1,
+    "id": "segundo_c",
+    "nombre": "Segundo grado, tercera vía",
+    "x": -3,
     "y": 3,
-    "coste": 180,
-    "nivel": 22,
-    "reino": 3,
+    "coste": 110,
+    "nivel": 17,
+    "reino": 2,
     "requiere": [
-     "ardor",
-     "segundo"
+     "segundo_b"
     ],
     "ascension": null,
-    "hechizo": "lluvia_rocas"
+    "hechizo": "latido_tierra"
    },
    {
     "id": "dominio",
@@ -444,9 +697,53 @@
     "da": "+25 % de daño mágico de Tierra"
    },
    {
+    "id": "tercero",
+    "nombre": "Tercer grado",
+    "x": 1,
+    "y": 3,
+    "coste": 180,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "ardor",
+     "segundo"
+    ],
+    "ascension": null,
+    "hechizo": "lluvia_rocas"
+   },
+   {
+    "id": "caudal",
+    "nombre": "Caudal",
+    "x": 3,
+    "y": 3,
+    "coste": 190,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "presteza"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Tierra"
+   },
+   {
+    "id": "tercero_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": -2,
+    "y": 4,
+    "coste": 260,
+    "nivel": 30,
+    "reino": 3,
+    "requiere": [
+     "segundo_b",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "bastion"
+   },
+   {
     "id": "ascenso_1",
     "nombre": "Ascensión I",
-    "x": -2,
+    "x": 0,
     "y": 4,
     "coste": 400,
     "nivel": 40,
@@ -458,30 +755,114 @@
     "da": "+30 % de daño mágico de Tierra"
    },
    {
-    "id": "ascenso_2",
-    "nombre": "Ascensión II",
+    "id": "temple",
+    "nombre": "Temple",
     "x": 2,
     "y": 4,
+    "coste": 280,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Tierra y −5 % de coste de maná de Tierra"
+   },
+   {
+    "id": "cuarto",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 420,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "tercero_b"
+    ],
+    "ascension": null,
+    "hechizo": "falla_abierta"
+   },
+   {
+    "id": "cuarto_b",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 480,
+    "nivel": 42,
+    "reino": 4,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": null,
+    "hechizo": "tumba_roca"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 3,
+    "y": 5,
     "coste": 600,
     "nivel": 55,
     "reino": 5,
     "requiere": [
-     "tercero"
+     "temple"
     ],
     "ascension": 2,
     "da": "−20 % de enfriamiento de Tierra"
    },
    {
+    "id": "caracter",
+    "nombre": "Carácter",
+    "x": -2,
+    "y": 6,
+    "coste": 450,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto"
+    ],
+    "ascension": null,
+    "da": "+4 de armadura"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 850,
+    "nivel": 56,
+    "reino": 5,
+    "requiere": [
+     "cuarto_b",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "caida_montana"
+   },
+   {
+    "id": "maestria",
+    "nombre": "Maestría",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Tierra"
+   },
+   {
     "id": "definitiva",
     "nombre": "Definitiva",
     "x": 0,
-    "y": 5,
+    "y": 7,
     "coste": 1200,
     "nivel": 70,
     "reino": 6,
     "requiere": [
-     "tercero",
-     "dominio"
+     "quinto"
     ],
     "ascension": null,
     "hechizo": "despertar_titan"
@@ -578,19 +959,18 @@
     "da": "−10 % de enfriamiento de Viento"
    },
    {
-    "id": "tercero",
-    "nombre": "Tercer grado",
-    "x": 1,
+    "id": "segundo_c",
+    "nombre": "Segundo grado, tercera vía",
+    "x": -3,
     "y": 3,
-    "coste": 180,
-    "nivel": 22,
-    "reino": 3,
+    "coste": 110,
+    "nivel": 17,
+    "reino": 2,
     "requiere": [
-     "ardor",
-     "segundo"
+     "segundo_b"
     ],
     "ascension": null,
-    "hechizo": "ciclon"
+    "hechizo": "aliento_cumbre"
    },
    {
     "id": "dominio",
@@ -607,9 +987,53 @@
     "da": "+25 % de daño mágico de Viento"
    },
    {
+    "id": "tercero",
+    "nombre": "Tercer grado",
+    "x": 1,
+    "y": 3,
+    "coste": 180,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "ardor",
+     "segundo"
+    ],
+    "ascension": null,
+    "hechizo": "ciclon"
+   },
+   {
+    "id": "caudal",
+    "nombre": "Caudal",
+    "x": 3,
+    "y": 3,
+    "coste": 190,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "presteza"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Viento"
+   },
+   {
+    "id": "tercero_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": -2,
+    "y": 4,
+    "coste": 260,
+    "nivel": 30,
+    "reino": 3,
+    "requiere": [
+     "segundo_b",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "paso_tempestad"
+   },
+   {
     "id": "ascenso_1",
     "nombre": "Ascensión I",
-    "x": -2,
+    "x": 0,
     "y": 4,
     "coste": 400,
     "nivel": 40,
@@ -621,30 +1045,114 @@
     "da": "+30 % de daño mágico de Viento"
    },
    {
-    "id": "ascenso_2",
-    "nombre": "Ascensión II",
+    "id": "temple",
+    "nombre": "Temple",
     "x": 2,
     "y": 4,
+    "coste": 280,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Viento y −5 % de coste de maná de Viento"
+   },
+   {
+    "id": "cuarto",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 420,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "tercero_b"
+    ],
+    "ascension": null,
+    "hechizo": "lanza_vendaval"
+   },
+   {
+    "id": "cuarto_b",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 480,
+    "nivel": 42,
+    "reino": 4,
+    "requiere": [
+     "tercero"
+    ],
+    "ascension": null,
+    "hechizo": "muralla_aire"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 3,
+    "y": 5,
     "coste": 600,
     "nivel": 55,
     "reino": 5,
     "requiere": [
-     "tercero"
+     "temple"
     ],
     "ascension": 2,
     "da": "−20 % de enfriamiento de Viento"
    },
    {
+    "id": "caracter",
+    "nombre": "Carácter",
+    "x": -2,
+    "y": 6,
+    "coste": 450,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto"
+    ],
+    "ascension": null,
+    "da": "+5 % de velocidad"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 850,
+    "nivel": 56,
+    "reino": 5,
+    "requiere": [
+     "cuarto_b",
+     "dominio"
+    ],
+    "ascension": null,
+    "hechizo": "ojo_huracan"
+   },
+   {
+    "id": "maestria",
+    "nombre": "Maestría",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Viento"
+   },
+   {
     "id": "definitiva",
     "nombre": "Definitiva",
     "x": 0,
-    "y": 5,
+    "y": 7,
     "coste": 1200,
     "nivel": 70,
     "reino": 6,
     "requiere": [
-     "tercero",
-     "dominio"
+     "quinto"
     ],
     "ascension": null,
     "hechizo": "cielo_cortado"
@@ -688,18 +1196,244 @@
     "da": "+12 % de daño mágico"
    },
    {
-    "id": "culmen",
-    "nombre": "Culmen",
+    "id": "mezcla",
+    "nombre": "Mezcla",
     "x": 1,
     "y": 1,
-    "coste": 260,
-    "nivel": 24,
-    "reino": 3,
+    "coste": 100,
+    "nivel": 14,
+    "reino": 2,
     "requiere": [
      "union"
     ],
     "ascension": null,
+    "da": "+10 % de daño mágico de Vapor"
+   },
+   {
+    "id": "rama",
+    "nombre": "Primera rama",
+    "x": -2,
+    "y": 2,
+    "coste": 130,
+    "nivel": 17,
+    "reino": 2,
+    "requiere": [
+     "armonia"
+    ],
+    "ascension": null,
+    "hechizo": "chorro_hirviente"
+   },
+   {
+    "id": "cauce",
+    "nombre": "Cauce común",
+    "x": 0,
+    "y": 2,
+    "coste": 150,
+    "nivel": 19,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Vapor"
+   },
+   {
+    "id": "brote",
+    "nombre": "Segunda rama",
+    "x": 2,
+    "y": 2,
+    "coste": 140,
+    "nivel": 18,
+    "reino": 2,
+    "requiere": [
+     "mezcla"
+    ],
+    "ascension": null,
+    "hechizo": "bano_termal"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Tercer grado",
+    "x": -1,
+    "y": 3,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
     "hechizo": "caldera"
+   },
+   {
+    "id": "culmen_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": 1,
+    "y": 3,
+    "coste": 280,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
+    "hechizo": "salto_presion"
+   },
+   {
+    "id": "temperamento",
+    "nombre": "Temperamento",
+    "x": 3,
+    "y": 3,
+    "coste": 220,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "brote"
+    ],
+    "ascension": null,
+    "da": "+40 de estamina máxima y +10 % de curación"
+   },
+   {
+    "id": "compas",
+    "nombre": "Compás",
+    "x": -2,
+    "y": 4,
+    "coste": 300,
+    "nivel": 31,
+    "reino": 3,
+    "requiere": [
+     "culmen"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Vapor"
+   },
+   {
+    "id": "hervor",
+    "nombre": "Reacción",
+    "x": 0,
+    "y": 4,
+    "coste": 340,
+    "nivel": 34,
+    "reino": 3,
+    "requiere": [
+     "culmen",
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Vapor"
+   },
+   {
+    "id": "simbiosis",
+    "nombre": "Simbiosis",
+    "x": 2,
+    "y": 4,
+    "coste": 320,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+8 % de daño mágico de Fuego y +8 % de daño mágico de Agua"
+   },
+   {
+    "id": "cuarto_f",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 460,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "geiseres_encadenados"
+   },
+   {
+    "id": "cuarto_g",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 500,
+    "nivel": 43,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "bruma_sofocante"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 6,
+    "coste": 550,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto_f"
+    ],
+    "ascension": 1,
+    "da": "+25 % de daño mágico de Vapor"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 900,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "cuarto_f",
+     "cuarto_g"
+    ],
+    "ascension": null,
+    "hechizo": "camara_presion"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_g"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Vapor"
+   },
+   {
+    "id": "cenit",
+    "nombre": "Cénit",
+    "x": 0,
+    "y": 7,
+    "coste": 850,
+    "nivel": 63,
+    "reino": 5,
+    "requiere": [
+     "quinto"
+    ],
+    "ascension": null,
+    "da": "+30 % de daño mágico de Vapor y −10 % de coste de maná de Vapor"
+   },
+   {
+    "id": "trascender",
+    "nombre": "Definitiva conjunta",
+    "x": 0,
+    "y": 8,
+    "coste": 1400,
+    "nivel": 72,
+    "reino": 6,
+    "requiere": [
+     "cenit"
+    ],
+    "ascension": null,
+    "hechizo": "cielo_hirviente"
    }
   ]
  },
@@ -740,18 +1474,244 @@
     "da": "+12 % de daño mágico"
    },
    {
-    "id": "culmen",
-    "nombre": "Culmen",
+    "id": "mezcla",
+    "nombre": "Mezcla",
     "x": 1,
     "y": 1,
-    "coste": 260,
-    "nivel": 24,
-    "reino": 3,
+    "coste": 100,
+    "nivel": 14,
+    "reino": 2,
     "requiere": [
      "union"
     ],
     "ascension": null,
+    "da": "+10 % de daño mágico de Lava"
+   },
+   {
+    "id": "rama",
+    "nombre": "Primera rama",
+    "x": -2,
+    "y": 2,
+    "coste": 130,
+    "nivel": 17,
+    "reino": 2,
+    "requiere": [
+     "armonia"
+    ],
+    "ascension": null,
+    "hechizo": "coraza_magma"
+   },
+   {
+    "id": "cauce",
+    "nombre": "Cauce común",
+    "x": 0,
+    "y": 2,
+    "coste": 150,
+    "nivel": 19,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Lava"
+   },
+   {
+    "id": "brote",
+    "nombre": "Segunda rama",
+    "x": 2,
+    "y": 2,
+    "coste": 140,
+    "nivel": 18,
+    "reino": 2,
+    "requiere": [
+     "mezcla"
+    ],
+    "ascension": null,
+    "hechizo": "bomba_magma"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Tercer grado",
+    "x": -1,
+    "y": 3,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
     "hechizo": "erupcion"
+   },
+   {
+    "id": "culmen_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": 1,
+    "y": 3,
+    "coste": 280,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
+    "hechizo": "foso_ardiente"
+   },
+   {
+    "id": "temperamento",
+    "nombre": "Temperamento",
+    "x": 3,
+    "y": 3,
+    "coste": 220,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "brote"
+    ],
+    "ascension": null,
+    "da": "+3 de armadura y +4 de vida máxima"
+   },
+   {
+    "id": "compas",
+    "nombre": "Compás",
+    "x": -2,
+    "y": 4,
+    "coste": 300,
+    "nivel": 31,
+    "reino": 3,
+    "requiere": [
+     "culmen"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Lava"
+   },
+   {
+    "id": "hervor",
+    "nombre": "Reacción",
+    "x": 0,
+    "y": 4,
+    "coste": 340,
+    "nivel": 34,
+    "reino": 3,
+    "requiere": [
+     "culmen",
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Lava"
+   },
+   {
+    "id": "simbiosis",
+    "nombre": "Simbiosis",
+    "x": 2,
+    "y": 4,
+    "coste": 320,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+8 % de daño mágico de Fuego y +8 % de daño mágico de Tierra"
+   },
+   {
+    "id": "cuarto_f",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 460,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "pisoton_volcanico"
+   },
+   {
+    "id": "cuarto_g",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 500,
+    "nivel": 43,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "granizo_magma"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 6,
+    "coste": 550,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto_f"
+    ],
+    "ascension": 1,
+    "da": "+25 % de daño mágico de Lava"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 900,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "cuarto_f",
+     "cuarto_g"
+    ],
+    "ascension": null,
+    "hechizo": "corazon_montana"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_g"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Lava"
+   },
+   {
+    "id": "cenit",
+    "nombre": "Cénit",
+    "x": 0,
+    "y": 7,
+    "coste": 850,
+    "nivel": 63,
+    "reino": 5,
+    "requiere": [
+     "quinto"
+    ],
+    "ascension": null,
+    "da": "+30 % de daño mágico de Lava y −10 % de coste de maná de Lava"
+   },
+   {
+    "id": "trascender",
+    "nombre": "Definitiva conjunta",
+    "x": 0,
+    "y": 8,
+    "coste": 1400,
+    "nivel": 72,
+    "reino": 6,
+    "requiere": [
+     "cenit"
+    ],
+    "ascension": null,
+    "hechizo": "nacimiento_volcan"
    }
   ]
  },
@@ -792,18 +1752,244 @@
     "da": "+12 % de daño mágico"
    },
    {
-    "id": "culmen",
-    "nombre": "Culmen",
+    "id": "mezcla",
+    "nombre": "Mezcla",
     "x": 1,
     "y": 1,
-    "coste": 260,
-    "nivel": 24,
-    "reino": 3,
+    "coste": 100,
+    "nivel": 14,
+    "reino": 2,
     "requiere": [
      "union"
     ],
     "ascension": null,
+    "da": "+10 % de daño mágico de Llama abrasadora"
+   },
+   {
+    "id": "rama",
+    "nombre": "Primera rama",
+    "x": -2,
+    "y": 2,
+    "coste": 130,
+    "nivel": 17,
+    "reino": 2,
+    "requiere": [
+     "armonia"
+    ],
+    "ascension": null,
+    "hechizo": "dardos_pavesa"
+   },
+   {
+    "id": "cauce",
+    "nombre": "Cauce común",
+    "x": 0,
+    "y": 2,
+    "coste": 150,
+    "nivel": 19,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Llama abrasadora"
+   },
+   {
+    "id": "brote",
+    "nombre": "Segunda rama",
+    "x": 2,
+    "y": 2,
+    "coste": 140,
+    "nivel": 18,
+    "reino": 2,
+    "requiere": [
+     "mezcla"
+    ],
+    "ascension": null,
+    "hechizo": "estela_ardiente"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Tercer grado",
+    "x": -1,
+    "y": 3,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
     "hechizo": "aliento_dragon"
+   },
+   {
+    "id": "culmen_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": 1,
+    "y": 3,
+    "coste": 280,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
+    "hechizo": "alas_incendio"
+   },
+   {
+    "id": "temperamento",
+    "nombre": "Temperamento",
+    "x": 3,
+    "y": 3,
+    "coste": 220,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "brote"
+    ],
+    "ascension": null,
+    "da": "+5 % de velocidad y +10 % de regeneración"
+   },
+   {
+    "id": "compas",
+    "nombre": "Compás",
+    "x": -2,
+    "y": 4,
+    "coste": 300,
+    "nivel": 31,
+    "reino": 3,
+    "requiere": [
+     "culmen"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Llama abrasadora"
+   },
+   {
+    "id": "hervor",
+    "nombre": "Reacción",
+    "x": 0,
+    "y": 4,
+    "coste": 340,
+    "nivel": 34,
+    "reino": 3,
+    "requiere": [
+     "culmen",
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Llama abrasadora"
+   },
+   {
+    "id": "simbiosis",
+    "nombre": "Simbiosis",
+    "x": 2,
+    "y": 4,
+    "coste": 320,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+8 % de daño mágico de Fuego y +8 % de daño mágico de Viento"
+   },
+   {
+    "id": "cuarto_f",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 460,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "triple_rugido"
+   },
+   {
+    "id": "cuarto_g",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 500,
+    "nivel": 43,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "cerco_llamas"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 6,
+    "coste": 550,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto_f"
+    ],
+    "ascension": 1,
+    "da": "+25 % de daño mágico de Llama abrasadora"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 900,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "cuarto_f",
+     "cuarto_g"
+    ],
+    "ascension": null,
+    "hechizo": "tormenta_fuego"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_g"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Llama abrasadora"
+   },
+   {
+    "id": "cenit",
+    "nombre": "Cénit",
+    "x": 0,
+    "y": 7,
+    "coste": 850,
+    "nivel": 63,
+    "reino": 5,
+    "requiere": [
+     "quinto"
+    ],
+    "ascension": null,
+    "da": "+30 % de daño mágico de Llama abrasadora y −10 % de coste de maná de Llama abrasadora"
+   },
+   {
+    "id": "trascender",
+    "nombre": "Definitiva conjunta",
+    "x": 0,
+    "y": 8,
+    "coste": 1400,
+    "nivel": 72,
+    "reino": 6,
+    "requiere": [
+     "cenit"
+    ],
+    "ascension": null,
+    "hechizo": "firmamento_llamas"
    }
   ]
  },
@@ -844,18 +2030,244 @@
     "da": "+12 % de daño mágico"
    },
    {
-    "id": "culmen",
-    "nombre": "Culmen",
+    "id": "mezcla",
+    "nombre": "Mezcla",
     "x": 1,
     "y": 1,
-    "coste": 260,
-    "nivel": 24,
-    "reino": 3,
+    "coste": 100,
+    "nivel": 14,
+    "reino": 2,
     "requiere": [
      "union"
     ],
     "ascension": null,
+    "da": "+10 % de daño mágico de Madera"
+   },
+   {
+    "id": "rama",
+    "nombre": "Primera rama",
+    "x": -2,
+    "y": 2,
+    "coste": 130,
+    "nivel": 17,
+    "reino": 2,
+    "requiere": [
+     "armonia"
+    ],
+    "ascension": null,
+    "hechizo": "espinas_voladoras"
+   },
+   {
+    "id": "cauce",
+    "nombre": "Cauce común",
+    "x": 0,
+    "y": 2,
+    "coste": 150,
+    "nivel": 19,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Madera"
+   },
+   {
+    "id": "brote",
+    "nombre": "Segunda rama",
+    "x": 2,
+    "y": 2,
+    "coste": 140,
+    "nivel": 18,
+    "reino": 2,
+    "requiere": [
+     "mezcla"
+    ],
+    "ascension": null,
+    "hechizo": "corteza_viva"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Tercer grado",
+    "x": -1,
+    "y": 3,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
     "hechizo": "savia_vieja"
+   },
+   {
+    "id": "culmen_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": 1,
+    "y": 3,
+    "coste": 280,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
+    "hechizo": "zarzal"
+   },
+   {
+    "id": "temperamento",
+    "nombre": "Temperamento",
+    "x": 3,
+    "y": 3,
+    "coste": 220,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "brote"
+    ],
+    "ascension": null,
+    "da": "+15 % de curación y +4 de vida máxima"
+   },
+   {
+    "id": "compas",
+    "nombre": "Compás",
+    "x": -2,
+    "y": 4,
+    "coste": 300,
+    "nivel": 31,
+    "reino": 3,
+    "requiere": [
+     "culmen"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Madera"
+   },
+   {
+    "id": "hervor",
+    "nombre": "Reacción",
+    "x": 0,
+    "y": 4,
+    "coste": 340,
+    "nivel": 34,
+    "reino": 3,
+    "requiere": [
+     "culmen",
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Madera"
+   },
+   {
+    "id": "simbiosis",
+    "nombre": "Simbiosis",
+    "x": 2,
+    "y": 4,
+    "coste": 320,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+8 % de daño mágico de Agua y +8 % de daño mágico de Tierra"
+   },
+   {
+    "id": "cuarto_f",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 460,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "arbol_guardian"
+   },
+   {
+    "id": "cuarto_g",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 500,
+    "nivel": 43,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "semillas_hierro"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 6,
+    "coste": 550,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto_f"
+    ],
+    "ascension": 1,
+    "da": "+25 % de daño mágico de Madera"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 900,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "cuarto_f",
+     "cuarto_g"
+    ],
+    "ascension": null,
+    "hechizo": "raiz_madre"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_g"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Madera"
+   },
+   {
+    "id": "cenit",
+    "nombre": "Cénit",
+    "x": 0,
+    "y": 7,
+    "coste": 850,
+    "nivel": 63,
+    "reino": 5,
+    "requiere": [
+     "quinto"
+    ],
+    "ascension": null,
+    "da": "+30 % de daño mágico de Madera y −10 % de coste de maná de Madera"
+   },
+   {
+    "id": "trascender",
+    "nombre": "Definitiva conjunta",
+    "x": 0,
+    "y": 8,
+    "coste": 1400,
+    "nivel": 72,
+    "reino": 6,
+    "requiere": [
+     "cenit"
+    ],
+    "ascension": null,
+    "hechizo": "bosque_eterno"
    }
   ]
  },
@@ -896,18 +2308,244 @@
     "da": "+12 % de daño mágico"
    },
    {
-    "id": "culmen",
-    "nombre": "Culmen",
+    "id": "mezcla",
+    "nombre": "Mezcla",
     "x": 1,
     "y": 1,
-    "coste": 260,
-    "nivel": 24,
-    "reino": 3,
+    "coste": 100,
+    "nivel": 14,
+    "reino": 2,
     "requiere": [
      "union"
     ],
     "ascension": null,
+    "da": "+10 % de daño mágico de Hielo"
+   },
+   {
+    "id": "rama",
+    "nombre": "Primera rama",
+    "x": -2,
+    "y": 2,
+    "coste": 130,
+    "nivel": 17,
+    "reino": 2,
+    "requiere": [
+     "armonia"
+    ],
+    "ascension": null,
+    "hechizo": "lanza_glacial"
+   },
+   {
+    "id": "cauce",
+    "nombre": "Cauce común",
+    "x": 0,
+    "y": 2,
+    "coste": 150,
+    "nivel": 19,
+    "reino": 2,
+    "requiere": [
+     "union"
+    ],
+    "ascension": null,
+    "da": "−10 % de coste de maná de Hielo"
+   },
+   {
+    "id": "brote",
+    "nombre": "Segunda rama",
+    "x": 2,
+    "y": 2,
+    "coste": 140,
+    "nivel": 18,
+    "reino": 2,
+    "requiere": [
+     "mezcla"
+    ],
+    "ascension": null,
+    "hechizo": "escudo_escarcha"
+   },
+   {
+    "id": "culmen",
+    "nombre": "Tercer grado",
+    "x": -1,
+    "y": 3,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
     "hechizo": "invierno_subito"
+   },
+   {
+    "id": "culmen_b",
+    "nombre": "Tercer grado, otra vía",
+    "x": 1,
+    "y": 3,
+    "coste": 280,
+    "nivel": 28,
+    "reino": 3,
+    "requiere": [
+     "cauce"
+    ],
+    "ascension": null,
+    "hechizo": "senda_helada"
+   },
+   {
+    "id": "temperamento",
+    "nombre": "Temperamento",
+    "x": 3,
+    "y": 3,
+    "coste": 220,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "brote"
+    ],
+    "ascension": null,
+    "da": "+2 de armadura y +40 de maná máximo"
+   },
+   {
+    "id": "compas",
+    "nombre": "Compás",
+    "x": -2,
+    "y": 4,
+    "coste": 300,
+    "nivel": 31,
+    "reino": 3,
+    "requiere": [
+     "culmen"
+    ],
+    "ascension": null,
+    "da": "−10 % de enfriamiento de Hielo"
+   },
+   {
+    "id": "hervor",
+    "nombre": "Reacción",
+    "x": 0,
+    "y": 4,
+    "coste": 340,
+    "nivel": 34,
+    "reino": 3,
+    "requiere": [
+     "culmen",
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+20 % de daño mágico de Hielo"
+   },
+   {
+    "id": "simbiosis",
+    "nombre": "Simbiosis",
+    "x": 2,
+    "y": 4,
+    "coste": 320,
+    "nivel": 32,
+    "reino": 3,
+    "requiere": [
+     "culmen_b"
+    ],
+    "ascension": null,
+    "da": "+8 % de daño mágico de Agua y +8 % de daño mágico de Viento"
+   },
+   {
+    "id": "cuarto_f",
+    "nombre": "Cuarto grado",
+    "x": -1,
+    "y": 5,
+    "coste": 460,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "soplo_glaciar"
+   },
+   {
+    "id": "cuarto_g",
+    "nombre": "Cuarto grado, otra vía",
+    "x": 1,
+    "y": 5,
+    "coste": 500,
+    "nivel": 43,
+    "reino": 4,
+    "requiere": [
+     "hervor"
+    ],
+    "ascension": null,
+    "hechizo": "granizada"
+   },
+   {
+    "id": "ascenso_1",
+    "nombre": "Ascensión I",
+    "x": -2,
+    "y": 6,
+    "coste": 550,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "cuarto_f"
+    ],
+    "ascension": 1,
+    "da": "+25 % de daño mágico de Hielo"
+   },
+   {
+    "id": "quinto",
+    "nombre": "Quinto grado",
+    "x": 0,
+    "y": 6,
+    "coste": 900,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "cuarto_f",
+     "cuarto_g"
+    ],
+    "ascension": null,
+    "hechizo": "cero_absoluto"
+   },
+   {
+    "id": "ascenso_2",
+    "nombre": "Ascensión II",
+    "x": 2,
+    "y": 6,
+    "coste": 800,
+    "nivel": 60,
+    "reino": 5,
+    "requiere": [
+     "cuarto_g"
+    ],
+    "ascension": 2,
+    "da": "−20 % de enfriamiento de Hielo"
+   },
+   {
+    "id": "cenit",
+    "nombre": "Cénit",
+    "x": 0,
+    "y": 7,
+    "coste": 850,
+    "nivel": 63,
+    "reino": 5,
+    "requiere": [
+     "quinto"
+    ],
+    "ascension": null,
+    "da": "+30 % de daño mágico de Hielo y −10 % de coste de maná de Hielo"
+   },
+   {
+    "id": "trascender",
+    "nombre": "Definitiva conjunta",
+    "x": 0,
+    "y": 8,
+    "coste": 1400,
+    "nivel": 72,
+    "reino": 6,
+    "requiere": [
+     "cenit"
+    ],
+    "ascension": null,
+    "hechizo": "era_glacial"
    }
   ]
  },
@@ -959,20 +2597,6 @@
     "da": "+1 cargas de impulso"
    },
    {
-    "id": "salto",
-    "nombre": "Salto en el aire",
-    "x": 2,
-    "y": 2,
-    "coste": 90,
-    "nivel": 10,
-    "reino": 2,
-    "requiere": [
-     "impulso"
-    ],
-    "ascension": null,
-    "da": "+1 saltos en el aire"
-   },
-   {
     "id": "piel",
     "nombre": "Piel dura",
     "x": -2,
@@ -1001,18 +2625,32 @@
     "da": "+50 de estamina máxima"
    },
    {
-    "id": "salto_2",
-    "nombre": "Otro salto en el aire",
+    "id": "salto",
+    "nombre": "Salto en el aire",
     "x": 2,
-    "y": 3,
-    "coste": 200,
-    "nivel": 25,
-    "reino": 3,
+    "y": 2,
+    "coste": 90,
+    "nivel": 10,
+    "reino": 2,
     "requiere": [
-     "salto"
+     "impulso"
     ],
     "ascension": null,
     "da": "+1 saltos en el aire"
+   },
+   {
+    "id": "piel_2",
+    "nombre": "Piel de hierro",
+    "x": -3,
+    "y": 3,
+    "coste": 230,
+    "nivel": 27,
+    "reino": 3,
+    "requiere": [
+     "piel"
+    ],
+    "ascension": null,
+    "da": "+4 de armadura"
    },
    {
     "id": "hueso",
@@ -1029,9 +2667,37 @@
     "da": "+10 de vida máxima"
    },
    {
+    "id": "pulmon_2",
+    "nombre": "Pulmón hondo",
+    "x": 1,
+    "y": 3,
+    "coste": 210,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "pulmon"
+    ],
+    "ascension": null,
+    "da": "+80 de estamina máxima"
+   },
+   {
+    "id": "salto_2",
+    "nombre": "Otro salto en el aire",
+    "x": 3,
+    "y": 3,
+    "coste": 200,
+    "nivel": 25,
+    "reino": 3,
+    "requiere": [
+     "salto"
+    ],
+    "ascension": null,
+    "da": "+1 saltos en el aire"
+   },
+   {
     "id": "centinela",
     "nombre": "Centinela del cuerpo",
-    "x": 0,
+    "x": -2,
     "y": 4,
     "coste": 260,
     "nivel": 30,
@@ -1041,6 +2707,106 @@
     ],
     "ascension": null,
     "da": "−50 % de daño recibido meditando"
+   },
+   {
+    "id": "corazon",
+    "nombre": "Corazón fuerte",
+    "x": 0,
+    "y": 4,
+    "coste": 380,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "hueso",
+     "pulmon_2"
+    ],
+    "ascension": null,
+    "da": "+8 de vida máxima"
+   },
+   {
+    "id": "impulso_2",
+    "nombre": "Tercer impulso",
+    "x": 2,
+    "y": 4,
+    "coste": 420,
+    "nivel": 40,
+    "reino": 4,
+    "requiere": [
+     "pulmon_2"
+    ],
+    "ascension": null,
+    "da": "+1 cargas de impulso"
+   },
+   {
+    "id": "templado",
+    "nombre": "Cuerpo templado",
+    "x": -1,
+    "y": 5,
+    "coste": 520,
+    "nivel": 46,
+    "reino": 4,
+    "requiere": [
+     "corazon"
+    ],
+    "ascension": null,
+    "da": "+4 de armadura y +4 de vida máxima"
+   },
+   {
+    "id": "zancada_2",
+    "nombre": "Zancada larga",
+    "x": 1,
+    "y": 5,
+    "coste": 460,
+    "nivel": 44,
+    "reino": 4,
+    "requiere": [
+     "corazon"
+    ],
+    "ascension": null,
+    "da": "+8 % de velocidad"
+   },
+   {
+    "id": "salto_3",
+    "nombre": "Paso de nube",
+    "x": 3,
+    "y": 5,
+    "coste": 650,
+    "nivel": 52,
+    "reino": 5,
+    "requiere": [
+     "impulso_2"
+    ],
+    "ascension": null,
+    "da": "+1 saltos en el aire"
+   },
+   {
+    "id": "sangre",
+    "nombre": "Sangre espesa",
+    "x": 0,
+    "y": 6,
+    "coste": 900,
+    "nivel": 58,
+    "reino": 5,
+    "requiere": [
+     "templado",
+     "zancada_2"
+    ],
+    "ascension": null,
+    "da": "+10 de vida máxima"
+   },
+   {
+    "id": "perfecto",
+    "nombre": "Cuerpo perfecto",
+    "x": 0,
+    "y": 7,
+    "coste": 1300,
+    "nivel": 68,
+    "reino": 6,
+    "requiere": [
+     "sangre"
+    ],
+    "ascension": null,
+    "da": "+12 de vida máxima y +100 de estamina máxima"
    }
   ]
  },
@@ -1092,6 +2858,20 @@
     "da": "+1 hechizo por hueco y −5 % de coste de maná"
    },
    {
+    "id": "voz_2",
+    "nombre": "Canto",
+    "x": -2,
+    "y": 2,
+    "coste": 130,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "voz"
+    ],
+    "ascension": null,
+    "da": "+15 % de curación"
+   },
+   {
     "id": "mente",
     "nombre": "Mente ágil",
     "x": 0,
@@ -1106,34 +2886,6 @@
     "da": "−8 % de enfriamiento"
    },
    {
-    "id": "memoria_2",
-    "nombre": "Memoria honda",
-    "x": 1,
-    "y": 3,
-    "coste": 260,
-    "nivel": 24,
-    "reino": 3,
-    "requiere": [
-     "memoria"
-    ],
-    "ascension": null,
-    "da": "+1 hechizo por hueco y −5 % de coste de maná"
-   },
-   {
-    "id": "memoria_3",
-    "nombre": "Memoria perfecta",
-    "x": 1,
-    "y": 4,
-    "coste": 600,
-    "nivel": 45,
-    "reino": 4,
-    "requiere": [
-     "memoria_2"
-    ],
-    "ascension": null,
-    "da": "+1 hechizo por hueco y −8 % de coste de maná"
-   },
-   {
     "id": "sabio",
     "nombre": "Sabio",
     "x": -1,
@@ -1146,6 +2898,134 @@
     ],
     "ascension": null,
     "da": "+50 % de velocidad de estudio"
+   },
+   {
+    "id": "filo",
+    "nombre": "Filo de la mente",
+    "x": 1,
+    "y": 3,
+    "coste": 220,
+    "nivel": 22,
+    "reino": 3,
+    "requiere": [
+     "mente"
+    ],
+    "ascension": null,
+    "da": "+8 % de daño mágico"
+   },
+   {
+    "id": "memoria_2",
+    "nombre": "Memoria honda",
+    "x": 3,
+    "y": 3,
+    "coste": 260,
+    "nivel": 24,
+    "reino": 3,
+    "requiere": [
+     "memoria"
+    ],
+    "ascension": null,
+    "da": "+1 hechizo por hueco y −5 % de coste de maná"
+   },
+   {
+    "id": "voz_3",
+    "nombre": "Himno",
+    "x": -2,
+    "y": 4,
+    "coste": 380,
+    "nivel": 36,
+    "reino": 4,
+    "requiere": [
+     "voz_2"
+    ],
+    "ascension": null,
+    "da": "+20 % de curación"
+   },
+   {
+    "id": "mente_2",
+    "nombre": "Mente clara",
+    "x": 0,
+    "y": 4,
+    "coste": 360,
+    "nivel": 35,
+    "reino": 4,
+    "requiere": [
+     "sabio",
+     "filo"
+    ],
+    "ascension": null,
+    "da": "−5 % de enfriamiento"
+   },
+   {
+    "id": "memoria_3",
+    "nombre": "Memoria perfecta",
+    "x": 3,
+    "y": 4,
+    "coste": 600,
+    "nivel": 45,
+    "reino": 4,
+    "requiere": [
+     "memoria_2"
+    ],
+    "ascension": null,
+    "da": "+1 hechizo por hueco y −8 % de coste de maná"
+   },
+   {
+    "id": "voluntad",
+    "nombre": "Voluntad",
+    "x": -1,
+    "y": 5,
+    "coste": 460,
+    "nivel": 44,
+    "reino": 4,
+    "requiere": [
+     "mente_2"
+    ],
+    "ascension": null,
+    "da": "+10 % de daño mágico"
+   },
+   {
+    "id": "sabio_2",
+    "nombre": "Erudito",
+    "x": 1,
+    "y": 5,
+    "coste": 400,
+    "nivel": 42,
+    "reino": 4,
+    "requiere": [
+     "mente_2"
+    ],
+    "ascension": null,
+    "da": "+75 % de velocidad de estudio"
+   },
+   {
+    "id": "trance",
+    "nombre": "Trance",
+    "x": 0,
+    "y": 6,
+    "coste": 850,
+    "nivel": 54,
+    "reino": 5,
+    "requiere": [
+     "voluntad",
+     "sabio_2"
+    ],
+    "ascension": null,
+    "da": "−6 % de coste de maná y +10 % de curación"
+   },
+   {
+    "id": "libre",
+    "nombre": "Espíritu libre",
+    "x": 0,
+    "y": 7,
+    "coste": 1300,
+    "nivel": 67,
+    "reino": 6,
+    "requiere": [
+     "trance"
+    ],
+    "ascension": null,
+    "da": "+15 % de daño mágico y +20 % de curación"
    }
   ]
  },
@@ -1197,6 +3077,20 @@
     "da": "−6 % de coste de maná"
    },
    {
+    "id": "pulso_2",
+    "nombre": "Pulso firme",
+    "x": -2,
+    "y": 2,
+    "coste": 130,
+    "nivel": 16,
+    "reino": 2,
+    "requiere": [
+     "pulso"
+    ],
+    "ascension": null,
+    "da": "+15 % de regeneración"
+   },
+   {
     "id": "canal_2",
     "nombre": "Canal ancho",
     "x": 0,
@@ -1225,6 +3119,20 @@
     "da": "−25 % de coste del Viaje del Viento"
    },
    {
+    "id": "esencia",
+    "nombre": "Pozo de esencia",
+    "x": -1,
+    "y": 3,
+    "coste": 200,
+    "nivel": 25,
+    "reino": 3,
+    "requiere": [
+     "pulso"
+    ],
+    "ascension": null,
+    "da": "+50 de esencia máxima"
+   },
+   {
     "id": "canal_3",
     "nombre": "Canal maestro",
     "x": 0,
@@ -1239,18 +3147,132 @@
     "da": "+150 de maná máximo"
    },
    {
-    "id": "esencia",
-    "nombre": "Pozo de esencia",
-    "x": -1,
+    "id": "ahorro_2",
+    "nombre": "Cauce fino",
+    "x": 1,
     "y": 3,
-    "coste": 200,
-    "nivel": 25,
+    "coste": 220,
+    "nivel": 24,
     "reino": 3,
     "requiere": [
-     "pulso"
+     "ahorro"
+    ],
+    "ascension": null,
+    "da": "−4 % de coste de maná"
+   },
+   {
+    "id": "viajero_2",
+    "nombre": "Caminante del viento",
+    "x": 3,
+    "y": 3,
+    "coste": 230,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "viajero"
+    ],
+    "ascension": null,
+    "da": "−20 % de coste del Viaje del Viento"
+   },
+   {
+    "id": "esencia_2",
+    "nombre": "Manantial de esencia",
+    "x": -2,
+    "y": 4,
+    "coste": 400,
+    "nivel": 38,
+    "reino": 4,
+    "requiere": [
+     "esencia"
     ],
     "ascension": null,
     "da": "+50 de esencia máxima"
+   },
+   {
+    "id": "canal_4",
+    "nombre": "Canal profundo",
+    "x": 0,
+    "y": 4,
+    "coste": 460,
+    "nivel": 40,
+    "reino": 4,
+    "requiere": [
+     "canal_3"
+    ],
+    "ascension": null,
+    "da": "+200 de maná máximo"
+   },
+   {
+    "id": "doble_cauce",
+    "nombre": "Doble cauce",
+    "x": 2,
+    "y": 4,
+    "coste": 380,
+    "nivel": 37,
+    "reino": 4,
+    "requiere": [
+     "ahorro_2"
+    ],
+    "ascension": null,
+    "da": "+60 de estamina máxima y +10 % de regeneración"
+   },
+   {
+    "id": "pulso_3",
+    "nombre": "Pulso de marea",
+    "x": -1,
+    "y": 5,
+    "coste": 520,
+    "nivel": 46,
+    "reino": 4,
+    "requiere": [
+     "esencia_2",
+     "canal_4"
+    ],
+    "ascension": null,
+    "da": "+25 % de regeneración"
+   },
+   {
+    "id": "viajero_3",
+    "nombre": "Sin fronteras",
+    "x": 3,
+    "y": 5,
+    "coste": 480,
+    "nivel": 48,
+    "reino": 4,
+    "requiere": [
+     "viajero_2"
+    ],
+    "ascension": null,
+    "da": "−15 % de coste del Viaje del Viento"
+   },
+   {
+    "id": "canal_5",
+    "nombre": "Mar interior",
+    "x": 0,
+    "y": 6,
+    "coste": 900,
+    "nivel": 56,
+    "reino": 5,
+    "requiere": [
+     "pulso_3",
+     "doble_cauce"
+    ],
+    "ascension": null,
+    "da": "+250 de maná máximo"
+   },
+   {
+    "id": "abiertos",
+    "nombre": "Meridianos abiertos",
+    "x": 0,
+    "y": 7,
+    "coste": 1300,
+    "nivel": 66,
+    "reino": 6,
+    "requiere": [
+     "canal_5"
+    ],
+    "ascension": null,
+    "da": "+200 de maná máximo y +75 de esencia máxima"
    }
   ]
  },
@@ -1302,6 +3324,20 @@
     "da": "−30 % de daño recibido meditando"
    },
    {
+    "id": "sosiego",
+    "nombre": "Sosiego",
+    "x": -2,
+    "y": 2,
+    "coste": 90,
+    "nivel": 12,
+    "reino": 2,
+    "requiere": [
+     "silencio"
+    ],
+    "ascension": null,
+    "da": "+10 % de regeneración y +20 de estamina máxima"
+   },
+   {
     "id": "hondura",
     "nombre": "Hondura",
     "x": 0,
@@ -1316,6 +3352,34 @@
     "da": "+25 % de Poder y experiencia al meditar"
    },
    {
+    "id": "lectura",
+    "nombre": "Lectura quieta",
+    "x": 2,
+    "y": 2,
+    "coste": 110,
+    "nivel": 14,
+    "reino": 2,
+    "requiere": [
+     "guardia"
+    ],
+    "ascension": null,
+    "da": "+30 % de velocidad de estudio"
+   },
+   {
+    "id": "cuenco",
+    "nombre": "Cuenco lleno",
+    "x": -2,
+    "y": 3,
+    "coste": 200,
+    "nivel": 26,
+    "reino": 3,
+    "requiere": [
+     "sosiego"
+    ],
+    "ascension": null,
+    "da": "+25 de esencia máxima"
+   },
+   {
     "id": "vacio",
     "nombre": "Vacío",
     "x": 0,
@@ -1328,6 +3392,93 @@
     ],
     "ascension": null,
     "da": "+40 % de Poder y experiencia al meditar"
+   },
+   {
+    "id": "mantra",
+    "nombre": "Mantra",
+    "x": 2,
+    "y": 3,
+    "coste": 220,
+    "nivel": 27,
+    "reino": 3,
+    "requiere": [
+     "lectura"
+    ],
+    "ascension": null,
+    "da": "+40 de maná máximo y +10 % de curación"
+   },
+   {
+    "id": "raiz",
+    "nombre": "Raíz del loto",
+    "x": 0,
+    "y": 4,
+    "coste": 520,
+    "nivel": 40,
+    "reino": 4,
+    "requiere": [
+     "vacio"
+    ],
+    "ascension": null,
+    "da": "+40 % de Poder y experiencia al meditar"
+   },
+   {
+    "id": "petalos",
+    "nombre": "Mil pétalos",
+    "x": -1,
+    "y": 5,
+    "coste": 560,
+    "nivel": 47,
+    "reino": 4,
+    "requiere": [
+     "raiz",
+     "cuenco"
+    ],
+    "ascension": null,
+    "da": "+50 de esencia máxima y +20 % de regeneración"
+   },
+   {
+    "id": "libro",
+    "nombre": "Libro abierto",
+    "x": 1,
+    "y": 5,
+    "coste": 540,
+    "nivel": 46,
+    "reino": 4,
+    "requiere": [
+     "raiz",
+     "mantra"
+    ],
+    "ascension": null,
+    "da": "+50 % de velocidad de estudio"
+   },
+   {
+    "id": "unidad",
+    "nombre": "Unidad",
+    "x": 0,
+    "y": 6,
+    "coste": 950,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "petalos",
+     "libro"
+    ],
+    "ascension": null,
+    "da": "+50 % de Poder y experiencia al meditar"
+   },
+   {
+    "id": "iluminacion",
+    "nombre": "Iluminación",
+    "x": 0,
+    "y": 7,
+    "coste": 1300,
+    "nivel": 66,
+    "reino": 6,
+    "requiere": [
+     "unidad"
+    ],
+    "ascension": null,
+    "da": "+60 % de Poder y experiencia al meditar y +100 de maná máximo"
    }
   ]
  },
@@ -1379,6 +3530,20 @@
     "da": "+10 % de daño mágico"
    },
    {
+    "id": "enfoque",
+    "nombre": "Enfoque",
+    "x": -2,
+    "y": 2,
+    "coste": 260,
+    "nivel": 30,
+    "reino": 3,
+    "requiere": [
+     "iris"
+    ],
+    "ascension": null,
+    "da": "+1 de experiencia del ojo por segundo"
+   },
+   {
     "id": "mirada",
     "nombre": "Mirada",
     "x": 0,
@@ -1392,6 +3557,78 @@
     ],
     "ascension": null,
     "da": "−25 % de gasto del ojo"
+   },
+   {
+    "id": "vista",
+    "nombre": "Vista larga",
+    "x": 2,
+    "y": 2,
+    "coste": 300,
+    "nivel": 33,
+    "reino": 3,
+    "requiere": [
+     "pupila"
+    ],
+    "ascension": null,
+    "da": "+6 bloques de alcance del ojo"
+   },
+   {
+    "id": "afilada",
+    "nombre": "Mirada afilada",
+    "x": -1,
+    "y": 3,
+    "coste": 480,
+    "nivel": 47,
+    "reino": 4,
+    "requiere": [
+     "mirada"
+    ],
+    "ascension": null,
+    "da": "+10 % de daño mágico con un ojo abierto"
+   },
+   {
+    "id": "horizonte",
+    "nombre": "Horizonte",
+    "x": 1,
+    "y": 3,
+    "coste": 500,
+    "nivel": 49,
+    "reino": 4,
+    "requiere": [
+     "mirada",
+     "vista"
+    ],
+    "ascension": null,
+    "da": "+8 bloques de alcance del ojo"
+   },
+   {
+    "id": "desvelo",
+    "nombre": "Desvelo",
+    "x": 0,
+    "y": 4,
+    "coste": 850,
+    "nivel": 55,
+    "reino": 5,
+    "requiere": [
+     "afilada",
+     "horizonte"
+    ],
+    "ascension": null,
+    "da": "−10 % de gasto del ojo y +1 de experiencia del ojo por segundo"
+   },
+   {
+    "id": "ojo_alma",
+    "nombre": "Ojo del alma",
+    "x": 0,
+    "y": 5,
+    "coste": 1300,
+    "nivel": 67,
+    "reino": 6,
+    "requiere": [
+     "desvelo"
+    ],
+    "ascension": null,
+    "da": "+15 % de daño mágico con un ojo abierto y +10 bloques de alcance del ojo"
    }
   ]
  }
