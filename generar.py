@@ -236,7 +236,7 @@ pagina('primeros-pasos', 'Primeros pasos · Crónicas del Despertar', 'Cómo des
 <tr><th scope="row"><kbd>B</kbd></th><td>Paso de sombra (desde el reino 3).</td></tr>
 <tr><th scope="row"><kbd>U</kbd></th><td>Mapa del Viaje del Viento (desde el reino 2).</td></tr>
 <tr><th scope="row"><kbd>K</kbd></th><td>Abrir el panel de conjuros, donde pones cada hechizo en su hueco y su tecla.</td></tr>
-</tbody></table></div><p>Se cambian en Opciones, Controles, apartado «Crónicas del Despertar». Al principio cabe un hechizo por hueco; los nodos Memoria del árbol Espíritu dan hasta tres más.</p></section>
+</tbody></table></div><p>Se cambian en Opciones, Controles, apartado «Crónicas del Despertar». Cada hueco admite hasta cuatro hechizos, uno por tecla: 36 en total.</p></section>
 <section><h2>La tirada</h2><ol class="pasos">
 <li><h3>Afinidad</h3><p>Fuego, Agua, Tierra o Viento, con la misma probabilidad.</p></li>
 <li><h3>Segunda afinidad</h3><p>Una de cada cuatro personas tiene un eco de otra. Al descifrar la runa la aprendes: tres hechizos de grado I y hasta el 60 % de su árbol. Tierra y Viento nunca salen juntas.</p></li>
@@ -275,7 +275,7 @@ pagina('ajustes', 'Ajustes · Crónicas del Despertar', 'Todos los ajustes de Cr
     ('Segundos para llenar la estamina', 'De vacía a llena, sin meditar.', '15'),
     ('Regeneración al meditar', 'Cuántas veces más rápido se llenan las dos barras.', '× 4'),
     ('Segundos para descifrar la runa', 'Meditación que hace falta para descubrir la afinidad.', '30'),
-    ('Hechizos por hueco', 'De 1 a 4. Con 4, cada hueco usa las teclas Z, X, C y V.', '1')])}</section>''')
+    ('Hechizos por hueco', 'De 1 a 4, uno por tecla de conjuro.', '4')])}</section>''')
 
 # --- Hoja de ruta ---
 fases = [
