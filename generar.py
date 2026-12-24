@@ -4,7 +4,7 @@ Los datos salen de datos/*.json y los textos están en wiki/:
   inicio.py     portada, primeros pasos, controles, camino por reinos y mensajes
   mecanicas.py  meditar, lanzar, daño, recursos, reinos, poder, afinidades, ascensión, mundo interior, movimiento y ojos
   hechizos.py   tabla, afinidades, fusiones y árboles
-  mundo.py      criaturas, jefes, Brechas, lugares, objetos, runas, arcanista, ajustes y hoja de ruta
+  mundo.py      criaturas, jefes, Brechas, estructuras, lugares, objetos, runas, arcanista, ajustes y hoja de ruta
   base.py       índice lateral, buscador y piezas comunes
 """
 from wiki import inicio, mecanicas, hechizos, mundo  # noqa: F401  (cada módulo registra sus páginas)

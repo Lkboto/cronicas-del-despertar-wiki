@@ -49,5 +49,13 @@
  "cronicas_despertar.ojo.despierta": "Se abre tu %s.",
  "cronicas_despertar.ojo.abierto": "%s abierto",
  "cronicas_despertar.ojo.cerrado": "Cierras el ojo",
- "cronicas_despertar.ojo.copia": "Copias %s durante 60 s."
+ "cronicas_despertar.ojo.copia": "Copias %s durante %s s.",
+ "entity.cronicas_despertar.elemental_rayo": "Chisporro",
+ "cronicas_despertar.ojo.aurora": "Ojo de Aurora",
+ "cronicas_despertar.ojo.tempestad": "Ojo de Tempestad",
+ "cronicas_despertar.ojo.destino": "Ojo del Destino",
+ "cronicas_despertar.ojo.piedra": "Ojo de Piedra",
+ "cronicas_despertar.ojo.destino_salva": "El destino mira hacia otro lado: sigues en pie.",
+ "cronicas_despertar.ojo.velo_puesto": "Hay un velo sobre tus ojos. No puedes cerrarlos ni mirar con otros.",
+ "cronicas_despertar.ojo.velada_explica": "La luz se apaga, pero todo guarda algo de magia. Aprende a sentirla: cada onda dibuja lo que te rodea, y con la práctica llegará más lejos."
 }

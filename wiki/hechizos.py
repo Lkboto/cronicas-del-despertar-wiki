@@ -2,7 +2,7 @@
 from .base import *
 
 EFECTO = {'regeneration': 'Regeneración', 'resistance': 'Resistencia', 'slowness': 'Lentitud', 'absorption': 'Absorción', 'blindness': 'Ceguera', 'invisibility': 'Invisibilidad', 'speed': 'Velocidad', 'strength': 'Fuerza', 'fire_resistance': 'Resistencia al fuego', 'weakness': 'Debilidad',
-    'inamovible': 'Sin retroceso', 'inmovil': 'Inmóvil', 'manto_igneo': 'Manto ígneo', 'water_breathing': 'Respiración acuática', 'barrera_viento': 'Barrera de viento', 'poison': 'Veneno', 'wither': 'Wither'}
+    'inamovible': 'Sin retroceso', 'inmovil': 'Inmóvil', 'manto_igneo': 'Manto ígneo', 'water_breathing': 'Respiración acuática', 'barrera_viento': 'Barrera de viento', 'poison': 'Veneno', 'wither': 'Wither', 'haste': 'Prisa minera'}
 SIN_NIVEL = ('water_breathing', 'inamovible', 'inmovil', 'manto_igneo', 'barrera_viento', 'invisibility', 'blindness', 'fire_resistance')
 NODO = {}
 for a_ in ARBOLES:
@@ -39,6 +39,9 @@ def detalle(f, h):
         s += [('Alcance', f'{h["alcance"]} bloques')]
         s += [('Quita', 'todos los efectos negativos')] if f.get('quitar_negativos') else []
         s += [('Atrae', 'al objetivo hacia ti')] if f.get('atraer') else []
+    elif t == 'cadena':
+        s += [('Daño', f'{num(f["dano"])} al primero'), ('Salta', f'a {f["saltos"]} enemigos más, cada uno a {num(f["radio"])} bloques o menos del anterior'), ('Cada salto', f'pierde un {num(100 - f.get("queda", .8) * 100)} % de fuerza'), ('Alcance', f'{h["alcance"]} bloques')]
+        s += [('Paraliza', f'{num(f["segundos_paralisis"], 1)} s')] if f.get('segundos_paralisis') else []
     elif t == 'cono':
         s += [('Daño', num(f['dano']))] if f.get('dano') else [('Daño', 'ninguno')]
         s += [('Zona', f'cono de {num(f["alcance"])} bloques y {num(f["angulo"])}°')]
@@ -70,7 +73,7 @@ def detalle(f, h):
     elif t == 'impulso':
         s += [('Sin daño por caída', f'{num(f["segundos_sin_caida"])} s')] + ([('En el agua', f'Gracia del delfín {num(f["segundos_delfin"])} s')] if f.get('segundos_delfin') else [])
     elif t == 'vuelo':
-        s += [('Mientras vuelas', f'{num(f["coste_por_segundo"])} de maná por segundo'), ('Velocidad', {.03: '60 % de la del modo creativo', .06: '120 % de la del modo creativo', .09: '180 % de la del modo creativo'}.get(f.get('velocidad'), 'la del modo creativo')), ('Sin maná', '5 s de caída lenta')]
+        s += [('Mientras vuelas', f'{num(f["coste_por_segundo"])} de maná por segundo'), ('Velocidad', {.03: '60 % de la del modo creativo', .06: '120 % de la del modo creativo', .07: '140 % de la del modo creativo', .09: '180 % de la del modo creativo'}.get(f.get('velocidad'), 'la del modo creativo')), ('Sin maná', '5 s de caída lenta')]
     if f.get('segundos_fuego'):
         s.append(('Arde', arde(f['segundos_fuego'])))
     if f.get('empuje') and t != 'multiple':
@@ -109,6 +112,92 @@ NOTAS = {
     'velo_vapor': 'Te sigue y te oculta los 8 segundos enteros.', 'caldera': 'El golpe instantáneo más fuerte de grado III.', 'rio_lava': 'No deja lava en el suelo.', 'erupcion': 'Primero la columna y luego las bombas, que caen al azar.', 'tornado_fuego': 'Se queda donde lo pones.', 'aliento_dragon': 'Más del doble de largo que Aliento de llamas.',
     'ceniza_viva': 'Solo te cura a ti. Lánzala antes de pisar lava o fuego ajeno.', 'anillo_igneo': 'Se queda donde lo lanzas: quédate dentro para que nadie se te acerque.', 'ola_incendiaria': 'Se para si el terreno cambia más de 6 bloques de altura.', 'embestida_cometa': 'El estallido sale de donde estés medio segundo después, no de donde lo lanzaste. Apunta para acabar entre los enemigos.', 'sol_menor': 'Seis segundos juntándolos en el centro y un golpe final. Quien salga a tiempo se libra del estallido.', 'escudo_corriente': 'Buena antes de una pelea en grupo. También sirve para bajar al fondo del mar.', 'remolino_abisal': 'Junta y remata. Lánzalo donde haya varios.', 'fuente_vida': 'Se queda donde apuntas. Hay que estar dentro para curarse.', 'tres_mareas': 'Cada ola sale hacia donde miras en ese momento, así que puedes girar.', 'luna_llena': 'La cura instantánea más grande del mod. La ola sale de ti medio segundo después.', 'latido_tierra': 'Sobre suelo natural cura 9 y la Regeneración dura 9 segundos.', 'bastion': 'Si no hay sitio para la cúpula, no se lanza y no gastas nada.', 'falla_abierta': 'Un golpe por enemigo, y llega al doble de lejos que Fila de estalagmitas.', 'tumba_roca': 'Primero los sujeta y a los 4 segundos llega el golpe grande. No pueden andar ni saltar, pero sí disparar.', 'caida_montana': 'Todo cae en el mismo punto: apunta bien. Los que estén en el centro reciben también parte de la réplica.', 'aliento_cumbre': 'La estamina es solo para ti; la cura y la Velocidad, para todos.', 'paso_tempestad': 'Sirve para huir: mientras eres invisible, los monstruos te ven desde mucho más cerca.', 'lanza_vendaval': 'Va casi al doble de velocidad que Danza de cuchillas. Ponlos en fila.', 'muralla_aire': 'No hace daño ni para golpes cuerpo a cuerpo de quien ya esté pegado a ti.', 'ojo_huracan': 'Mételos dentro y aléjate: al final salen lanzados en todas direcciones.', 'chorro_hirviente': 'Estrecho: hay que apuntar bien.', 'bano_termal': 'Se queda donde lo lanzas y no molesta a los enemigos: es solo para curar.', 'salto_presion': 'Mira hacia arriba para subir más. Con los 8 segundos sin caída da tiempo a aterrizar.', 'geiseres_encadenados': 'Los que estén en el centro reciben los cuatro.', 'bruma_sofocante': 'La mejor para frenar a un grupo grande. Con Debilidad pegan menos cuerpo a cuerpo.', 'camara_presion': 'Los atrae más fuerte que ningún otro hechizo. El estallido llega medio segundo después de que se deshaga la niebla.', 'cielo_hirviente': 'La niebla se queda donde apuntas; la invisibilidad y la Resistencia van contigo.', 'coraza_magma': 'Te deja andar por lava 14 segundos.', 'bomba_magma': 'Cae: apunta por encima si está lejos.', 'foso_ardiente': 'No deja lava. Lánzalo en un paso estrecho.', 'pisoton_volcanico': 'Quien esté a menos de 5 bloques recibe las tres ondas, si no lo han empujado fuera.', 'granizo_magma': 'Los impactos caen al azar: mejor contra grupos.', 'corazon_montana': 'Todo ocurre en el mismo sitio: el que se quede en el centro lo recibe casi todo.', 'nacimiento_volcan': 'La grieta sale de tus pies, la onda te rodea y las rocas caen donde apuntas.', 'dardos_pavesa': 'Cada dardo sale hacia donde miras en ese momento.', 'estela_ardiente': 'Encadénala para cruzar un incendio sin quemarte.', 'alas_incendio': 'El vuelo más rápido y el que más gasta. Lánzalo otra vez para apagarlo.', 'triple_rugido': 'Cada llamarada sale hacia donde miras en ese momento.', 'cerco_llamas': 'Se queda donde lo lanzas. Quédate dentro.', 'tormenta_fuego': 'El torbellino los mantiene dentro mientras caen las bolas de fuego.', 'firmamento_llamas': 'Nueve segundos de tornado y, medio después, el estallido.', 'espinas_voladoras': 'De cerca pueden darle varias al mismo, pero solo cuenta una.', 'corteza_viva': 'Dura 15 segundos y tarda 28 en volver.', 'zarzal': 'El Veneno no afecta a los no muertos ni a las arañas; el resto del daño, sí.', 'arbol_guardian': 'La Resistencia desaparece 2 segundos después de salir.', 'semillas_hierro': 'Caen al azar: mejor contra grupos.', 'raiz_madre': 'Las raíces salen donde apuntas y la cura, alrededor de ti.', 'bosque_eterno': 'La onda y el escudo salen de ti; el bosque, donde apuntas.', 'lanza_glacial': 'El hechizo de grado II que más daño hace a un solo enemigo de un golpe, junto con Bomba de magma.', 'escudo_escarcha': 'El aire helado te sigue mientras te mueves. No hace daño.', 'senda_helada': 'Casi no te levanta del suelo: es para correr, no para subir.', 'soplo_glaciar': 'Tres segundos sin moverse: aprovecha para rematar.', 'granizada': 'Los impactos caen al azar: mejor contra grupos.', 'cero_absoluto': 'Lánzalo rodeado. Después, el frío va contigo.', 'era_glacial': 'La onda sale de ti; los témpanos y la ventisca, donde apuntas.',
     'raices_atadura': 'No pueden andar ni saltar, pero sí disparar.', 'savia_vieja': 'La cura instantánea más grande de grado III, y la única de ese grado.', 'esquirlas_hielo': 'Cada una congela a dos enemigos como mucho.', 'invierno_subito': 'Alcanza todo a tu alrededor. Lentitud V casi no deja moverse.'}
+NOTAS |= {
+    'chispa': 'La más rápida de las de grado I. Va recta.',
+    'arco_voltaico': 'Si no apuntas a nadie, busca al enemigo más cercano a menos de 4 bloques del punto que marca la mira.',
+    'descarga': 'Sale de ti, no hace falta apuntar.',
+    'campo_estatico': 'Te sigue y frena a quien se te pega. Hace muy poco daño.',
+    'contragolpe': 'Son 2 corazones dorados y un empujón. Lánzalo cuando ya te tengan encima.',
+    'piel_cobre': 'La Prisa minera también acelera los golpes.',
+    'pulso_vital': 'Solo te cura a ti.',
+    'corriente_calida': 'Va contigo: júntate con los tuyos para que les llegue.',
+    'reanimar': 'La cura de un golpe más grande de grado I para otro jugador.',
+    'paso_centella': 'Casi a ras de suelo. Encadénalo con el impulso.',
+    'cadena_rota': 'Cada salto pierde un poco de fuerza. Rinde con los enemigos juntos.',
+    'jabalina_trueno': 'Ponlos en fila.',
+    'jaula_arcos': 'No pueden andar ni saltar, pero sí disparar.',
+    'nervio_vivo': 'Lánzalo antes de pelear cuerpo a cuerpo.',
+    'salto_voltaico': 'La onda sale de donde estés 0,4 segundos después.',
+    'trueno_encadenado': 'Los deja quietos algo más de medio segundo: aprovecha para el siguiente hechizo.',
+    'lanza_cielo': 'Un solo impacto. Espera a que se pare.',
+    'prision_trueno': 'Cuatro segundos sujetos y un estallido al final.',
+    'tormenta_seca': 'Los impactos caen al azar: mejor contra grupos.',
+    'juicio_tormenta': 'Primero los paraliza y luego caen los 36 impactos, al azar en un círculo de 26 bloques de lado a lado.',
+    'corazon_dinamo': 'Dura 12 segundos. Es la defensa más completa de Rayo.',
+    'sangre_ascua': 'Solo prende a quien te pega con la mano o con un arma.',
+    'manto_pavesas': 'Cura y aparta a la vez. Para cuando te rodean.',
+    'ave_fuego': 'El ave atraviesa a cinco. La llamarada sale hacia donde miras en ese momento.',
+    'surtidor': 'Como Géiser, pero con mucho más radio.',
+    'leviatan': 'Ponte de frente al grupo: la ola y la llamarada de agua salen hacia donde miras.',
+    'marcha_colosos': 'Quien esté a menos de 6 bloques recibe las cuatro ondas, si no lo han empujado fuera.',
+    'trinchera': 'Si no hay sitio para la cúpula, no se lanza.',
+    'mil_cortes': 'Cinco abanicos seguidos, y puedes girar entre uno y otro. Cada abanico cuenta una vez por enemigo.',
+    'campana_viento': 'Cura a cualquier jugador cercano, no solo a tu grupo.',
+    'neblina_curativa': 'Se queda donde apuntas. Hay que estar dentro.',
+    'locomotora': 'Apunta para acabar entre los enemigos: la onda y el chorro salen de donde estés.',
+    'costra': 'Buena antes de cruzar un sitio con muchos arqueros.',
+    'mar_lava': 'No deja lava en el suelo.',
+    'dragon_aire': 'Tres golpes seguidos hacia donde miras. Puedes girar entre uno y otro.',
+    'remolino_chispas': 'Te sigue. Nadie se queda pegado a ti.',
+    'lianas': 'Los sujeta y al final los lanza hacia arriba.',
+    'brote_vivo': 'Cura a cualquier jugador cercano.',
+    'marcha_bosque': 'El veneno no afecta a los no muertos ni a las arañas.',
+    'coraza_escarcha': 'Para aguantar, no para pelear: no hace daño.',
+    'tumba_blanca': 'Los deja quietos más de cuatro segundos y luego estalla.',
+    'espejismo': 'Sirve para huir: mientras eres invisible, los monstruos te ven desde mucho más cerca.',
+    'velo_dunas': 'Te sigue y ciega a quien se acerca.',
+    'reloj_arena': 'Cura a los tuyos y frena a los demás, sin hacer daño.',
+    'arenas_movedizas': 'Lentitud V casi no deja moverse. Lánzalo en un paso estrecho.',
+    'diablo_polvo': 'Se queda donde lo pones.',
+    'piramide': 'Si no hay sitio para la cúpula, no se lanza y no gastas nada.',
+    'sepulcro_dunas': 'Los junta en el centro y remata. Quien salga a tiempo se libra del estallido.',
+    'fin_eras': 'Catorce segundos de tormenta. Quien se quede dentro casi no ve.',
+    'mina': 'Estalla 1,2 segundos después de ponerla. No espera a que la pisen.',
+    'salto_polvora': 'Mira hacia arriba para subir más.',
+    'petardos': 'Los cuatro estallan en el mismo sitio, cada uno más grande.',
+    'metralla': 'De cerca pueden darle varias al mismo, pero solo cuenta una.',
+    'implosion': 'Atrae más de 2 segundos y después estalla. Buena contra grupos sueltos.',
+    'bombardeo': 'Los impactos caen al azar.',
+    'campo_minado': 'Los impactos caen al azar en un círculo de 22 bloques de lado a lado.',
+    'gran_estallido': 'No rompe bloques. Los atrae, estalla y lo que quede vivo sale lanzado.',
+    'carga_direccional': 'Todo sale hacia donde miras.',
+    'levitar': 'Más rápido que Vuelo del viento, pero gasta un 50 % más. Lánzalo otra vez para apagarlo.',
+    'campo_repulsor': 'Después del empujón devuelve flechas y proyectiles mágicos 8 segundos. También aparta el agua.',
+    'iman': 'Júntalos y lanza encima otro hechizo de zona.',
+    'escudo_ferrico': 'Devuelve proyectiles, y en el agua abre una burbuja seca.',
+    'riel': 'Rapidísimo y en línea recta. Atraviesa a cuatro.',
+    'polo_opuesto': 'Primero los atrae y luego los lanza. Ponte lejos del centro.',
+    'inversion_polar': 'Dos segundos atrayendo y un golpe que los lanza a todos.',
+    'aurora': 'La cúpula se queda contigo y también devuelve los proyectiles que van a los tuyos.',
+    'tormenta_acero': 'Los mantiene dentro mientras caen los hierros.',
+    'corona_solar': 'Como Manto ígneo, pero dura más y te da Velocidad.',
+    'burbuja_plasma': 'Te sigue y no deja que nadie se te pegue.',
+    'estela_cometa': 'El estallido sale de donde estés 0,3 segundos después.',
+    'sobrecarga': 'La Fuerza solo cuenta cuerpo a cuerpo, no en los hechizos.',
+    'lanza_plasma': 'Se para si el terreno cambia más de 6 bloques de altura.',
+    'estrella_enana': 'Quien salga antes de que acabe se libra del estallido.',
+    'supernova': 'Tres golpes en el mismo sitio: apunta donde estén más juntos.',
+    'red_plasma': 'Dos relámpagos seguidos. Contra uno solo, los dos le dan a él.',
+    'agua_electrica': 'El relámpago busca a quien tengas en la mira.',
+    'ojo_tormenta': 'Hace daño, cura a los tuyos y va contigo.',
+    'tromba': 'Los levanta y los mantiene en el centro.',
+    'calma_despues': 'Quita todos los efectos negativos, también a los demás.',
+    'diluvio_electrico': 'Los dos relámpagos salen cuando ya ha empezado la lluvia.',
+    'senor_tormentas': 'La nube cura a los tuyos mientras daña a los demás.',
+    'manto_nubes': 'Solo para ti.',
+    'frente_frio': 'Se para si el terreno cambia más de 6 bloques de altura.',
+    'soldadura': 'De muy cerca. Es de lo que más quema de grado II.',
+}
 CIRCULO = {'mano': 'en la mano', 'pies': 'a tus pies', 'ambos': 'en la mano y a tus pies', 'objetivo': 'donde apuntas'}
 
 
@@ -116,15 +205,15 @@ def plano(h):
     """Visto desde arriba. La escala cambia para que quepa entero: un cuadro son 1, 2 o 4 bloques."""
     f = h['efecto']
     if f['tipo'] == 'multiple':
-        f = max(f['efectos'], key=lambda q: q.get('radio', 0))
+        f = max(f['efectos'], key=lambda q: (q['tipo'] != 'cadena', q.get('radio', 0)))
     t = f['tipo']
     propio = t in ('onda', 'propio', 'vuelo') or f.get('forma') == 'cupula' or f.get('en_lanzador')
     lejos = t in ('explosion', 'zona', 'meteoros', 'bloques') and not propio
     if t == 'propio' and not f.get('radio_aliados') or t in ('vuelo', 'impulso'):
         return ''
-    r = f.get('radio_aliados') or f.get('radio') or 0
+    r = f.get('radio_aliados') or (0 if t == 'cadena' else f.get('radio')) or 0
     r = f['ancho'] / 2 if f.get('forma') == 'muro' else r
-    largo = {'cono': f.get('alcance', 0), 'fila': f.get('largo', 0), 'rayo': h['alcance']}.get(t, 0)
+    largo = {'cono': f.get('alcance', 0), 'fila': f.get('largo', 0), 'rayo': h['alcance'], 'cadena': h['alcance']}.get(t, 0)
     B = 11
     esc = next(k for k in (1, 2, 4) if (r * 2 + 1) / k <= B + .01 and (largo + 1) / k <= B)
     jx, jy = 5, 5 if propio else 10
@@ -137,8 +226,8 @@ def plano(h):
         lin = ''.join(f'M{jx + .5} {jy}L{jx + .5 + 9.6 * math.sin(g):.2f} {jy + .0 - 9.6 * math.cos(g):.2f}' for g in (math.radians((i - (n - 1) / 2) * ang / max(1, n - 1)) for i in range(n)))
     else:
         lin = ''
-    if t == 'rayo':
-        via = {(5, y) for y in range(10 - largo, 10)}
+    if t in ('rayo', 'cadena'):
+        via = {(5, y) for y in range(10 - largo // esc, 10)}
     elif t == 'cono':
         zona = {(x, y) for x, y in todo if y < jy and math.hypot(x - jx, y - jy) * esc <= largo + .3 and abs(math.degrees(math.atan2(x - jx, jy - y))) <= f['angulo'] / 2 + 4}
     elif t == 'fila':
@@ -198,17 +287,18 @@ def ficha_h(h):
     filas += [('Círculo', CIRCULO[h['circulo']]), ('Cómo se consigue', conseguir(h))]
     pl = plano(h)
     return (f'<article class="hechizo{"" if pl else " sinplano"}" id="{h["id"]}"><header><h3>{e(h["nombre"])}</h3><p class="tipo">{CLASES[h["clase"]]}, grado {ROMANO[h["grado"]]}</p></header>'
-            f'<div><p class="fuerte">{e(h["desc"])}</p>{ficha(datos)}{def_plana(filas)}<p class="uso">{NOTAS[h["id"]]}</p></div>{pl}</article>')
+            f'<div><p class="fuerte">{e(h["desc"])}</p>{ficha(datos)}{def_plana(filas)}{f'<p class="uso">{NOTAS[h["id"]]}</p>' if h["id"] in NOTAS else ''}</div>{pl}</article>')
 
 
 def_plana = lambda xs: '<dl class="defs corta">' + ''.join(f'<div><dt>{n}</dt><dd>{d}</dd></div>' for n, d in xs) + '</dl>'
 LEER = '<p>El daño y la cura son la base, en puntos de vida (2 son un corazón); <a href="combate.html">Daño y defensa</a> explica cuánto crecen. En los planos, el cuadro hueco eres tú mirando hacia arriba.</p>'
 INTRO = {
     'fuego': ('Casi todo lo que toca se queda ardiendo.', 'No tiene curas de grupo potentes ni forma de sujetar a nadie. Flojea contra Agua y contra lo que es inmune al fuego.'),
-    'agua': ('Mueve a los enemigos: los atrae, los lanza al aire o los aparta. Es la que más cura de más formas.', 'Pega menos que Fuego y Tierra en grado I. Flojea contra Tierra.'),
+    'agua': ('Mueve a los enemigos: los atrae, los lanza al aire o los aparta. Es la que más cura de más formas.', 'Pega menos que Fuego y Tierra en grado I. Flojea contra Rayo.'),
     'tierra': ('Aguanta. Levanta muros y cúpulas que se deshacen solos y golpea lento y fuerte.', 'Casi todo es lento o de corto alcance. Flojea contra Viento.'),
-    'viento': ('Aparta, desvía proyectiles y desaparece. Tiene el único vuelo libre de grado I.', 'Hace poco daño hasta el grado II. Flojea contra Fuego.')}
-DON = {'fuego': 'inmune a las llamas', 'agua': 'nadas un 60 % más rápido', 'tierra': 'corres y saltas más sobre suelo natural', 'viento': 'corres y saltas más'}
+    'viento': ('Aparta, desvía proyectiles y desaparece. Tiene el único vuelo libre de grado I.', 'Hace poco daño hasta el grado II. Flojea contra Fuego.'),
+    'rayo': ('Salta de un enemigo a otro. Cuantos más haya juntos, mejor.', 'Contra uno solo pega menos que Fuego o Tierra, y casi no aguanta golpes. Flojea contra Tierra.')}
+DON = {'fuego': 'inmune a las llamas', 'agua': 'nadas un 60 % más rápido', 'tierra': 'corres y saltas más sobre suelo natural', 'viento': 'corres y saltas más', 'rayo': 'golpeas y picas más deprisa, y los rayos no te dañan'}
 for a in AF:
     suyos = sorted((h for h in HECHIZOS if h['afinidad'] == a and not h.get('fusion')), key=lambda h: (h['grado'], h['nombre']))
     porclase = [(cn, [h for h in suyos if h['clase'] == c]) for c, cn in CLASES.items()]
@@ -239,11 +329,11 @@ pagina('hechizos', f'Los {len(HECHIZOS)} hechizos', f'Tabla de los {len(HECHIZOS
 <fieldset><legend>Clase</legend>{''.join(bot('clase', c, n) for c, n in CLASES.items())}</fieldset>
 <fieldset><legend>Grado</legend>{''.join(bot('grado', g, ROMANO[g]) for g in sorted({h['grado'] for h in HECHIZOS}))}</fieldset></div>
 <p id="cuenta" role="status">{len(HECHIZOS)} hechizos</p>
-<div class="hechizos">{cab_}<tbody>{cue_}</div>''', entrada='Diez de grado I y nueve superiores por afinidad, más nueve por cada fusión. Pulsa «Maná» o «Espera» para ordenar.')
+<div class="hechizos">{cab_}<tbody>{cue_}</div>''', entrada='Diez de grado I y doce superiores por afinidad, más doce por cada fusión. Pulsa «Maná» o «Espera» para ordenar.')
 
 # --- Fusiones ---
-pagina('fusiones', 'Fusiones', f'Las cinco fusiones y sus {sum(1 for h in HECHIZOS if h.get("fusion"))} hechizos: qué afinidades piden, cuánto cuestan y qué hacen.', f'''
-{sec('Cómo se abren', P('Necesitas las dos afinidades, aunque una esté al 60 %. Entonces aparece su pestaña en el menú de cultivo, con 19 nodos y nueve hechizos: tres de grado II (desde el nivel 12), dos de grado III (nivel 24), dos de grado IV (nivel 38), uno de grado V (nivel 55) y una definitiva (nivel 72). Están todos en <a href="arboles.html#vapor">Árboles</a>.', 'Los nodos Mezcla, Reacción, Ascensión I y Cénit suben el daño solo de los hechizos de esa fusión: un 85 % entre los cuatro. Armonía (12 %) sube todo tu daño mágico, y Simbiosis, un 8 % el de las dos afinidades.', 'Desde el reino 3 gastan además <a href="recursos.html#esencia">esencia</a>: 10 los de grado II, 20 los de grado III, 30 los de grado IV, 40 los de grado V y 50 las definitivas. El daño de una fusión crece con tus estadísticas, con los nodos de su árbol y con los de una sola de sus afinidades: la que pone en su ficha.', 'La segunda afinidad se consigue al despertar, con un <a href="runas.html#grimorios">grimorio</a> o con una <a href="ascension.html">Ascensión</a>.') + LEER)}
+pagina('fusiones', 'Fusiones', f'Las diez fusiones y sus {sum(1 for h in HECHIZOS if h.get("fusion"))} hechizos: qué afinidades piden, cuánto cuestan y qué hacen.', f'''
+{sec('Cómo se abren', P('Necesitas las dos afinidades, aunque una esté al 60 %. Entonces aparece su pestaña en el menú de cultivo, con 26 nodos y doce hechizos: cuatro de grado II (desde el nivel 12), tres de grado III (nivel 24), dos de grado IV (nivel 38), dos de grado V (nivel 55) y una definitiva (nivel 72). Están todos en <a href="arboles.html#vapor">Árboles</a>.', 'Los nodos Mezcla, Reacción, Latido común, Ascensión I y Cénit suben el daño solo de los hechizos de esa fusión: un 100 % entre los cinco. Armonía (12 %) sube todo tu daño mágico; Simbiosis (8 %) y Eco doble (10 %), el de las dos afinidades.', 'Desde el reino 3 gastan además <a href="recursos.html#esencia">esencia</a>: 10 los de grado II, 20 los de grado III, 30 los de grado IV, 40 los de grado V y 50 las definitivas. El daño de una fusión crece con tus estadísticas, con los nodos de su árbol y con los de una sola de sus afinidades: la que pone en su ficha.', 'La segunda afinidad se consigue al despertar, con un <a href="runas.html#grimorios">grimorio</a> o con una <a href="ascension.html">Ascensión</a>. Si una de las dos la has aprendido en un grimorio, el árbol y sus hechizos solo funcionan mientras lo llevas equipado.') + LEER)}
 {''.join(sec(n, f'<p>{af(a)} y {af(b)}.</p>' + ''.join(ficha_h(h).replace('<dl class="defs corta">', f'<dl class="defs corta"><div><dt>Crece con</dt><dd>{AF[h["afinidad"]]}</dd></div>', 1) for h in sorted(HECHIZOS, key=lambda h: h['grado']) if h.get('fusion') == f), f) for f, (n, a, b) in FUSIONES.items())}''',
     entrada='Dos afinidades abren un árbol nuevo con hechizos que no salen de ninguna de las dos por separado.')
 
@@ -261,21 +351,26 @@ def arbol(a):
     caj = ''.join(f'<rect class="{"h" if n.get("hechizo") else ""}" x="{px(n)}" y="{py(n)}" width="2" height="2"/><text class="{"h" if n.get("hechizo") else ""}" x="{px(n) + 1}" y="{py(n) + 1.55}">{N[n["id"]]}</text>' for n in ns)
     filas = []
     for n in ns:
-        da = hech(n['hechizo']) if n.get('hechizo') else e(n['da'].replace('+1 cargas', '+1 carga').replace('+1 saltos', '+1 salto').replace('+1 hechizos', '+1 hechizo'))
+        da = hech(n['hechizo']) if n.get('hechizo') else e(n['da'].replace('+1 cargas', '+1 carga').replace('+1 saltos', '+1 salto').replace('+1 hechizos', '+1 hechizo').replace(': Ojo de Ámbar', '').replace(': Mirada Velada', ''))
         pide = (['nodo\u00a0' + ' y '.join(str(N[q]) for q in n['requiere'])] if n['requiere'] else []) + ([f'Ascensión {ROMANO[n["ascension"]]}'] if n.get('ascension') else [])
         filas.append((f'{N[n["id"]]}. {e(n["nombre"])}', da, num(n['coste']), n['nivel'], n['reino'], ', '.join(pide) or 'nada'))
-    abre = {'ojos': 'Se abre al tener un ojo místico y llegar al reino 3.'}.get(a['id'], f'Se abre con {af(a["fusion"][0])} y {af(a["fusion"][1])}.' if a['fusion'] else f'Se abre con la afinidad {af(a["afinidad"])}.' if a['afinidad'] else 'Abierto desde el principio.')
-    return sec(e(a['nombre']), f'<p>{abre} Entero cuesta {num(sum(n["coste"] for n in ns))} de Poder.</p><div class="ramas"><svg class="dibujo {a["afinidad"] or ""}" viewBox="0 0 {(x1 - x0) * 3 + 4} {y1 * 3 + 4}" role="img" aria-label="Forma del árbol: {len(ns)} nodos. La tabla dice de cuál depende cada uno."><path d="{lin}"/>{caj}</svg>'
+    if a['ojo'] == 'velada':
+        abre = 'Solo lo ve quien tiene la <a href="ojos.html#velada">Mirada Velada</a>, desde el principio.'
+    elif a['ojo']:
+        abre = 'Cada uno de los nueve ojos normales tiene el suyo, con la misma forma y los mismos nodos. Solo ves el de los ojos que tienes, y sus bonos solo cuentan con ese ojo. «Fuerza» es la del efecto de cada uno: está en <a href="ojos.html">Ojos místicos</a>.'
+    else:
+        abre = {'ojos': 'Se abre al tener un ojo místico y llegar al reino 3.'}.get(a['id'], f'Se abre con {af(a["fusion"][0])} y {af(a["fusion"][1])}.' if a['fusion'] else f'Se abre con la afinidad {af(a["afinidad"])}.' if a['afinidad'] else 'Abierto desde el principio.')
+    return sec('El árbol de tu ojo' if a['ojo'] and a['ojo'] != 'velada' else e(a['nombre']), f'<p>{abre} Entero cuesta {num(sum(n["coste"] for n in ns))} de Poder.</p><div class="ramas"><svg class="dibujo {a["afinidad"] or ""}" viewBox="0 0 {(x1 - x0) * 3 + 4} {y1 * 3 + 4}" role="img" aria-label="Forma del árbol: {len(ns)} nodos. La tabla dice de cuál depende cada uno."><path d="{lin}"/>{caj}</svg>'
                + cuadro(['Nodo', 'Qué da', 'Poder', 'Nivel', 'Reino', 'Antes'], filas, (2, 3, 4)) + '</div>', a['id'])
 
 
-DUDAS = {'Más daño': 'Foco e Intensidad en tu afinidad, y Calma en Espíritu. Más adelante, Filo de la mente', 'Subir más deprisa': 'Respirar, Hondura, Vacío y Raíz del loto en Meditación', 'Aguantar más': 'Fibra, Piel dura, Hueso de hierro y Corazón fuerte en Cuerpo', 'Lanzar más veces': 'Canal y Ahorro en Meridianos, Fluidez en tu afinidad y Memoria en Espíritu, que además da más hechizos por hueco', 'Moverte mejor': 'Segundo impulso y Salto en el aire en Cuerpo', 'Sacar partido a una fusión': 'Unión, Mezcla y Cauce común en su árbol: el segundo hechizo de grado II y el primero de grado III salen de ahí'}
+DUDAS = {'Más daño': 'Foco e Intensidad en tu afinidad, y Calma en Espíritu. Más adelante, Filo de la mente', 'Subir más deprisa': 'Respirar, Hondura, Vacío y Raíz del loto en Meditación', 'Aguantar más': 'Fibra, Piel dura, Hueso de hierro y Corazón fuerte en Cuerpo', 'Lanzar más veces': 'Canal y Ahorro en Meridianos, Fluidez en tu afinidad y Memoria en Espíritu, que además da más hechizos por hueco', 'Moverte mejor': 'Segundo impulso y Salto en el aire en Cuerpo', 'Sacar partido a una fusión': 'Unión, Mezcla y Cauce común en su árbol: el segundo hechizo de grado II y el primero de grado III salen de ahí', 'Ver más con la Mirada Velada': 'Tanteo, Contar pasos y Rumor en su árbol'}
 nn = sum(len(a['nodos']) for a in ARBOLES)
 pagina('arboles', 'Árboles de habilidades', f'Los {len(ARBOLES)} árboles con sus {nn} nodos: qué da cada uno, cuánto Poder cuesta y qué pide.', f'''
 {sec('Qué comprar primero', cuadro(['Si quieres', 'Empieza por'], list(DUDAS.items())) + P('Se compran con el <a href="poder.html">Poder</a> de cada árbol, meditando o en el Mundo Interior. No se pueden devolver. En los dibujos, los cuadros claros dan un hechizo.'))}
-{''.join(arbol(a) for a in ARBOLES)}''', entrada=f'{len(ARBOLES)} árboles y {nn} nodos. Los de afinidad tienen todos la misma forma, y los de fusión también; cambian los hechizos y un nodo.')
+{''.join(arbol(a) for a in ARBOLES if a['ojo'] in (None, 'ambar', 'velada'))}''', entrada=f'{len(ARBOLES)} árboles y {nn} nodos. Los de afinidad tienen todos la misma forma, y los de fusión también: cambian los hechizos y un nodo. Los de los nueve ojos normales son iguales.')
 for a in ARBOLES:
-    if a['id'] in ('fuego', 'vapor') or not a['afinidad'] and not a['fusion']:
+    if a['id'] in ('fuego', 'vapor', 'ojo_ambar') or not a['afinidad'] and not a['fusion'] and a['ojo'] in (None, 'velada'):
         for n in a['nodos']:
             if not n.get('hechizo'):
-                EXTRA.append((n['nombre'], f'arboles.html#{a["id"]}', 'Nodo' + ('' if a['afinidad'] else ' de fusión' if a['fusion'] else f' de {a["nombre"]}'), n['da'].replace(' de Fuego', '').replace(' de Vapor', ' de esa fusión')))
+                EXTRA.append((n['nombre'], f'arboles.html#{a["id"]}', 'Nodo' + ('' if a['afinidad'] else ' de fusión' if a['fusion'] else ' de tu ojo' if a['ojo'] == 'ambar' else f' de {a["nombre"]}'), n['da'].replace(': Ojo de Ámbar', '').replace(' de Fuego', '').replace(' de Vapor', ' de esa fusión')))

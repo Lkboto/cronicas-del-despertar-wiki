@@ -37,13 +37,13 @@
   "cojin_runico": "Cojín rúnico",
   "cojin_runico.desc": "Llévalo encima al meditar: +25 % al multiplicador.",
   "grimorio_fuego": "Grimorio de Fuego",
-  "grimorio_fuego.desc": "Medita con él en la mano secundaria para estudiarlo. Si ya tienes esta afinidad, la potencia un 10 %.",
+  "grimorio_fuego.desc": "Equípalo en la pestaña de grimorios del inventario. Si ya tienes esta afinidad, la potencia; si no, medita para aprenderla y llévalo puesto para usarla.",
   "grimorio_agua": "Grimorio de Agua",
-  "grimorio_agua.desc": "Medita con él en la mano secundaria para estudiarlo. Si ya tienes esta afinidad, la potencia un 10 %.",
+  "grimorio_agua.desc": "Equípalo en la pestaña de grimorios del inventario. Si ya tienes esta afinidad, la potencia; si no, medita para aprenderla y llévalo puesto para usarla.",
   "grimorio_tierra": "Grimorio de Tierra",
-  "grimorio_tierra.desc": "Medita con él en la mano secundaria para estudiarlo. Si ya tienes esta afinidad, la potencia un 10 %.",
+  "grimorio_tierra.desc": "Equípalo en la pestaña de grimorios del inventario. Si ya tienes esta afinidad, la potencia; si no, medita para aprenderla y llévalo puesto para usarla.",
   "grimorio_viento": "Grimorio de Viento",
-  "grimorio_viento.desc": "Medita con él en la mano secundaria para estudiarlo. Si ya tienes esta afinidad, la potencia un 10 %.",
+  "grimorio_viento.desc": "Equípalo en la pestaña de grimorios del inventario. Si ya tienes esta afinidad, la potencia; si no, medita para aprenderla y llévalo puesto para usarla.",
   "fragmento_ascension": "Fragmento de Ascensión",
   "fragmento_ascension.desc": "Lo sueltan los jefes. Hace falta para el ritual de Ascensión y las últimas rupturas.",
   "piedra_renacer": "Piedra del Renacer",
@@ -55,7 +55,12 @@
   "huevo_elemental_tierra": "Huevo de Peñasco vivo",
   "huevo_elemental_viento": "Huevo de Silbo",
   "huevo_coloso_brasa": "Huevo de Coloso de la Fragua",
-  "huevo_dama_marea": "Huevo de Dama de la Marea"
+  "huevo_dama_marea": "Huevo de Dama de la Marea",
+  "grimorio_rayo": "Grimorio de Rayo",
+  "grimorio_rayo.desc": "Equípalo en la pestaña de grimorios del inventario. Si ya tienes esta afinidad, la potencia; si no, medita para aprenderla y llévalo puesto para usarla.",
+  "lagrima_velo": "Lágrima del Velo",
+  "lagrima_velo.desc": "Para el ritual del Velo Rasgado: úsala en un altar de runas del Velo Astral si tienes la Mirada Velada (reino 5 y ojo al 60 %).",
+  "huevo_elemental_rayo": "Huevo de Chisporro"
  },
  "bloques": {
   "tierra_conjurada": "Tierra conjurada",
@@ -147,6 +152,23 @@
    },
    "result": {
     "id": "cronicas_despertar:nucleo_c",
+    "count": 1
+   }
+  },
+  "lagrima_velo": {
+   "pattern": [
+    "fsf",
+    "ene",
+    "fsf"
+   ],
+   "key": {
+    "f": "cronicas_despertar:fragmento_ascension",
+    "s": "cronicas_despertar:nucleo_s",
+    "e": "minecraft:echo_shard",
+    "n": "minecraft:nether_star"
+   },
+   "result": {
+    "id": "cronicas_despertar:lagrima_velo",
     "count": 1
    }
   },

@@ -125,7 +125,7 @@ const CUENTAS = {
     return `<strong>×${num(m, 2)}</strong> ${num(s)} de experiencia y ${num(m * bonus, 2)} de Poder de tu afinidad por segundo. Del nivel ${n} al ${n + 1}: ${tiempo(100 * n ** 1.8 / s)} con talento 1.`;
   },
   dano(c, v) {
-    const m = 1 + .015 * v('int') + v('nodos') / 100 + .003 * v('dominio') + .05 * (v('reino') - 1) + v('terreno') + ($('[name=grimorio]', c).checked ? .1 : 0);
+    const m = 1 + .015 * v('int') + v('nodos') / 100 + .003 * v('dominio') + .05 * (v('reino') - 1) + v('terreno') + v('grimorio');
     const d = v('base') * m * v('ojo') * v('rival');
     return `<strong>${num(d)}</strong> de daño, ${num(d / 2)} corazones. Crítico: ${num(d * 1.6)}. A otro jugador: ${num(v('base') * m * v('ojo') * .6)}.`;
   },

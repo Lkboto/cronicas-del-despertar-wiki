@@ -7,12 +7,12 @@ lee = lambda n: json.loads((RAIZ / f'datos/{n}.json').read_text(encoding='utf-8'
 HECHIZOS, ARBOLES, OBJ, TXT = lee('hechizos'), lee('arboles'), lee('objetos'), lee('textos')
 HID = {h['id']: h for h in HECHIZOS}
 C = 'cronicas_despertar.'
-ACTUALIZADO = '23 de diciembre de 2026'
+ACTUALIZADO = '24 de diciembre de 2026'
 
-AF = {'fuego': 'Fuego', 'agua': 'Agua', 'tierra': 'Tierra', 'viento': 'Viento'}
-VENCE = {'agua': 'fuego', 'fuego': 'viento', 'viento': 'tierra', 'tierra': 'agua'}
+AF = {'fuego': 'Fuego', 'agua': 'Agua', 'tierra': 'Tierra', 'viento': 'Viento', 'rayo': 'Rayo'}
+VENCE = {'agua': 'fuego', 'fuego': 'viento', 'viento': 'tierra', 'tierra': 'rayo', 'rayo': 'agua'}
 VENCIDA = {v: k for k, v in VENCE.items()}
-FUSIONES = {'vapor': ('Vapor', 'fuego', 'agua'), 'lava': ('Lava', 'fuego', 'tierra'), 'llama_abrasadora': ('Llama abrasadora', 'fuego', 'viento'), 'madera': ('Madera', 'agua', 'tierra'), 'hielo': ('Hielo', 'agua', 'viento')}
+FUSIONES = {a['id']: (a['nombre'], *a['fusion']) for a in ARBOLES if a['fusion']}
 CLASES = {'movilidad': 'Movilidad', 'ataque': 'Ataque', 'defensa': 'Defensa', 'curacion': 'Curación'}
 ROMANO = {1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI'}
 RANGOS = 'EDCBAS'
@@ -23,6 +23,7 @@ RUNAS = {
     'agua': '#....,##...,#.#..,#..#.,#....,#....,#....,#....,#....',
     'tierra': '..#..,.#.#.,#...#,#...#,.#.#.,..#..,.#.#.,#...#,#...#',
     'viento': '#....,##...,#.#..,#..#.,##...,#.#..,#..#.,#....,#....',
+    'rayo': '#....,.#...,..#..,...#.,..#..,.#...,..#..,...#.,....#',
 }
 
 # --- Fórmulas del mod (Progreso.xpPara, Elemental.prepararRango…) ---
@@ -74,6 +75,7 @@ def sec(titulo, cuerpo, id=None):
     return f'<section id="{id or ancla(titulo)}"><h2>{titulo}</h2>{cuerpo}</section>'
 
 
+foto = lambda n, alt, pie='': f'<figure class="foto"><img src="recursos/fotos/{n}.jpg" alt="{e(alt)}" loading="lazy"><figcaption>{pie or e(alt)}</figcaption></figure>'
 P = lambda *ps: ''.join(f'<p>{p}</p>' for p in ps)
 lista = lambda xs: '<ul>' + ''.join(f'<li>{x}</li>' for x in xs) + '</ul>'
 orden = lambda xs: '<ol class="pasos">' + ''.join(f'<li>{x}</li>' for x in xs) + '</ol>'
@@ -97,8 +99,8 @@ def cuadro(cab, filas, nums=(), ids=None):
 GRUPOS = [
     ('Empezar', ['primeros-pasos', 'controles', 'camino', 'mensajes']),
     ('Mecánicas', ['meditar', 'lanzar', 'combate', 'recursos', 'reinos', 'poder', 'afinidades', 'ascension', 'mundo-interior', 'moverse', 'ojos']),
-    ('Hechizos', ['hechizos', 'fuego', 'agua', 'tierra', 'viento', 'fusiones', 'arboles']),
-    ('Mundo y objetos', ['criaturas', 'jefes', 'brechas', 'lugares', 'objetos', 'runas', 'arcanista']),
+    ('Hechizos', ['hechizos', 'fuego', 'agua', 'tierra', 'viento', 'rayo', 'fusiones', 'arboles']),
+    ('Mundo y objetos', ['criaturas', 'jefes', 'brechas', 'estructuras', 'lugares', 'objetos', 'runas', 'arcanista']),
     ('Del mod', ['ajustes', 'hoja-de-ruta']),
 ]
 PAGINAS = {}
