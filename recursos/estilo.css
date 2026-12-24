@@ -134,6 +134,7 @@ figure{margin:0}.foto{margin:.4rem 0 1.2rem;max-width:44rem}.foto img{display:bl
 .ramas{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:1.5rem 2.5rem;align-items:start}
 .dibujo{display:block;width:100%;height:auto;shape-rendering:crispEdges}
 .dibujo path{fill:none;stroke:var(--tinta);stroke-width:.16}.dibujo rect{fill:var(--tinta)}.dibujo rect.h{fill:var(--af,var(--claro));stroke:var(--tinta);stroke-width:.16}
+.dibujo rect.franja{fill:var(--af,var(--claro));opacity:.16}.ramas.porramas{display:block}.porramas .dibujo{max-width:46rem}
 .dibujo text{font:400 1.6px Bloque,monospace;fill:var(--suelo);text-anchor:middle}.dibujo text.h{fill:var(--tinta)}
 
 /* Filtros y calculadoras */
