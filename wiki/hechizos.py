@@ -2,8 +2,8 @@
 from .base import *
 
 EFECTO = {'regeneration': 'Regeneración', 'resistance': 'Resistencia', 'slowness': 'Lentitud', 'absorption': 'Absorción', 'blindness': 'Ceguera', 'invisibility': 'Invisibilidad', 'speed': 'Velocidad', 'strength': 'Fuerza', 'fire_resistance': 'Resistencia al fuego', 'weakness': 'Debilidad',
-    'inamovible': 'Sin retroceso', 'inmovil': 'Inmóvil', 'manto_igneo': 'Manto ígneo', 'water_breathing': 'Respiración acuática', 'barrera_viento': 'Barrera de viento', 'poison': 'Veneno', 'wither': 'Wither', 'haste': 'Prisa minera'}
-SIN_NIVEL = ('water_breathing', 'inamovible', 'inmovil', 'manto_igneo', 'barrera_viento', 'invisibility', 'blindness', 'fire_resistance')
+    'inamovible': 'Sin retroceso', 'inmovil': 'Inmóvil', 'manto_igneo': 'Manto ígneo', 'water_breathing': 'Respiración acuática', 'barrera_viento': 'Barrera de viento', 'poison': 'Veneno', 'wither': 'Wither', 'haste': 'Prisa minera', 'darkness': 'Oscuridad (no ves más allá de unos bloques)', 'slow_falling': 'Caída lenta', 'night_vision': 'Visión nocturna', 'hunger': 'Hambre', 'dolphins_grace': 'Gracia del delfín', 'glowing': 'Brillo'}
+SIN_NIVEL = ('water_breathing', 'inamovible', 'inmovil', 'manto_igneo', 'barrera_viento', 'invisibility', 'blindness', 'fire_resistance', 'darkness', 'slow_falling', 'night_vision', 'dolphins_grace', 'glowing')
 NODO = {}
 for a_ in ARBOLES:
     for n_ in a_['nodos']:
@@ -42,6 +42,12 @@ def detalle(f, h):
     elif t == 'cadena':
         s += [('Daño', f'{num(f["dano"])} al primero'), ('Salta', f'a {f["saltos"]} enemigos más, cada uno a {num(f["radio"])} bloques o menos del anterior'), ('Cada salto', f'pierde un {num(100 - f.get("queda", .8) * 100)} % de fuerza'), ('Alcance', f'{h["alcance"]} bloques')]
         s += [('Paraliza', f'{num(f["segundos_paralisis"], 1)} s')] if f.get('segundos_paralisis') else []
+        s += [('Cura', f'{num(f["cura"])} a los aliados por los que pasa')] if f.get('cura') else []
+    elif t == 'parpadeo':
+        s += [('Alcance', f'{num(f["distancia"])} bloques'), ('Cómo', 'cambias de sitio con quien apuntas' if f.get('intercambiar') else 'apareces donde miras')]
+        s += [('Daño', f'{num(f["dano"])} al llegar, en un radio de {num(f["radio"], 1)} bloques')] if f.get('dano') else []
+    elif t == 'invocar':
+        s += [('Llama a', f'{f["cantidad"]} ' + ('elemental' if f['cantidad'] == 1 else 'elementales') + f' de rango {RANGOS[f["rango"] - 1]} de su afinidad'), ('Pelean contigo', f'{num(f["segundos"])} s. Ocho a la vez como mucho')]
     elif t == 'cono':
         s += [('Daño', num(f['dano']))] if f.get('dano') else [('Daño', 'ninguno')]
         s += [('Zona', f'cono de {num(f["alcance"])} bloques y {num(f["angulo"])}°')]
@@ -209,13 +215,13 @@ def plano(h):
     t = f['tipo']
     propio = t in ('onda', 'propio', 'vuelo') or f.get('forma') == 'cupula' or f.get('en_lanzador')
     lejos = t in ('explosion', 'zona', 'meteoros', 'bloques') and not propio
-    if t == 'propio' and not f.get('radio_aliados') or t in ('vuelo', 'impulso'):
+    if t == 'propio' and not f.get('radio_aliados') or t in ('vuelo', 'impulso', 'parpadeo', 'invocar'):
         return ''
     r = f.get('radio_aliados') or (0 if t == 'cadena' else f.get('radio')) or 0
     r = f['ancho'] / 2 if f.get('forma') == 'muro' else r
     largo = {'cono': f.get('alcance', 0), 'fila': f.get('largo', 0), 'rayo': h['alcance'], 'cadena': h['alcance']}.get(t, 0)
     B = 11
-    esc = next(k for k in (1, 2, 4) if (r * 2 + 1) / k <= B + .01 and (largo + 1) / k <= B)
+    esc = next(k for k in (1, 2, 4, 8) if (r * 2 + 1) / k <= B + .01 and (largo + 1) / k <= B)
     jx, jy = 5, 5 if propio else 10
     cx, cy = 5, 5 if propio else 4 if r / esc <= 4 else 5
     D = lambda x, y: math.hypot(x - cx, y - cy) * esc
@@ -252,7 +258,7 @@ def conseguir(h):
     if h['id'] in NODO:
         a, n = NODO[h['id']]
         r = f' y el reino {n["reino"]}'
-        return f'Nodo {e(n["nombre"])} del <a href="arboles.html#{a["id"]}">árbol {"de" if a["afinidad"] or a["fusion"] else ""} {e(a["nombre"])}</a>: {num(n["coste"])} de Poder, nivel {n["nivel"]}{r}'
+        return f'Nodo {e(n["nombre"])} del <a href="{pag_arbol(a)}">árbol {"de" if a["afinidad"] or a["fusion"] else ""} {e(a["nombre"])}</a>: {num(n["coste"])} de Poder, nivel {n["nivel"]}{r}'
     if h['clase'] == 'movilidad':
         return f'Siempre, al ganar la afinidad {AF[h["afinidad"]]}'
     return 'Al azar al ganar la afinidad: un 44 % si es la principal, un 22 % si es otra'
@@ -297,15 +303,20 @@ INTRO = {
     'agua': ('Mueve a los enemigos: los atrae, los lanza al aire o los aparta. Es la que más cura de más formas.', 'Pega menos que Fuego y Tierra en grado I. Flojea contra Rayo.'),
     'tierra': ('Aguanta. Levanta muros y cúpulas que se deshacen solos y golpea lento y fuerte.', 'Casi todo es lento o de corto alcance. Flojea contra Viento.'),
     'viento': ('Aparta, desvía proyectiles y desaparece. Tiene el único vuelo libre de grado I.', 'Hace poco daño hasta el grado II. Flojea contra Fuego.'),
-    'rayo': ('Salta de un enemigo a otro. Cuantos más haya juntos, mejor.', 'Contra uno solo pega menos que Fuego o Tierra, y casi no aguanta golpes. Flojea contra Tierra.')}
-DON = {'fuego': 'inmune a las llamas', 'agua': 'nadas un 60 % más rápido', 'tierra': 'corres y saltas más sobre suelo natural', 'viento': 'corres y saltas más', 'rayo': 'golpeas y picas más deprisa, y los rayos no te dañan'}
+    'rayo': ('Salta de un enemigo a otro. Cuantos más haya juntos, mejor.', 'Contra uno solo pega menos que Fuego o Tierra, y casi no aguanta golpes. Flojea contra Tierra.'),
+    'metal': ('Corta, clava y se cubre. Da armadura solo por tenerla.', 'Es rara. Flojea contra Rayo y contra Espacio.'),
+    'naturaleza': ('Ata, envenena y cura poco a poco. También llama a criaturas que pelean contigo.', 'Es rara. Sus daños tardan en hacer efecto. Flojea contra Fuego y contra Metal.'),
+    'luz': ('Rayos rectos y curas. Aparece donde mira.', 'Es épica: solo le toca a 1 de cada 40. Contra Oscuridad pega más, y recibe más de ella.'),
+    'oscuridad': ('Ciega, roba vida y se esconde. Cuanto más la usas, más fuerte pega y más caro sale.', 'Es épica. Cada hechizo suyo te sube la <a href="corrupcion.html">corrupción</a>. Contra Luz pega más, y recibe más de ella.'),
+    'espacio': ('Te cambia de sitio, a ti y a los demás.', 'Es épica. Pide apuntar bien y saber dónde vas a caer. Flojea contra Oscuridad.')}
+DON = {'fuego': 'inmune a las llamas', 'agua': 'nadas un 60 % más rápido', 'tierra': 'corres y saltas más sobre suelo natural', 'viento': 'corres y saltas más', 'rayo': 'golpeas y picas más deprisa, y los rayos no te dañan', 'metal': '+4 de armadura y cuesta empujarte', 'naturaleza': 'el hambre baja más despacio', 'luz': 'de día, al aire libre, te curas solo', 'oscuridad': 'a oscuras pegas más', 'espacio': 'alcanzas más lejos con las manos'}
 for a in AF:
     suyos = sorted((h for h in HECHIZOS if h['afinidad'] == a and not h.get('fusion')), key=lambda h: (h['grado'], h['nombre']))
     porclase = [(cn, [h for h in suyos if h['clase'] == c]) for c, cn in CLASES.items()]
     resumen = cuadro(['Hechizo', 'Clase', 'Grado', 'Maná', 'Espera', 'Qué hace'], [(f'<a href="#{h["id"]}">{e(h["nombre"])}</a>', CLASES[h['clase']], ROMANO[h['grado']], num(h['coste_mana']), num(h['enfriamiento'], 1) + ' s', e(h['desc'])) for _, hs in porclase for h in hs], (3, 4))
-    fus = [f'<a href="fusiones.html#{f}">{n}</a> (con {AF[y if x == a else x]})' for f, (n, x, y) in FUSIONES.items() if a in (x, y)]
+    fus = [f'<a href="fusion-{f}.html">{n}</a> (con {AF[y if x == a else x]})' for f, (n, x, y) in FUSIONES.items() if a in (x, y)]
     pagina(a, AF[a], f'Los {len(suyos)} hechizos de {AF[a]}, con daño, zona, duración, coste, enfriamiento y cómo conseguir cada uno.',
-           f'{ficha([("Vence a", af(VENCE[a])), ("Pierde contra", af(VENCIDA[a])), ("Siempre activo", DON[a]), ("Fusiones", ", ".join(fus)), ("Árbol", f"<a href={chr(34)}arboles.html#{a}{chr(34)}>{next(len(x['nodos']) for x in ARBOLES if x['id'] == a)} nodos</a>")])}<p>{INTRO[a][1]}</p>'
+           f'{ficha([("Vence a", afs(VENCE[a])), ("Pierde contra", afs(VENCIDA[a])), ("Siempre activo", DON[a]), ("Fusiones", ", ".join(fus)), ("Árbol", f"<a href={chr(34)}arboles.html#{a}{chr(34)}>{next(len(x['nodos']) for x in ARBOLES if x['id'] == a)} nodos</a>")])}<p>{INTRO[a][1]}</p>'
            + sec('De un vistazo', resumen) + ''.join(sec(cn, (LEER if i == 0 else '') + ''.join(ficha_h(h) for h in hs), ancla(cn)) for i, (cn, hs) in enumerate(porclase)),
            entrada=INTRO[a][0], clase=a, subs=[('De un vistazo', 'de-un-vistazo')] + [(h['nombre'], h['id']) for _, hs in porclase for h in hs])
 for h in HECHIZOS:
@@ -315,7 +326,7 @@ for h in HECHIZOS:
 nec = {c: i for i, c in enumerate(CLASES)}
 filas, atr = [], []
 for h in sorted(HECHIZOS, key=lambda h: (bool(h.get('fusion')), list(AF).index(h['afinidad']), h['grado'], nec[h['clase']], h['nombre'])):
-    quien = f'<a href="fusiones.html#{h["fusion"]}">{FUSIONES[h["fusion"]][0]}</a>' if h.get('fusion') else af(h['afinidad'])
+    quien = f'<a href="fusion-{h["fusion"]}.html">{FUSIONES[h["fusion"]][0]}</a>' if h.get('fusion') else af(h['afinidad'])
     filas.append((f'<a href="{pag_hechizo(h)}#{h["id"]}">{e(h["nombre"])}</a>', quien, CLASES[h['clase']], ROMANO[h['grado']], num(h['coste_mana']), num(h['enfriamiento'], 1) + ' s', e(h['desc'])))
     atr.append((h['afinidad'] if not h.get('fusion') else 'fusion', h['clase'], h['grado'], h['coste_mana'], h['enfriamiento']))
 tabla = cuadro(['Hechizo', 'De', 'Clase', 'Grado', '<button type="button" class="ord" data-ord="mana">Maná</button>', '<button type="button" class="ord" data-ord="espera">Espera</button>', 'Qué hace'], filas, (4, 5))
@@ -330,13 +341,6 @@ pagina('hechizos', f'Los {len(HECHIZOS)} hechizos', f'Tabla de los {len(HECHIZOS
 <fieldset><legend>Grado</legend>{''.join(bot('grado', g, ROMANO[g]) for g in sorted({h['grado'] for h in HECHIZOS}))}</fieldset></div>
 <p id="cuenta" role="status">{len(HECHIZOS)} hechizos</p>
 <div class="hechizos">{cab_}<tbody>{cue_}</div>''', entrada='Diez de grado I y doce superiores por afinidad, más doce por cada fusión. Pulsa «Maná» o «Espera» para ordenar.')
-
-# --- Fusiones ---
-pagina('fusiones', 'Fusiones', f'Las diez fusiones y sus {sum(1 for h in HECHIZOS if h.get("fusion"))} hechizos: qué afinidades piden, cuánto cuestan y qué hacen.', f'''
-{sec('Cómo se abren', P('Necesitas las dos afinidades, aunque una esté al 60 %. Entonces aparece su pestaña en el menú de cultivo, con 26 nodos y doce hechizos: cuatro de grado II (desde el nivel 12), tres de grado III (nivel 24), dos de grado IV (nivel 38), dos de grado V (nivel 55) y una definitiva (nivel 72). Están todos en <a href="arboles.html#vapor">Árboles</a>.', 'Los nodos Mezcla, Reacción, Latido común, Ascensión I y Cénit suben el daño solo de los hechizos de esa fusión: un 100 % entre los cinco. Armonía (12 %) sube todo tu daño mágico; Simbiosis (8 %) y Eco doble (10 %), el de las dos afinidades.', 'Desde el reino 3 gastan además <a href="recursos.html#esencia">esencia</a>: 10 los de grado II, 20 los de grado III, 30 los de grado IV, 40 los de grado V y 50 las definitivas. El daño de una fusión crece con tus estadísticas, con los nodos de su árbol y con los de una sola de sus afinidades: la que pone en su ficha.', 'La segunda afinidad se consigue al despertar, con un <a href="runas.html#grimorios">grimorio</a> o con una <a href="ascension.html">Ascensión</a>. Si una de las dos la has aprendido en un grimorio, el árbol y sus hechizos solo funcionan mientras lo llevas equipado.') + LEER)}
-{''.join(sec(n, f'<p>{af(a)} y {af(b)}.</p>' + ''.join(ficha_h(h).replace('<dl class="defs corta">', f'<dl class="defs corta"><div><dt>Crece con</dt><dd>{AF[h["afinidad"]]}</dd></div>', 1) for h in sorted(HECHIZOS, key=lambda h: h['grado']) if h.get('fusion') == f), f) for f, (n, a, b) in FUSIONES.items())}''',
-    entrada='Dos afinidades abren un árbol nuevo con hechizos que no salen de ninguna de las dos por separado.')
-
 
 # --- Árboles ---
 def arbol(a):
@@ -360,17 +364,34 @@ def arbol(a):
         abre = 'Cada uno de los nueve ojos normales tiene el suyo, con la misma forma y los mismos nodos. Solo ves el de los ojos que tienes, y sus bonos solo cuentan con ese ojo. «Fuerza» es la del efecto de cada uno: está en <a href="ojos.html">Ojos místicos</a>.'
     else:
         abre = {'ojos': 'Se abre al tener un ojo místico y llegar al reino 3.'}.get(a['id'], f'Se abre con {af(a["fusion"][0])} y {af(a["fusion"][1])}.' if a['fusion'] else f'Se abre con la afinidad {af(a["afinidad"])}.' if a['afinidad'] else 'Abierto desde el principio.')
-    return sec('El árbol de tu ojo' if a['ojo'] and a['ojo'] != 'velada' else e(a['nombre']), f'<p>{abre} Entero cuesta {num(sum(n["coste"] for n in ns))} de Poder.</p><div class="ramas"><svg class="dibujo {a["afinidad"] or ""}" viewBox="0 0 {(x1 - x0) * 3 + 4} {y1 * 3 + 4}" role="img" aria-label="Forma del árbol: {len(ns)} nodos. La tabla dice de cuál depende cada uno."><path d="{lin}"/>{caj}</svg>'
-               + cuadro(['Nodo', 'Qué da', 'Poder', 'Nivel', 'Reino', 'Antes'], filas, (2, 3, 4)) + '</div>', a['id'])
+    return sec('Su árbol' if a['fusion'] else 'El árbol de tu ojo' if a['ojo'] and a['ojo'] != 'velada' else e(a['nombre']), f'<p>{abre} Entero cuesta {num(sum(n["coste"] for n in ns))} de Poder.</p><div class="ramas"><svg class="dibujo {a["afinidad"] or ""}" viewBox="0 0 {(x1 - x0) * 3 + 4} {y1 * 3 + 4}" role="img" aria-label="Forma del árbol: {len(ns)} nodos. La tabla dice de cuál depende cada uno."><path d="{lin}"/>{caj}</svg>'
+               + cuadro(['Nodo', 'Qué da', 'Poder', 'Nivel', 'Reino', 'Antes'], filas, (2, 3, 4)) + '</div>', 'arbol' if a['fusion'] else a['id'])
+
+# --- Fusiones ---
+de_fusion = lambda f: sorted((h for h in HECHIZOS if h.get('fusion') == f), key=lambda h: h['grado'])
+A_ID = {a['id']: a for a in ARBOLES}
+pagina('fusiones', 'Fusiones', f'Las {len(FUSIONES)} fusiones y sus {sum(1 for h in HECHIZOS if h.get("fusion"))} hechizos: qué afinidades piden, cuánto cuestan y qué hacen.', f'''
+{sec('Cuál sale de cada pareja', P('Busca tu afinidad en una fila y la otra en una columna.') + '<div class="rueda" tabindex="0" role="region" aria-label="Fusión de cada pareja"><table class="parejas"><thead><tr><th scope="col">Con</th>' + ''.join(f'<th scope="col">{af(a)}</th>' for a in AF) + '</tr></thead><tbody>' + ''.join(f'<tr><th scope="row">{af(a)}</th>' + ''.join('<td data-t="' + AF[b] + '">' + next((f'<a href="fusion-{f}.html">{n}</a>' for f, (n, x, y) in FUSIONES.items() if {x, y} == {a, b}), '') + '</td>' for b in AF) + '</tr>' for a in AF) + '</tbody></table></div>', 'parejas')}
+{sec('Cómo se abren', P('Necesitas las dos afinidades, aunque una esté al 60 %. Entonces aparece su pestaña en el menú de cultivo, con 26 nodos y doce hechizos: cuatro de grado II (desde el nivel 12), tres de grado III (nivel 24), dos de grado IV (nivel 38), dos de grado V (nivel 55) y una definitiva (nivel 72). El árbol de cada una está en su página.', 'Los nodos Mezcla, Reacción, Latido común, Ascensión I y Cénit suben el daño solo de los hechizos de esa fusión: un 100 % entre los cinco. Armonía (12 %) sube todo tu daño mágico; Simbiosis (8 %) y Eco doble (10 %), el de las dos afinidades.', 'Desde el reino 3 gastan además <a href="recursos.html#esencia">esencia</a>: 10 los de grado II, 20 los de grado III, 30 los de grado IV, 40 los de grado V y 50 las definitivas. El daño de una fusión crece con tus estadísticas, con los nodos de su árbol y con los de una sola de sus afinidades: la que pone en su ficha.', 'La segunda afinidad se consigue al despertar, con un <a href="runas.html#grimorios">grimorio</a> o con una <a href="ascension.html">Ascensión</a>. Si una de las dos la has aprendido en un grimorio, el árbol y sus hechizos solo funcionan mientras lo llevas equipado.', 'Las que llevan Oscuridad suben la <a href="corrupcion.html">corrupción</a>.'))}
+{sec('Todas', cuadro(['Fusión', 'Necesita', 'Hechizos'], [(f'<a href="fusion-{f}.html">{n}</a>', f'{af(a)} y {af(b)}', ', '.join(hech(h['id']) for h in de_fusion(f))) for f, (n, a, b) in FUSIONES.items()]))}''',
+    entrada='Dos afinidades abren un árbol nuevo con hechizos que no salen de ninguna de las dos por separado. Hay una por cada pareja.')
+HIJAS['fusiones'] = [f'fusion-{f}' for f in FUSIONES]
+for f, (n, a, b) in FUSIONES.items():
+    hs = de_fusion(f)
+    pagina(f'fusion-{f}', n, f'Los {len(hs)} hechizos de {n}, la fusión de {AF[a]} y {AF[b]}, y su árbol.',
+           sec('De un vistazo', cuadro(['Hechizo', 'Clase', 'Grado', 'Maná', 'Espera', 'Qué hace'], [(f'<a href="#{h["id"]}">{e(h["nombre"])}</a>', CLASES[h['clase']], ROMANO[h['grado']], num(h['coste_mana']), num(h['enfriamiento'], 1) + ' s', e(h['desc'])) for h in hs], (3, 4)))
+           + sec('Hechizos', LEER + ''.join(ficha_h(h).replace('<dl class="defs corta">', f'<dl class="defs corta"><div><dt>Crece con</dt><dd>{AF[h["afinidad"]]}</dd></div>', 1) for h in hs))
+           + arbol(A_ID[f]), entrada=f'Fusión de {af(a)} y {af(b)}. <a href="fusiones.html">Cómo se abren las fusiones</a>.')
 
 
 DUDAS = {'Más daño': 'Foco e Intensidad en tu afinidad, y Calma en Espíritu. Más adelante, Filo de la mente', 'Subir más deprisa': 'Respirar, Hondura, Vacío y Raíz del loto en Meditación', 'Aguantar más': 'Fibra, Piel dura, Hueso de hierro y Corazón fuerte en Cuerpo', 'Lanzar más veces': 'Canal y Ahorro en Meridianos, Fluidez en tu afinidad y Memoria en Espíritu, que además da más hechizos por hueco', 'Moverte mejor': 'Segundo impulso y Salto en el aire en Cuerpo', 'Sacar partido a una fusión': 'Unión, Mezcla y Cauce común en su árbol: el segundo hechizo de grado II y el primero de grado III salen de ahí', 'Ver más con la Mirada Velada': 'Tanteo, Contar pasos y Rumor en su árbol'}
 nn = sum(len(a['nodos']) for a in ARBOLES)
 pagina('arboles', 'Árboles de habilidades', f'Los {len(ARBOLES)} árboles con sus {nn} nodos: qué da cada uno, cuánto Poder cuesta y qué pide.', f'''
 {sec('Qué comprar primero', cuadro(['Si quieres', 'Empieza por'], list(DUDAS.items())) + P('Se compran con el <a href="poder.html">Poder</a> de cada árbol, meditando o en el Mundo Interior. No se pueden devolver. En los dibujos, los cuadros claros dan un hechizo.'))}
-{''.join(arbol(a) for a in ARBOLES if a['ojo'] in (None, 'ambar', 'velada'))}''', entrada=f'{len(ARBOLES)} árboles y {nn} nodos. Los de afinidad tienen todos la misma forma, y los de fusión también: cambian los hechizos y un nodo. Los de los nueve ojos normales son iguales.')
+{''.join(arbol(a) for a in ARBOLES if a['ojo'] in (None, 'ambar', 'velada') and not a['fusion'])}
+{sec('Los de las fusiones', P('Están en la página de cada una: ' + ', '.join(f'<a href="{pag_arbol(a)}">{e(a["nombre"])}</a>' for a in ARBOLES if a['fusion']) + '.'))}''', entrada=f'{len(ARBOLES)} árboles y {nn} nodos. Los de afinidad tienen todos la misma forma, y los de fusión también: cambian los hechizos y un nodo. Los de los nueve ojos normales son iguales.')
 for a in ARBOLES:
     if a['id'] in ('fuego', 'vapor', 'ojo_ambar') or not a['afinidad'] and not a['fusion'] and a['ojo'] in (None, 'velada'):
         for n in a['nodos']:
             if not n.get('hechizo'):
-                EXTRA.append((n['nombre'], f'arboles.html#{a["id"]}', 'Nodo' + ('' if a['afinidad'] else ' de fusión' if a['fusion'] else ' de tu ojo' if a['ojo'] == 'ambar' else f' de {a["nombre"]}'), n['da'].replace(': Ojo de Ámbar', '').replace(' de Fuego', '').replace(' de Vapor', ' de esa fusión')))
+                EXTRA.append((n['nombre'], pag_arbol(a), 'Nodo' + ('' if a['afinidad'] else ' de fusión' if a['fusion'] else ' de tu ojo' if a['ojo'] == 'ambar' else f' de {a["nombre"]}'), n['da'].replace(': Ojo de Ámbar', '').replace(' de Fuego', '').replace(' de Vapor', ' de esa fusión')))

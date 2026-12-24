@@ -12,12 +12,12 @@ TECLAS = {
         'No importa qué objeto lleves en ese hueco: el hechizo va con el hueco, no con el objeto.']),
     'X': ('Conjuro 2', 'Segunda tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Al descifrar tu runa', 'lanzar', [
         'Al principio cada hueco admite un solo hechizo. El nodo Memoria del árbol Espíritu añade el segundo; Memoria honda, el tercero, y Memoria perfecta, el cuarto.',
-        'Así puedes juntar varios en el hueco de tu arma y lanzarlos sin cambiar de objeto.']),
+        'Así puedes juntar varios en el hueco de tu arma y lanzarlos sin cambiar de objeto.', 'Con Shift o Ctrl pulsado, cada tecla lanza otro hechizo distinto, de grado II en adelante.']),
     'C': ('Conjuro 3', 'Tercera tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Al descifrar tu runa', 'lanzar', ['Funciona igual que X.']),
-    'V': ('Conjuro 4', 'Cuarta tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Al descifrar tu runa', 'lanzar', ['Con las cuatro teclas y los nueve huecos tienes sitio para 36 hechizos.']),
+    'V': ('Conjuro 4', 'Cuarta tecla de hechizo del mismo hueco.', 'El maná del hechizo', 'Al descifrar tu runa', 'lanzar', ['Con las cuatro teclas y los nueve huecos tienes sitio para 36 hechizos, y otros tantos con Shift y con Ctrl.']),
     'K': ('Panel de conjuros', 'Cambia qué hechizo va en cada hueco y tecla.', 'Nada', 'Siempre', 'lanzar', [
         'A la izquierda, tus hechizos; a la derecha, los 9 huecos por las 4 teclas. Clic en un hechizo y clic en una casilla para ponerlo.',
-        'Clic derecho vacía la casilla. Sin nada elegido, un clic en una casilla ocupada coge ese hechizo para moverlo.']),
+        'Clic derecho vacía la casilla. Sin nada elegido, un clic en una casilla ocupada coge ese hechizo para moverlo.', 'El botón «Página» cambia entre las teclas solas, con Shift y con Ctrl. «Darle unos sellos» le pone una serie de teclas al hechizo elegido.']),
     'J': ('Menú de cultivo', 'Nivel, estadísticas, árboles, multiplicador de meditación y Velo Astral.', 'Nada', 'Siempre', 'reinos', [
         'En «Resumen» repartes puntos con los botones «+» en cualquier momento y ves qué pide el siguiente reino.',
         'Los nodos de los árboles solo se compran meditando o dentro de tu Mundo Interior. Fuera los puedes mirar.',
@@ -34,6 +34,10 @@ TECLAS = {
         'La rueda del ratón cambia la escala. La ruta sale blanca hasta donde llegas y roja a partir de ahí.', 'No puedes usarlo hasta 10 segundos después de pegar o recibir un golpe.']),
     'H': ('Abrir el ojo', 'Abre o cierra tu ojo místico.', 'De 3 a 6 de maná por segundo', 'Reino 3, si tienes un ojo', 'ojos', ['Si te quedas sin maná se cierra solo.', 'La Mirada Velada es la excepción: está siempre abierta y no gasta. H no hace nada con ella hasta que completes el ritual del Velo Rasgado.']),
     'Y': ('Cambiar de ojo', 'Pasa al siguiente ojo si tienes más de uno.', 'Nada', 'Reino 3, con dos ojos', 'ojos', ['Si el ojo estaba abierto, el nuevo queda abierto también.']),
+    'G': ('Usar habilidad', 'Enciende, apaga o lanza la habilidad que tengas en esta tecla.', 'Depende de la habilidad', 'Al conseguir una', 'habilidades', ['Se elige cuál en Saberes, con O.']),
+    'O': ('Saberes y encargos', 'Tus habilidades, los encargos del día, la corrupción y la calidad de los efectos.', 'Nada', 'Siempre', 'habilidades', ['Aquí se firma también el pacto del día.']),
+    'I': ('Taller de conjuros', 'Compone un hechizo tuyo con forma, efectos y modificadores.', 'Nada', 'Reino 3', 'taller', ['Para componer tienes que estar junto a un atril, una mesa de encantamientos o un altar de runas, o en tu Mundo Interior.']),
+    'Alt': ('Trazar sellos', 'Mantenlo y pulsa dos, tres o cuatro teclas de conjuro: sale el hechizo que tenga esa serie.', 'El maná del hechizo', 'Siempre', 'lanzar', ['Es Alt izquierdo. El hechizo sale sin importar qué hueco tengas elegido.']),
     '1-9': ('Huecos de la barra', 'Eligen de qué hueco salen los hechizos.', 'Nada', 'Siempre', 'lanzar', ['Son las teclas de siempre de Minecraft. Una raya de color encima del hueco avisa de que tiene hechizos.']),
 }
 FILAS = ['1234567890', 'QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM']
@@ -52,7 +56,7 @@ def teclado(destino):
             else:
                 s += f'<span class="t" aria-hidden="true">{k}</span>'
         s += '</div>'
-    s += f'<div class="fila f4"><a class="t viva est larga" href="{destino}#{tid("Espacio")}" data-k="Espacio">Espacio</a></div>'
+    s += f'<div class="fila f4"><a class="t viva est larga" href="{destino}#{tid("Espacio")}" data-k="Espacio">Espacio</a><a class="t viva" href="{destino}#{tid("Alt")}" data-k="Alt">Alt</a></div>'
     return (f'<div class="teclado">{s}</div><p class="leyenda"><span><i class="mana"></i>gasta maná</span><span><i class="est"></i>gasta estamina</span><span><i class="dos"></i>las dos</span><span><i></i>no gasta</span></p>')
 
 
@@ -62,21 +66,21 @@ def panel(k):
             + ficha([('Gasta', g), ('La tienes', d)]) + f'<p><a href="{p}.html">Cómo funciona: {PAGNOM[p]}</a></p></article>')
 
 
-PAGNOM = {'meditar': 'Meditar', 'lanzar': 'Lanzar hechizos', 'reinos': 'Niveles y reinos', 'mundo-interior': 'Mundo Interior', 'moverse': 'Moverse', 'ojos': 'Ojos místicos'}
+PAGNOM = {'meditar': 'Meditar', 'lanzar': 'Lanzar hechizos', 'reinos': 'Niveles y reinos', 'mundo-interior': 'Mundo Interior', 'moverse': 'Moverse', 'ojos': 'Ojos místicos', 'habilidades': 'Habilidades', 'taller': 'Conjuros propios'}
 RESUMEN_REINO = {
     1: 'Descubres tu afinidad, reúnes maná y consigues un núcleo E.', 2: 'Grado II, Viaje del Viento, saltos en el aire y PvP.', 3: 'Esencia, paso de sombra, ojos y los primeros jefes.',
-    4: 'Velo Astral y primera Ascensión.', 5: 'Segunda Ascensión. Hay que haber vencido a los dos jefes.', 6: 'La definitiva de tu afinidad.', 7: 'El último tramo, hasta el nivel 100.'}
+    4: 'Velo Astral, Santuario del Alba y primera Ascensión.', 5: 'Segunda Ascensión. Hay que haber vencido al Coloso y a la Dama.', 6: 'La definitiva de tu afinidad.', 7: 'El último tramo, hasta el nivel 100.'}
 
 # --- Portada ---
 regla = ''.join(f'<li style="--n:{TOPES[r] - TOPES[r - 1]}"><a href="camino.html#reino-{r}"><b>{r}</b><strong>{REINO[r]}</strong><span>nivel {TOPES[r - 1] or 1} a {TOPES[r]}</span><span>{RESUMEN_REINO[r]}</span></a></li>' for r in range(1, 8))
-QUE_AF = {'fuego': 'Daño que sigue quemando. Te propulsas.', 'agua': 'Atrae, empuja y cura. Nadas a chorro.', 'tierra': 'Muros, cúpulas y aguante. Vuelas sobre una roca.', 'viento': 'Aparta, desvía flechas y desaparece. Vuelas libre.', 'rayo': 'Salta entre enemigos y paraliza. Te deslizas a ras de suelo.'}
-pagina('index', 'Inicio', 'Wiki de Crónicas del Despertar, un mod de magia para Minecraft Java: controles, mecánicas, 230 hechizos, reinos, criaturas y objetos con sus números.', f'''
+QUE_AF = {'fuego': 'Daño que sigue quemando. Te propulsas.', 'agua': 'Atrae, empuja y cura. Nadas a chorro.', 'tierra': 'Muros, cúpulas y aguante. Vuelas sobre una roca.', 'viento': 'Aparta, desvía flechas y desaparece. Vuelas libre.', 'rayo': 'Salta entre enemigos y paraliza. Te deslizas a ras de suelo.', 'metal': 'Corta y se cubre. Patinas sobre chapas.', 'naturaleza': 'Ata, envenena y cura. Te columpias en una liana.', 'luz': 'Rayos rectos y curas. Apareces donde miras.', 'oscuridad': 'Roba vida y ciega. Te hundes en un charco y sales en otro.', 'espacio': 'Cambia las cosas de sitio, y a ti con ellas.'}
+pagina('index', 'Inicio', 'Wiki de Crónicas del Despertar, un mod de magia para Minecraft Java: controles, mecánicas, ' + str(len(HECHIZOS)) + ' hechizos, reinos, criaturas y objetos con sus números.', f'''
 <header class="portada"><h1>Crónicas del Despertar</h1><p>Mod de magia para Minecraft Java 26.1.2 con NeoForge. Despiertas con una afinidad que no eliges, meditas para descubrirla y subes por siete reinos.</p>
 <p>¿Acabas de entrar? <a href="primeros-pasos.html">Primeros pasos</a> te lleva hasta tu primer hechizo.</p></header>
 <section id="teclas" class="mandos"><div>{teclado('controles.html')}</div><div class="visor" aria-live="polite">{''.join(panel(k) for k in TECLAS)}</div></section>
 <section id="reino"><h2>¿En qué reino estás?</h2><p>Lo pone arriba a la izquierda en tu pantalla, junto al nivel. Cada tramo lleva a lo que puedes hacer en él y a cómo pasar al siguiente.</p><ol class="regla">{regla}</ol></section>
 <section id="afinidades"><h2>¿Qué runa te ha salido?</h2><ul class="runas">{''.join(f'<li><a class="{a}" href="{a}.html">{runa(a)}<strong>{AF[a]}</strong><span>{QUE_AF[a]}</span></a></li>' for a in AF)}</ul></section>
-<section id="estado"><h2>Antes de jugar</h2><p>El mod está en desarrollo y todavía no hay descarga pública. Hay una versión jugable de principio a fin con cinco afinidades, y sus números van a cambiar: la <a href="hoja-de-ruta.html">hoja de ruta</a> dice qué falta. Además de NeoForge necesita el mod Player Animation Library en el cliente.</p></section>''', titulo='Crónicas del Despertar: wiki del mod')
+<section id="estado"><h2>Antes de jugar</h2><p>El mod está en desarrollo y todavía no hay descarga pública. Hay una versión jugable de principio a fin con diez afinidades, y sus números van a cambiar: la <a href="hoja-de-ruta.html">hoja de ruta</a> dice qué falta. Además de NeoForge necesita el mod Player Animation Library. JEI es opcional: si lo tienes, enseña las recetas del altar y las fusiones.</p></section>''', titulo='Crónicas del Despertar: wiki del mod')
 
 for k, v in TECLAS.items():
     EXTRA.append((f'{k} · {v[0]}', f'controles.html#{tid(k)}', 'Tecla', v[1]))
@@ -86,7 +90,7 @@ pagina('primeros-pasos', 'Primeros pasos', 'De entrar al mundo a lanzar el prime
 {sec('Tu primer hechizo', orden([
     f'<h3>Espera a despertar</h3>{P("Tres segundos después de entrar por primera vez, una espiral te rodea y aparece una runa grande en pantalla. Es la de tu afinidad, sin decirte cuál.")}',
     f'<h3>Siéntate</h3>{P(f"Busca un sitio sin monstruos, de pie en el suelo y fuera del agua, y pulsa {tecla('M')}. Arriba sale la runa con una barra: «Descifrando la runa…».", "Son 30 segundos. Si te interrumpen, los que lleves se guardan y sigues después desde ahí.")}',
-    f'<h3>Lee tu afinidad</h3>{P("Sale en grande: Fuego, Agua, Tierra, Viento o Rayo. En el chat aparecen tus cinco hechizos: el de movilidad de esa afinidad y cuatro al azar entre los otros nueve de grado I.")}',
+    f'<h3>Lee tu afinidad</h3>{P("Sale en grande: es una de las diez. En el chat aparecen tus cinco hechizos: el de movilidad de esa afinidad y cuatro al azar entre los otros nueve de grado I.")}',
     f'<h3>Levántate y lanza</h3>{P(f"Pulsa {tecla('M')} para levantarte. Elige un hueco del 1 al 5, apunta y pulsa {tecla('Z')}. El nombre del hechizo está abajo a la derecha de la barra.", "Tienes 100 de maná y un hechizo de grado I cuesta entre 8 y 22.")}']))}
 {sec('La primera hora', orden([
     f'<h3>Compra los tres primeros nodos</h3>{P(f"Siéntate, abre {tecla('J')} y mira las pestañas. Con {num(20)} de Poder en cada árbol tienes Foco (+10 % de daño con tu afinidad), Canal (+25 de maná) y Fibra (+4 de vida). Respirar, en el árbol Meditación, cuesta 15 y hace que todo lo demás llegue antes.")}',
@@ -94,8 +98,8 @@ pagina('primeros-pasos', 'Primeros pasos', 'De entrar al mundo a lanzar el prime
     f'<h3>Medita donde te favorece</h3>{P(f"Tu terreno suma 0,5 al multiplicador y tener tu elemento cerca lo deja en 0,8. Una hoguera ya vale para Fuego. Está todo en <a href={chr(34)}meditar.html#multiplicador{chr(34)}>Meditar</a>.")}',
     f'<h3>Caza un núcleo E</h3>{P(f"Lo sueltan los <a href={chr(34)}criaturas.html{chr(34)}>elementales</a> cercanos al centro del mundo, poco más de la mitad de las veces. Te hará falta en el nivel 10 para pasar al reino 2. Que el último golpe sea tuyo.")}']))}
 {sec('Lo que se tira al despertar', P('Todo se decide en ese momento y está escondido hasta que descifras la runa.') + def_([
-    ('Afinidad principal', 'Fuego, Agua, Tierra o Viento, un 22 % cada una. Rayo es rara: un 11 %.'),
-    ('Segunda afinidad', f'La tiene 1 de cada 4 personas. Te da su hechizo de movilidad, otros dos al azar y hasta 16 de los 26 nodos de su árbol. Puede ser cualquiera de las otras cuatro. Más en <a href="afinidades.html">Afinidades</a>.'),
+    ('Afinidad principal', 'Fuego, Agua, Tierra o Viento, un 17,5 % cada una. Rayo, Metal y Naturaleza son raras: un 7,3 % cada una. Luz, Oscuridad y Espacio son épicas: un 2,5 % cada una.'),
+    ('Segunda afinidad', f'La tiene 1 de cada 4 personas. Te da su hechizo de movilidad, otros dos al azar y hasta 16 de los 26 nodos de su árbol. Puede ser cualquiera de las otras nueve. Más en <a href="afinidades.html">Afinidades</a>.'),
     ('Talento', 'Multiplica toda la experiencia que ganas, entre 0,8 y 1,5. La mitad de los jugadores queda por debajo de 1,05 y solo 3 de cada 10 pasan de 1,2. El juego no te lo enseña.'),
     ('Ojo místico', 'Un 5 % de tener uno, dormido hasta el reino 3, y un 0,1 % de tener la <a href="ojos.html">Mirada Velada</a>.')]) + P('La única forma de repetir la tirada es la <a href="objetos.html#piedra-del-renacer">Piedra del Renacer</a>, que sueltan los jefes muy de vez en cuando.'))}''',
     entrada='De entrar al mundo a lanzar tu primer hechizo hay menos de un minuto, y la mitad la pasas sentado.')
@@ -126,8 +130,8 @@ def pantalla():
 grupo = lambda ks: ''.join(f'<article class="tecla" id="{tid(k)}"><h3>{tecla(k)} {TECLAS[k][0]}</h3><p class="fuerte">{TECLAS[k][1]}</p>{ficha([("Gasta", TECLAS[k][2]), ("La tienes", TECLAS[k][3])])}{P(*TECLAS[k][5])}<p><a href="{TECLAS[k][4]}.html">{PAGNOM[TECLAS[k][4]]}</a></p></article>' for k in ks)
 pagina('controles', 'Controles', 'Todas las teclas del mod, una a una: qué hacen, qué gastan y desde cuándo las tienes. También qué significa cada cosa que sale en pantalla.', f'''
 <div class="solo">{teclado('controles.html')}</div>
-{sec('Magia', grupo(['1-9', 'Z', 'X', 'C', 'V', 'K']))}
-{sec('Cultivo', grupo(['M', 'J', 'N']))}
+{sec('Magia', grupo(['1-9', 'Z', 'X', 'C', 'V', 'Alt', 'K', 'I', 'G']))}
+{sec('Cultivo', grupo(['M', 'J', 'N', 'O']))}
 {sec('Movimiento', grupo(['R', 'Espacio', 'B', 'U']))}
 {sec('Ojos', grupo(['H', 'Y']))}
 {sec('Con el ratón', cuadro(['Dónde', 'Qué haces', 'Qué pasa'], [
@@ -135,10 +139,14 @@ pagina('controles', 'Controles', 'Todas las teclas del mod, una a una: qué hace
     ('Altar de runas', 'Clic con una runa, y el arma o armadura en la mano secundaria', 'La grabas'),
     ('Altar de runas', 'Clic con la mano principal vacía', 'Empieza la <a href="ascension.html">Ascensión</a>, si cumples lo que pide'),
     ('Altar de runas, en el Velo Astral', 'Clic con una Lágrima del Velo', 'Empieza el <a href="ojos.html#velo-rasgado">ritual del Velo Rasgado</a>'),
+    ('Altar de runas', 'Clic con un artefacto, y un núcleo u otro artefacto en la mano secundaria', 'Sube de nivel o se funden en uno: está en <a href="artefactos.html#altar">Artefactos</a>'),
+    ('Altar de runas, con 8 bloques de amatista alrededor', 'Clic con un Foco de invocación, y 4 de una ofrenda en la mano secundaria', '<a href="jefes.html#llamarlos">Llamas a un jefe</a>'),
+    ('Inventario', 'Clic en la tercera pestaña', 'Los tres huecos de <a href="artefactos.html">artefactos</a>'),
     ('Inventario', 'Clic en la segunda pestaña', 'Los tres huecos de <a href="runas.html#grimorios">grimorios</a>'),
     ('Cristal de maná', 'Clic derecho con él en la mano', 'Recuperas el maná que guarda'),
     ('Incienso', 'Clic derecho con él en la mano', '5 minutos de meditación mejorada'),
     ('Llave de Brecha', 'Clic derecho sobre un bloque', 'Abre una <a href="brechas.html">Brecha</a> ahí'),
+    ('Llave del alba', 'Clic derecho con ella en la mano', 'Vas al <a href="lugares.html#santuario-del-alba">Santuario del Alba</a>. Otra vez, y vuelves'),
     ('Piedra del Renacer', 'Clic derecho con ella en la mano', 'Repite tu despertar, sin preguntar')]))}
 {sec('Qué sale en pantalla', pantalla() + '<ol class="numeros">' + ''.join(f'<li>{x}</li>' for x in [
     '<b>Maná.</b> Lo que gastan los hechizos, los ojos y los viajes.',
@@ -149,7 +157,7 @@ pagina('controles', 'Controles', 'Todas las teclas del mod, una a una: qué hace
     '<b>Huecos con hechizos.</b> Una raya del color de la afinidad.',
     '<b>Hechizos del hueco elegido</b>, con su tecla. En gris y con los segundos que faltan si están en enfriamiento.']) + '</ol>' + P('Las barras de maná y estamina se pueden poner en vertical a los lados o debajo de los corazones y el hambre. Se cambia en <a href="ajustes.html">Ajustes</a>.'))}
 {sec('Cambiar las teclas', P('En Opciones, Controles, Asignación de teclas, apartado «Crónicas del Despertar». Si una sale en rojo, otro mod o el propio juego usa la misma.', 'En Minecraft, C y X ya se usan en modo creativo para guardar y cargar barras de objetos. En supervivencia no molestan.'))}''',
-    entrada='El mod añade trece teclas y le da otro uso al espacio. Pulsa una para ir a su explicación.')
+    entrada='El mod añade diecisiete teclas y le da otro uso al espacio. Pulsa una para ir a su explicación.')
 
 
 # --- Camino ---
@@ -157,7 +165,7 @@ def nodos_de(r):
     """Nodos que piden ese reino, agrupados. Los árboles de afinidad son iguales entre sí."""
     s = []
     for a in ARBOLES:
-        if a['id'] in ('agua', 'tierra', 'viento', 'rayo') or a['fusion'] and a['id'] != 'vapor' or a['ojo'] and a['ojo'] != 'ambar':
+        if a['afinidad'] and a['id'] != 'fuego' or a['fusion'] and a['id'] != 'vapor' or a['ojo'] and a['ojo'] != 'ambar':
             continue
         ns = [n for n in a['nodos'] if n['reino'] == r]
         if ns:
@@ -185,19 +193,19 @@ pagina('camino', 'Qué hacer en cada reino', 'Guía por reinos: qué estrenas en
 {paso(2, [f'Hechizos de grado II, que se compran en los árboles.', f'El <a href="moverse.html#viaje-del-viento">Viaje del Viento</a> ({tecla("U")}), hasta 900 bloques.', 'El PvP: desde aquí los hechizos de otros jugadores del reino 2 o más te dañan, y los tuyos a ellos.'], [
     'Compra Salto en el aire (nivel 10) en Cuerpo y Memoria (nivel 10) en Espíritu: un segundo hechizo en cada hueco y todos un 5 % más baratos.', 'Fabrica una <a href="objetos.html#llave-de-brecha">llave de Brecha</a> con 4 núcleos E. A tu reino abre una de rango D: 3 oleadas sin jefe.', 'Cambia los núcleos E que te sobren al arcanista: 3 esmeraldas por cada 2.'], [
     '<h3>Consigue un núcleo D</h3><p>Elementales a partir de 1.500 bloques, una Brecha D, los cofres de las estructuras u ocho núcleos E con una amatista tallada.</p>',
-    '<h3>Prepárate para pelear</h3><p>Al empezar te levantas solo y aparecen cinco elementales de rango D a 7 bloques: uno de cada afinidad. Hazlo con el maná lleno, en terreno abierto y fuera del Mundo Interior.</p>',
+    '<h3>Prepárate para pelear</h3><p>Al empezar te levantas solo y aparecen cinco elementales de rango D a 7 bloques: de Fuego, Agua, Tierra, Viento y Rayo. Hazlo con el maná lleno, en terreno abierto y fuera del Mundo Interior.</p>',
     '<h3>Medita en el nivel 20</h3><p>Tienes 3 minutos para acabar con los cinco.</p>'])}
 {paso(3, ['Hechizos de grado III.', 'La <a href="recursos.html#esencia">esencia</a>: desde aquí las fusiones la gastan, también las de grado II.', f'El <a href="moverse.html#paso-de-sombra">paso de sombra</a> ({tecla("B")}).', f'Tu <a href="ojos.html">ojo místico</a> ({tecla("H")}), si tienes uno.', 'Brechas de rango C con tu llave: son las primeras con <a href="jefes.html">jefe</a>.'], [
-    'Empieza a cazar jefes. Cada uno da un grimorio, que <a href="runas.html#grimorios">equipado</a> potencia tu afinidad o te abre otra entera, y Fragmentos de Ascensión.', 'Compra Dominio (nivel 28): +25 % de daño con tu afinidad.', 'Compra Centinela del cuerpo (nivel 30) si meditas en sitios peligrosos.'], [
+    'Empieza a cazar jefes. Cada uno da un grimorio, que <a href="runas.html#grimorios">equipado</a> potencia tu afinidad o te abre otra entera, y Fragmentos de Ascensión.', 'Compra Dominio (nivel 28): +25 % de daño con tu afinidad.', 'Compra Centinela del cuerpo (nivel 30) si meditas en sitios peligrosos.', 'Compón tu primer <a href="taller.html">conjuro propio</a>.', 'Fabrica un <a href="jefes.html#llamarlos">Foco de invocación</a> para llamar a los jefes cuando quieras.'], [
     '<h3>Consigue un núcleo C</h3><p>Brechas C, elementales a partir de 3.000 bloques, los cofres escondidos y de jefe de las estructuras u ocho núcleos D.</p>',
     f'<h3>Medita en el nivel 35, fuera del Mundo Interior</h3><p>En cuanto salga «Empieza la ruptura», pulsa {tecla("M")} para levantarte.</p>',
     '<h3>Esquiva diez rayos</h3><p>Cae uno cada 2 segundos donde estabas. Un círculo lo marca 0,9 segundos antes: aléjate más de 2 bloques. Cada rayo que te da quita el 20 % de tu vida máxima. Solo fallas si mueres.</p>'])}
-{paso(4, ['El <a href="lugares.html#velo-astral">Velo Astral</a>, desde el menú de cultivo.', 'La primera <a href="ascension.html">Ascensión</a>, en el nivel 40.', 'Hechizos de grado IV, desde el nivel 38.'], [
+{paso(4, ['El <a href="lugares.html#velo-astral">Velo Astral</a>, desde el menú de cultivo.', 'El <a href="lugares.html#santuario-del-alba">Santuario del Alba</a>, con su llave.', 'La primera <a href="ascension.html">Ascensión</a>, en el nivel 40.', 'Hechizos de grado IV, desde el nivel 38.'], [
     'Medita en el Velo: suma 2 al multiplicador y te pone en ×3 sin incienso ni cojín.', 'Deja de cazar monstruos normales. Desde aquí dan solo el 10 % de su experiencia; los elementales y los jefes, toda.', 'Junta 2 Fragmentos y haz la primera Ascensión.', 'Compra Raíz del loto (nivel 40) en Meditación: +40 % de Poder y experiencia al meditar.'], [
-    '<h3>Consigue un núcleo B</h3><p>Cualquier elemental del Velo es de rango B o más.</p>', '<h3>Medita en el nivel 50 dentro del Velo</h3><p>Son 8 segundos sin que te toquen. Limpia antes la isla. No vale hacerlo desde el Mundo Interior.</p>'])}
-{paso(5, ['La segunda Ascensión, en el nivel 60.', 'Hechizos de grado V: los de cada fusión en los niveles 55 y 61, y los de tu afinidad en el 56 y el 60.'], ['Acaba de vencer a los dos jefes si te falta alguno. El Coloso sale en Brechas de Fuego y Viento; la Dama, en las de Agua, Tierra y Rayo.', 'Guarda 5 Fragmentos: 4 para la segunda Ascensión y 1 para la barrera.', 'Si tienes la Mirada Velada, ya puedes intentar el <a href="ojos.html#velo-rasgado">ritual del Velo Rasgado</a>. Es lo más difícil del mod.'], [
-    '<h3>Vence al Coloso de la Fragua y a la Dama de la Marea</h3><p>Cuenta para quien da el último golpe. Si jugáis en grupo, repartidlos.</p>', '<h3>Medita en el nivel 65 con un Fragmento de Ascensión</h3><p>8 segundos sentado.</p>'])}
-{paso(6, [f'La definitiva de tu afinidad, en el nivel 70: {hech("ocaso_carmesi")}, {hech("diluvio_primordial")}, {hech("despertar_titan")}, {hech("cielo_cortado")} o {hech("juicio_tormenta")}.', 'La definitiva de cada fusión, en el nivel 72.', 'El último nodo de Cuerpo, Espíritu, Meridianos, Meditación y Ojos, entre los niveles 66 y 68.'], ['Ahorra 1.200 de Poder de tu afinidad para la definitiva.', 'Sube el maná máximo. Una definitiva cuesta 220.'], [
+    '<h3>Consigue dos núcleos B</h3><p>Cualquier elemental del Velo es de rango B o más. Uno es para la <a href="objetos.html#llave-del-alba">llave del alba</a> y otro para la ruptura.</p>', '<h3>Medita en el nivel 50 en el Santuario del Alba</h3><p>Te levantas solo y empieza la prueba: tres oleadas y alguien al final. Tienes 8 minutos. Lleva comida, el maná lleno y un hechizo que alcance de lejos.</p>'])}
+{paso(5, ['La segunda Ascensión, en el nivel 60.', 'Hechizos de grado V: los de cada fusión en los niveles 55 y 61, y los de tu afinidad en el 56 y el 60.'], ['Acaba de vencer al Coloso y a la Dama si te falta alguno: los dos se pueden <a href="jefes.html#llamarlos">llamar</a>.', 'Guarda 5 Fragmentos: 4 para la segunda Ascensión y 1 para la barrera.', 'Si tienes la Mirada Velada, ya puedes intentar el <a href="ojos.html#velo-rasgado">ritual del Velo Rasgado</a>. Es lo más difícil del mod.'], [
+    '<h3>Vence al Coloso de la Fragua y a la Dama de la Marea</h3><p>Los otros cinco jefes no cuentan aquí. Vale para quien da el último golpe: si jugáis en grupo, repartidlos.</p>', '<h3>Medita en el nivel 65 con un Fragmento de Ascensión</h3><p>8 segundos sentado.</p>'])}
+{paso(6, [f'La definitiva de tu afinidad, en el nivel 70: ' + ', '.join(hech(next(h["id"] for h in HECHIZOS if h["afinidad"] == a and h["grado"] == 6 and not h.get("fusion"))) for a in AF) + '.', 'La definitiva de cada fusión, en el nivel 72.', 'El último nodo de Cuerpo, Espíritu, Meridianos, Meditación y Ojos, entre los niveles 66 y 68.'], ['Ahorra 1.200 de Poder de tu afinidad para la definitiva.', 'Sube el maná máximo. Una definitiva cuesta 220.'], [
     '<h3>Ten hecha al menos una Ascensión</h3><p>Sin ella no empieza.</p>', '<h3>Consigue un núcleo S</h3><p>Brechas S, elementales a partir de 7.500 bloques u ocho núcleos A. Los jefes dan 1 o 2 núcleos A cada vez.</p>', '<h3>Medita en el nivel 80</h3><p>8 segundos sentado.</p>'])}
 {paso(7, ['Plenitud, en el nivel 82: el último nodo de tu afinidad, con un 35 % más de daño.', 'Solo por estar en él tienes un 30 % más de daño mágico, 240 de maná y 12 de vida que en el primero.'], ['Subir hasta el nivel 100. No hay otra barrera después.'], None)}''',
     entrada='Busca tu reino. Los tiempos son con talento 1 y sin nodos de meditación.')
@@ -207,6 +215,7 @@ MENSAJES = [
     ('Al lanzar', [
         ('… aún no está listo (3.2 s).', 'Está en enfriamiento.', 'Espera esos segundos o usa otro hueco. Presteza, Temple y Mente ágil lo acortan.'),
         ('No tienes maná suficiente para …', 'El hechizo cuesta más de lo que te queda.', 'Medita: el maná se llena cuatro veces más rápido. Un cristal de maná da hasta 200 al momento.'),
+        ('El silencio no te deja conjurar.', 'Te ha dado algo que calla la magia.', 'Se pasa en unos segundos. El polo mudo lo quita al momento.'),
         ('… no se puede lanzar aquí.', 'No hay sitio para sus bloques, o no apuntas a nadie válido.', 'Los muros y cúpulas solo ocupan aire y plantas.'),
         ('No puedes lanzar hechizos mientras meditas.', 'Sigues sentado.', f'Pulsa {tecla("M")} para levantarte.'),
         ('Los hechizos de grado 2 piden el reino 2.', 'Lo has copiado con el Ojo Espejo y tu reino es menor que su grado.', 'Rompe la barrera de tu reino.'),
@@ -222,7 +231,7 @@ MENSAJES = [
     ('Al subir', [
         ('Has llegado al tope de tu reino. Toca romperlo: …', 'La experiencia se para hasta que pases al siguiente reino.', 'El propio mensaje dice qué hace falta. Está explicado en <a href="camino.html">Qué hacer en cada reino</a>.'),
         ('La ruptura ha fallado.', 'Te has levantado, te han pegado o se han acabado los 3 minutos.', 'El objeto se ha gastado. Consigue otro y repite.'),
-        ('Tu afinidad solo permite el 60 % de este árbol', 'Es tu segunda o tercera afinidad.', 'Haz una <a href="ascension.html">Ascensión</a>.'),
+        ('Tu afinidad solo permite el 60 % de este árbol', 'Es tu segunda o tercera afinidad.', 'Haz una <a href="ascension.html">Ascensión</a>, o llévala a dominio 100.'),
         ('Los nodos se compran meditando o en tu Mundo Interior.', f'Has abierto {tecla("J")} de pie.', f'Pulsa {tecla("M")} antes.'),
         ('Para ascender: nivel 40, 2 Fragmentos de Ascensión, 8 bloques de amatista alrededor del altar y todo el maná.', 'Falta al menos una de las cuatro cosas.', 'Los bloques van a 3 bloques del altar como mucho, a su altura o uno por debajo.'),
         ('El ritual se rompe. Pierdes el maná y la mitad de los fragmentos.', 'Te han dañado o te has alejado más de 4,5 bloques del altar.', 'Rodea el altar con un muro antes de repetir.')]),
@@ -234,6 +243,12 @@ MENSAJES = [
         ('Hay un velo sobre tus ojos. No puedes cerrarlos ni mirar con otros.', 'Tienes la Mirada Velada, que siempre está abierta.', 'Se quita con el <a href="ojos.html#velo-rasgado">ritual del Velo Rasgado</a>, desde el reino 5.'),
         ('El velo se cierra de nuevo. La lágrima se ha perdido.', 'Has muerto, te has alejado del altar o han pasado los 300 segundos.', 'Fabrica otra Lágrima del Velo.'),
         ('Ya rasgaste tu velo.', 'El ritual solo hace falta una vez.', f'Abre y cierra tu ojo con {tecla("H")}.')]),
+    ('Con artefactos, conjuros y encargos', [
+        ('Las dos piezas tienen que ser de la misma rareza.', 'Has intentado fundir dos distintas.', 'Junta dos comunes, dos raras… El resultado sale de la rareza siguiente.'),
+        ('Esa composición no se sostiene.', 'Lleva más efectos o modificadores de los que caben en su grado.', 'Sube el grado o quita piezas.'),
+        ('Hazlo junto a un atril, una mesa de encantamientos o un altar de runas, o en tu Mundo Interior.', 'Para componer hace falta un sitio tranquilo.', 'Un atril a 4 bloques basta.'),
+        ('Esos sellos no dicen nada.', 'Ningún hechizo tiene esa serie.', f'Se ponen en el panel, con {tecla("K")}.'),
+        ('Firmaste el pacto y el día ha pasado.', 'No acabaste los encargos que firmaste.', 'Aguanta dos minutos en la <a href="lugares.html#fosa-del-olvido">Fosa del Olvido</a>.')]),
     ('En el altar', [
         ('El altar pide 40 de maná.', 'Crear una runa cuesta maná.', 'Espera a tenerlo.'),
         ('Ese objeto ya lleva una runa.', 'Cada pieza admite una y no se puede quitar.', 'Graba otra pieza.'),

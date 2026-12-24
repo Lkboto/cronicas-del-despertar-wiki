@@ -9,9 +9,9 @@ HID = {h['id']: h for h in HECHIZOS}
 C = 'cronicas_despertar.'
 ACTUALIZADO = '24 de diciembre de 2026'
 
-AF = {'fuego': 'Fuego', 'agua': 'Agua', 'tierra': 'Tierra', 'viento': 'Viento', 'rayo': 'Rayo'}
-VENCE = {'agua': 'fuego', 'fuego': 'viento', 'viento': 'tierra', 'tierra': 'rayo', 'rayo': 'agua'}
-VENCIDA = {v: k for k, v in VENCE.items()}
+AF = {'fuego': 'Fuego', 'agua': 'Agua', 'tierra': 'Tierra', 'viento': 'Viento', 'rayo': 'Rayo', 'metal': 'Metal', 'naturaleza': 'Naturaleza', 'luz': 'Luz', 'oscuridad': 'Oscuridad', 'espacio': 'Espacio'}
+VENCE = {'agua': ['fuego'], 'fuego': ['viento', 'naturaleza'], 'viento': ['tierra'], 'tierra': ['rayo'], 'rayo': ['agua', 'metal'], 'metal': ['naturaleza'], 'naturaleza': ['tierra'], 'luz': ['oscuridad'], 'oscuridad': ['luz', 'espacio'], 'espacio': ['metal']}
+VENCIDA = {a: [b for b in VENCE if a in VENCE[b]] for a in AF}
 FUSIONES = {a['id']: (a['nombre'], *a['fusion']) for a in ARBOLES if a['fusion']}
 CLASES = {'movilidad': 'Movilidad', 'ataque': 'Ataque', 'defensa': 'Defensa', 'curacion': 'Curación'}
 ROMANO = {1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V', 6: 'VI'}
@@ -24,6 +24,11 @@ RUNAS = {
     'tierra': '..#..,.#.#.,#...#,#...#,.#.#.,..#..,.#.#.,#...#,#...#',
     'viento': '#....,##...,#.#..,#..#.,##...,#.#..,#..#.,#....,#....',
     'rayo': '#....,.#...,..#..,...#.,..#..,.#...,..#..,...#.,....#',
+    'metal': '..#..,.###.,#.#.#,..#..,..#..,..#..,..#..,..#..,..#..',
+    'naturaleza': '##...,#.#..,#..#.,#.#..,##...,#.#..,#..#.,#.#..,##...',
+    'luz': '#...#,##.##,##.##,#.#.#,#.#.#,#.#.#,##.##,##.##,#...#',
+    'oscuridad': '..#..,..#..,#.#..,.##..,..##.,..#.#,..#..,..#..,..#..',
+    'espacio': '#...#,##.##,#.#.#,#...#,#...#,#...#,#...#,#...#,#...#',
 }
 
 # --- Fórmulas del mod (Progreso.xpPara, Elemental.prepararRango…) ---
@@ -83,7 +88,9 @@ def_ = lambda xs: '<dl class="defs">' + ''.join(f'<div{f" id={chr(34)}{ancla(n)}
 ficha = lambda xs: '<dl class="ficha">' + ''.join(f'<div><dt>{n}</dt><dd>{d}</dd></div>' for n, d in xs) + '</dl>'
 af = lambda a, enlace=True: f'<a class="af {a}" href="{a}.html">{AF[a]}</a>' if enlace else f'<span class="af {a}">{AF[a]}</span>'
 hech = lambda i: f'<a href="{pag_hechizo(HID[i])}#{i}">{e(HID[i]["nombre"])}</a>'
-pag_hechizo = lambda h: 'fusiones.html' if h.get('fusion') else h['afinidad'] + '.html'
+afs = lambda l: ' y '.join(af(a) for a in l)
+pag_hechizo = lambda h: f'fusion-{h["fusion"]}.html' if h.get('fusion') else h['afinidad'] + '.html'
+pag_arbol = lambda a: f'fusion-{a["id"]}.html#arbol' if a['fusion'] else f'arboles.html#{a["id"]}'
 
 
 def cuadro(cab, filas, nums=(), ids=None):
@@ -98,11 +105,12 @@ def cuadro(cab, filas, nums=(), ids=None):
 # --- Páginas ---
 GRUPOS = [
     ('Empezar', ['primeros-pasos', 'controles', 'camino', 'mensajes']),
-    ('Mecánicas', ['meditar', 'lanzar', 'combate', 'recursos', 'reinos', 'poder', 'afinidades', 'ascension', 'mundo-interior', 'moverse', 'ojos']),
-    ('Hechizos', ['hechizos', 'fuego', 'agua', 'tierra', 'viento', 'rayo', 'fusiones', 'arboles']),
-    ('Mundo y objetos', ['criaturas', 'jefes', 'brechas', 'estructuras', 'lugares', 'objetos', 'runas', 'arcanista']),
+    ('Mecánicas', ['meditar', 'lanzar', 'combate', 'recursos', 'reinos', 'poder', 'afinidades', 'ascension', 'mundo-interior', 'moverse', 'ojos', 'artefactos', 'habilidades', 'taller', 'corrupcion', 'encargos']),
+    ('Hechizos', ['hechizos', 'fuego', 'agua', 'tierra', 'viento', 'rayo', 'metal', 'naturaleza', 'luz', 'oscuridad', 'espacio', 'fusiones', 'arboles']),
+    ('Mundo y objetos', ['criaturas', 'moradores', 'jefes', 'brechas', 'estructuras', 'lugares', 'objetos', 'runas', 'arcanista']),
     ('Del mod', ['ajustes', 'hoja-de-ruta']),
 ]
+HIJAS = {}  # página → las que cuelgan de ella: solo salen en el índice estando dentro
 PAGINAS = {}
 EXTRA = []  # entradas sueltas del buscador: (título, dirección, tipo, texto)
 
@@ -119,7 +127,11 @@ def _indice(actual):
         for r in rs:
             p = PAGINAS[r]
             cl = f' class="{r}"' if r in AF else ''
-            if r == actual:
+            fam = [r, *HIJAS.get(r, [])]
+            if len(fam) > 1 and actual in fam:
+                dentro = ''.join(f'<li><a href="{h}.html"{chr(32) + "aria-current=" + chr(34) + "page" + chr(34) if h == actual else ""}>{e(PAGINAS[h]["nombre"])}</a></li>' for h in fam[1:])
+                s += f'<li><a{cl} href="{r}.html"{chr(32) + "aria-current=" + chr(34) + "page" + chr(34) if r == actual else ""}>{e(p["nombre"])}</a><ul>{dentro}</ul></li>'
+            elif r == actual:
                 subs = p['subs'] or [(texto(t), i) for i, t in re.findall(r'<section id="([^"]+)"[^>]*><h2>(.*?)</h2>', p['cuerpo'])]
                 dentro = ''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for t, i in subs)
                 s += f'<li><a{cl} href="{r}.html" aria-current="page">{e(p["nombre"])}</a>' + (f'<ul>{dentro}</ul>' if dentro else '') + '</li>'
@@ -134,7 +146,7 @@ ver = lambda f: hashlib.md5((RAIZ / 'recursos' / f).read_bytes()).hexdigest()[:8
 
 
 def montar():
-    orden_ = [r for _, rs in GRUPOS for r in rs]
+    orden_ = [x for _, rs in GRUPOS for r in rs for x in (r, *HIJAS.get(r, []))]
     busca = []
     for r in orden_:
         p = PAGINAS[r]

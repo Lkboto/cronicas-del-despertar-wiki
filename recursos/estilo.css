@@ -2,9 +2,9 @@
 @font-face{font-family:Texto;src:url(atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Texto;src:url(atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 /* Maná y estamina llevan el color de sus barras en el juego: --mana es lo que gasta maná, --est lo que gasta estamina */
-:root{--fuego:#ff8b36;--agua:#5aa8ff;--tierra:#cf9f62;--viento:#8fe8c4;--rayo:#b9a5ff;--mana:#5aa9ff;--est:#c8f25a;--suelo:#d5d8d6;--tinta:#16191a;--suave:#474d4f;--raya:rgb(22 25 26/.22);--pizarra:#22252a;--claro:#e9ebea;--gris:#a9afb2;--zona:var(--tinta)}
-.fuego{--af:var(--fuego)}.agua{--af:var(--agua)}.tierra{--af:var(--tierra)}.viento{--af:var(--viento)}.rayo{--af:var(--rayo)}
-body.fuego{--zona:#d95a00}body.agua{--zona:#1f6fd1}body.tierra{--zona:#8a5a1e}body.viento{--zona:#12805c}body.rayo{--zona:#6a48d6}
+:root{--fuego:#ff8b36;--agua:#5aa8ff;--tierra:#cf9f62;--viento:#8fe8c4;--rayo:#b9a5ff;--metal:#a9bacb;--naturaleza:#7ccf5e;--luz:#f2d154;--oscuridad:#b07ae0;--espacio:#f07ada;--mana:#5aa9ff;--est:#c8f25a;--suelo:#d5d8d6;--tinta:#16191a;--suave:#474d4f;--raya:rgb(22 25 26/.22);--pizarra:#22252a;--claro:#e9ebea;--gris:#a9afb2;--zona:var(--tinta)}
+.fuego{--af:var(--fuego)}.agua{--af:var(--agua)}.tierra{--af:var(--tierra)}.viento{--af:var(--viento)}.rayo{--af:var(--rayo)}.metal{--af:var(--metal)}.naturaleza{--af:var(--naturaleza)}.luz{--af:var(--luz)}.oscuridad{--af:var(--oscuridad)}.espacio{--af:var(--espacio)}
+body.fuego{--zona:#d95a00}body.agua{--zona:#1f6fd1}body.tierra{--zona:#8a5a1e}body.viento{--zona:#12805c}body.rayo{--zona:#6a48d6}body.metal{--zona:#4d6275}body.naturaleza{--zona:#2f7d1d}body.luz{--zona:#8f6c00}body.oscuridad{--zona:#6a2f98}body.espacio{--zona:#a82c91}
 *{box-sizing:border-box}
 html{scroll-padding-top:1.25rem}
 body{margin:0;background:var(--suelo);color:var(--tinta);font:1.0625rem/1.55 Texto,system-ui,sans-serif;display:grid;grid-template-columns:17.5rem minmax(0,1fr)}
@@ -50,7 +50,7 @@ html:not(.js) .solojs,html:not(.js) .busca,html:not(.js) .abre{display:none!impo
 
 main{padding:clamp(1.25rem,3.5vw,3.25rem) clamp(1rem,4vw,4rem) 2rem;min-width:0;max-width:78rem}
 .titulo{margin-bottom:1.75rem;display:flex;gap:1.75rem;align-items:center}
-body.fuego .titulo,body.agua .titulo,body.tierra .titulo,body.viento .titulo,body.rayo .titulo{background:var(--af);margin:calc(-1*clamp(1.25rem,3.5vw,3.25rem)) calc(-1*clamp(1rem,4vw,4rem)) 1.75rem;padding:clamp(1.25rem,3vw,2.5rem) clamp(1rem,4vw,4rem);box-shadow:50vw 0 var(--af)}
+body.fuego .titulo,body.agua .titulo,body.tierra .titulo,body.viento .titulo,body.rayo .titulo,body.metal .titulo,body.naturaleza .titulo,body.luz .titulo,body.oscuridad .titulo,body.espacio .titulo{background:var(--af);margin:calc(-1*clamp(1.25rem,3.5vw,3.25rem)) calc(-1*clamp(1rem,4vw,4rem)) 1.75rem;padding:clamp(1.25rem,3vw,2.5rem) clamp(1rem,4vw,4rem);box-shadow:50vw 0 var(--af)}
 .titulo .runa{height:8.5rem;width:auto;flex:none}
 .entrada{font-size:1.25rem;line-height:1.4;margin:.7rem 0 0;max-width:56ch}
 section{margin-top:2.75rem}section>h2{margin-bottom:.9rem}section h3{margin:1.5rem 0 .5rem}
@@ -176,3 +176,4 @@ footer p{font-size:.92rem;margin-top:2rem;color:var(--suave)}
  .hechizos td,#de-un-vistazo td{display:inline-block;margin-right:.7rem}.hechizos td:last-child,#de-un-vistazo td:last-child{display:block}.hechizos td:last-child::before,#de-un-vistazo td:last-child::before{content:none!important}
 }
 @media print{.lado,.sigue,.calc,.filtros{display:none}body{display:block;background:#fff}}
+.parejas th,.parejas td{font-size:.9rem;padding:.35rem .45rem}

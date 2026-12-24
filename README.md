@@ -11,7 +11,8 @@ Aquí solo está la wiki. El código del mod no es público y todavía no hay de
   - `inicio.py`: portada, primeros pasos, controles, camino por reinos y mensajes del juego.
   - `mecanicas.py`: meditar, lanzar, daño, recursos, reinos, poder, afinidades, ascensión, Mundo Interior, movimiento y ojos.
   - `hechizos.py`: tabla de hechizos, afinidades, fusiones y árboles.
-  - `mundo.py`: criaturas, jefes, Brechas, lugares, objetos, runas, arcanista, ajustes y hoja de ruta.
+  - `saberes.py`: artefactos, habilidades, conjuros propios, corrupción y encargos.
+  - `mundo.py`: criaturas, moradores, jefes, Brechas, lugares, objetos, runas, arcanista, ajustes y hoja de ruta.
   - `base.py`: índice lateral, buscador y piezas comunes. Aquí está también la fecha de los datos.
 - El aspecto está en `recursos/estilo.css`; el buscador, el teclado y las calculadoras, en `recursos/wiki.js`.
 - Los dibujos de `recursos/objetos/` son las texturas de los objetos del mod.

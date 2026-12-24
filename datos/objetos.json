@@ -50,22 +50,92 @@
   "piedra_renacer.desc": "Vuelve a tirar tu despertar: afinidad, eco y talento. No se puede deshacer.",
   "llave_brecha": "Llave de Brecha",
   "llave_brecha.desc": "Abre una Brecha de tu rango donde estés.",
-  "huevo_elemental_fuego": "Huevo de Ascua errante",
-  "huevo_elemental_agua": "Huevo de Ondina de charca",
-  "huevo_elemental_tierra": "Huevo de Peñasco vivo",
-  "huevo_elemental_viento": "Huevo de Silbo",
-  "huevo_coloso_brasa": "Huevo de Coloso de la Fragua",
-  "huevo_dama_marea": "Huevo de Dama de la Marea",
   "grimorio_rayo": "Grimorio de Rayo",
   "grimorio_rayo.desc": "Equípalo en la pestaña de grimorios del inventario. Si ya tienes esta afinidad, la potencia; si no, medita para aprenderla y llévalo puesto para usarla.",
   "lagrima_velo": "Lágrima del Velo",
   "lagrima_velo.desc": "Para el ritual del Velo Rasgado: úsala en un altar de runas del Velo Astral si tienes la Mirada Velada (reino 5 y ojo al 60 %).",
-  "huevo_elemental_rayo": "Huevo de Chisporro"
+  "espiga_terca": "Espiga terca",
+  "espiga_terca.desc": "La sueltan los Rastrojos. Aunque la cortes, se vuelve a juntar.",
+  "pabilo_negro": "Pabilo negro",
+  "pabilo_negro.desc": "Lo sueltan los Apagavelas. Arde sin dar luz.",
+  "barro_antiguo": "Barro antiguo",
+  "barro_antiguo.desc": "Lo sueltan las Tinajas. Sigue fresco después de mil años.",
+  "remache_suelto": "Remache suelto",
+  "remache_suelto.desc": "Lo sueltan los Perros de chapa. Siempre apunta al hierro más cercano.",
+  "copo_mudo": "Copo mudo",
+  "copo_mudo.desc": "Lo sueltan los Mudanieves. Al caer no se oye nada, ni lo de alrededor.",
+  "fruto_trepadera": "Fruto de trepadera",
+  "fruto_trepadera.desc": "Lo sueltan las Trepaderas. Crudo envenena; asado cura y te hace saltar más.",
+  "espejo_cal": "Espejo encalado",
+  "espejo_cal.desc": "Lo sueltan los Vigías de cal. Devuelve más luz de la que recibe.",
+  "lapa_cruda": "Lapa cruda",
+  "lapa_cruda.desc": "La sueltan las Lapas. Se puede comer, pero mejor a la plancha.",
+  "cuero_fuelle": "Cuero de fuelle",
+  "cuero_fuelle.desc": "Lo sueltan los Fuelles. Todavía sopla un poco si lo aprietas.",
+  "hilo_vacio": "Hilo de vacío",
+  "hilo_vacio.desc": "Lo sueltan los Descosidos. Cose dos sitios que no se tocan.",
+  "hogaza_terca": "Hogaza terca",
+  "hogaza_terca.desc": "Durante 2 minutos, un golpe mortal te deja a medio corazón en vez de matarte (una vez).",
+  "polo_mudo": "Polo mudo",
+  "polo_mudo.desc": "Devuelve 60 de maná, apaga el fuego y quita el silencio. Resistencia al fuego 1 minuto.",
+  "fruto_asado": "Fruto de trepadera asado",
+  "fruto_asado.desc": "Regeneración II 8 s y Salto II 1 minuto.",
+  "lapa_plancha": "Lapa a la plancha",
+  "lapa_plancha.desc": "Resistencia 40 s y respiración bajo el agua 3 minutos.",
+  "cocido_mazmorra": "Cocido de mazmorra",
+  "cocido_mazmorra.desc": "Fuerza, Prisa y tres niveles de Absorción 3 minutos, y Regeneración II 12 s.",
+  "vela_ladrona": "Vela ladrona",
+  "vela_ladrona.desc": "Al encenderla, durante 30 s tus golpes roban maná. Se gasta.",
+  "botijo": "Botijo",
+  "botijo.desc": "Devuelve 80 de estamina y 25 de maná y te apaga. No se acaba; 25 s de espera.",
+  "espejo_senales": "Espejo de señales",
+  "espejo_senales.desc": "Deslumbra lo que tengas delante, hasta 12 bloques. A los no muertos y a la Oscuridad, además, 8 de daño.",
+  "fuelle_mano": "Fuelle de mano",
+  "fuelle_mano.desc": "Te lanza hacia atrás y empuja lo que tengas delante. Apuntando al suelo, subes.",
+  "aguja_regreso": "Aguja de regreso",
+  "aguja_regreso.desc": "Agachado, clic derecho: marca donde estás. De pie: vuelve allí (misma dimensión, 60 s de espera).",
+  "collar_iman": "Collar imán",
+  "collar_iman.desc": "Llévalo en el inventario: atrae los objetos del suelo a 7 bloques. Agachado, no.",
+  "foco_invocacion": "Foco de invocación",
+  "foco_invocacion.desc": "En un altar con 8 bloques de amatista alrededor y 4 de una ofrenda en la otra mano, llama a un jefe.",
+  "llave_alba": "Llave del alba",
+  "llave_alba.desc": "Va y vuelve del Santuario del Alba. Pide el reino 4.",
+  "anillo_fuego": "Anillo de Fuego",
+  "amuleto_fuego": "Amuleto de Fuego",
+  "talisman_fuego": "Talismán de Fuego",
+  "anillo_agua": "Anillo de Agua",
+  "amuleto_agua": "Amuleto de Agua",
+  "talisman_agua": "Talismán de Agua",
+  "anillo_tierra": "Anillo de Tierra",
+  "amuleto_tierra": "Amuleto de Tierra",
+  "talisman_tierra": "Talismán de Tierra",
+  "anillo_viento": "Anillo de Viento",
+  "amuleto_viento": "Amuleto de Viento",
+  "talisman_viento": "Talismán de Viento",
+  "anillo_rayo": "Anillo de Rayo",
+  "amuleto_rayo": "Amuleto de Rayo",
+  "talisman_rayo": "Talismán de Rayo",
+  "anillo_metal": "Anillo de Metal",
+  "amuleto_metal": "Amuleto de Metal",
+  "talisman_metal": "Talismán de Metal",
+  "anillo_naturaleza": "Anillo de Naturaleza",
+  "amuleto_naturaleza": "Amuleto de Naturaleza",
+  "talisman_naturaleza": "Talismán de Naturaleza",
+  "anillo_luz": "Anillo de Luz",
+  "amuleto_luz": "Amuleto de Luz",
+  "talisman_luz": "Talismán de Luz",
+  "anillo_oscuridad": "Anillo de Oscuridad",
+  "amuleto_oscuridad": "Amuleto de Oscuridad",
+  "talisman_oscuridad": "Talismán de Oscuridad",
+  "anillo_espacio": "Anillo de Espacio",
+  "amuleto_espacio": "Amuleto de Espacio",
+  "talisman_espacio": "Talismán de Espacio"
  },
  "bloques": {
   "tierra_conjurada": "Tierra conjurada",
   "roca_conjurada": "Roca conjurada",
-  "altar_runas": "Altar de runas"
+  "altar_runas": "Altar de runas",
+  "acero_conjurado": "Acero conjurado"
  },
  "runas": {
   "fehu": "Fehu, la riqueza",
@@ -83,24 +153,14 @@
   "absorcion_vital": "Absorción vital"
  },
  "inscripciones": {
-  "fehu": {
-   "catalizador": "minecraft:gold_ingot",
-   "resultado": "cronicas_despertar:runa_fehu",
-   "mana": 40
-  },
-  "kenaz": {
-   "catalizador": "minecraft:blaze_powder",
-   "resultado": "cronicas_despertar:runa_kenaz",
-   "mana": 40
-  },
-  "tiwaz": {
-   "catalizador": "minecraft:iron_ingot",
-   "resultado": "cronicas_despertar:runa_tiwaz",
-   "mana": 40
-  },
   "algiz": {
    "catalizador": "minecraft:turtle_scute",
    "resultado": "cronicas_despertar:runa_algiz",
+   "mana": 40
+  },
+  "fehu": {
+   "catalizador": "minecraft:gold_ingot",
+   "resultado": "cronicas_despertar:runa_fehu",
    "mana": 40
   },
   "isa": {
@@ -108,9 +168,9 @@
    "resultado": "cronicas_despertar:runa_isa",
    "mana": 40
   },
-  "uruz": {
-   "catalizador": "minecraft:leather",
-   "resultado": "cronicas_despertar:runa_uruz",
+  "kenaz": {
+   "catalizador": "minecraft:blaze_powder",
+   "resultado": "cronicas_despertar:runa_kenaz",
    "mana": 40
   },
   "raidho": {
@@ -122,53 +182,33 @@
    "catalizador": "minecraft:glowstone_dust",
    "resultado": "cronicas_despertar:runa_sowilo",
    "mana": 40
+  },
+  "tiwaz": {
+   "catalizador": "minecraft:iron_ingot",
+   "resultado": "cronicas_despertar:runa_tiwaz",
+   "mana": 40
+  },
+  "uruz": {
+   "catalizador": "minecraft:leather",
+   "resultado": "cronicas_despertar:runa_uruz",
+   "mana": 40
   }
  },
  "recetas": {
-  "llave_brecha": {
+  "aguja_regreso": {
    "pattern": [
-    " n ",
-    "nan",
-    " n "
+    "  r",
+    "hc ",
+    "ah "
    ],
    "key": {
-    "n": "cronicas_despertar:nucleo_e",
+    "r": "cronicas_despertar:remache_suelto",
+    "h": "cronicas_despertar:hilo_vacio",
+    "c": "minecraft:compass",
     "a": "cronicas_despertar:amatista_tallada"
    },
    "result": {
-    "id": "cronicas_despertar:llave_brecha",
-    "count": 1
-   }
-  },
-  "nucleo_c": {
-   "pattern": [
-    "nnn",
-    "nan",
-    "nnn"
-   ],
-   "key": {
-    "n": "cronicas_despertar:nucleo_d",
-    "a": "cronicas_despertar:amatista_tallada"
-   },
-   "result": {
-    "id": "cronicas_despertar:nucleo_c",
-    "count": 1
-   }
-  },
-  "lagrima_velo": {
-   "pattern": [
-    "fsf",
-    "ene",
-    "fsf"
-   ],
-   "key": {
-    "f": "cronicas_despertar:fragmento_ascension",
-    "s": "cronicas_despertar:nucleo_s",
-    "e": "minecraft:echo_shard",
-    "n": "minecraft:nether_star"
-   },
-   "result": {
-    "id": "cronicas_despertar:lagrima_velo",
+    "id": "cronicas_despertar:aguja_regreso",
     "count": 1
    }
   },
@@ -188,21 +228,6 @@
     "count": 1
    }
   },
-  "cristal_mana": {
-   "pattern": [
-    " a ",
-    "ala",
-    " a "
-   ],
-   "key": {
-    "a": "cronicas_despertar:amatista_tallada",
-    "l": "minecraft:lapis_block"
-   },
-   "result": {
-    "id": "cronicas_despertar:cristal_mana",
-    "count": 1
-   }
-  },
   "amatista_tallada": {
    "pattern": [
     "aa",
@@ -216,18 +241,18 @@
     "count": 1
    }
   },
-  "nucleo_d": {
+  "botijo": {
    "pattern": [
-    "nnn",
-    "nan",
-    "nnn"
+    "bbb",
+    "bnb",
+    "bbb"
    ],
    "key": {
-    "n": "cronicas_despertar:nucleo_e",
-    "a": "cronicas_despertar:amatista_tallada"
+    "b": "cronicas_despertar:barro_antiguo",
+    "n": "cronicas_despertar:nucleo_d"
    },
    "result": {
-    "id": "cronicas_despertar:nucleo_d",
+    "id": "cronicas_despertar:botijo",
     "count": 1
    }
   },
@@ -246,33 +271,82 @@
     "count": 1
    }
   },
-  "nucleo_b": {
+  "collar_iman": {
    "pattern": [
-    "nnn",
-    "nan",
-    "nnn"
+    "lll",
+    "r r",
+    "rir"
    ],
    "key": {
-    "n": "cronicas_despertar:nucleo_c",
-    "a": "cronicas_despertar:amatista_tallada"
+    "l": "minecraft:leather",
+    "r": "cronicas_despertar:remache_suelto",
+    "i": "minecraft:iron_block"
    },
    "result": {
-    "id": "cronicas_despertar:nucleo_b",
+    "id": "cronicas_despertar:collar_iman",
     "count": 1
    }
   },
-  "nucleo_s": {
+  "cristal_mana": {
    "pattern": [
-    "nnn",
-    "nan",
-    "nnn"
+    " a ",
+    "ala",
+    " a "
    ],
    "key": {
-    "n": "cronicas_despertar:nucleo_a",
-    "a": "cronicas_despertar:amatista_tallada"
+    "a": "cronicas_despertar:amatista_tallada",
+    "l": "minecraft:lapis_block"
    },
    "result": {
-    "id": "cronicas_despertar:nucleo_s",
+    "id": "cronicas_despertar:cristal_mana",
+    "count": 1
+   }
+  },
+  "espejo_senales": {
+   "pattern": [
+    " c ",
+    "cgc",
+    " s "
+   ],
+   "key": {
+    "c": "cronicas_despertar:espejo_cal",
+    "g": "minecraft:gold_ingot",
+    "s": "minecraft:stick"
+   },
+   "result": {
+    "id": "cronicas_despertar:espejo_senales",
+    "count": 1
+   }
+  },
+  "foco_invocacion": {
+   "pattern": [
+    " a ",
+    "ana",
+    "gag"
+   ],
+   "key": {
+    "a": "cronicas_despertar:amatista_tallada",
+    "n": "cronicas_despertar:nucleo_c",
+    "g": "minecraft:gold_ingot"
+   },
+   "result": {
+    "id": "cronicas_despertar:foco_invocacion",
+    "count": 1
+   }
+  },
+  "fuelle_mano": {
+   "pattern": [
+    "www",
+    "ccc",
+    "wrw"
+   ],
+   "key": {
+    "w": "#minecraft:planks",
+    "c": "cronicas_despertar:cuero_fuelle",
+    "r": "cronicas_despertar:remache_suelto"
+   },
+   "result": {
+    "id": "cronicas_despertar:fuelle_mano",
     "count": 1
    }
   },
@@ -292,6 +366,54 @@
     "count": 2
    }
   },
+  "lagrima_velo": {
+   "pattern": [
+    "fsf",
+    "ene",
+    "fsf"
+   ],
+   "key": {
+    "f": "cronicas_despertar:fragmento_ascension",
+    "s": "cronicas_despertar:nucleo_s",
+    "e": "minecraft:echo_shard",
+    "n": "minecraft:nether_star"
+   },
+   "result": {
+    "id": "cronicas_despertar:lagrima_velo",
+    "count": 1
+   }
+  },
+  "llave_alba": {
+   "pattern": [
+    "aga",
+    "gng",
+    "aga"
+   ],
+   "key": {
+    "a": "cronicas_despertar:amatista_tallada",
+    "g": "minecraft:glowstone",
+    "n": "cronicas_despertar:nucleo_b"
+   },
+   "result": {
+    "id": "cronicas_despertar:llave_alba",
+    "count": 1
+   }
+  },
+  "llave_brecha": {
+   "pattern": [
+    " n ",
+    "nan",
+    " n "
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_e",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:llave_brecha",
+    "count": 1
+   }
+  },
   "nucleo_a": {
    "pattern": [
     "nnn",
@@ -306,7 +428,111 @@
     "id": "cronicas_despertar:nucleo_a",
     "count": 1
    }
+  },
+  "nucleo_b": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_c",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_b",
+    "count": 1
+   }
+  },
+  "nucleo_c": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_d",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_c",
+    "count": 1
+   }
+  },
+  "nucleo_d": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_e",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_d",
+    "count": 1
+   }
+  },
+  "nucleo_s": {
+   "pattern": [
+    "nnn",
+    "nan",
+    "nnn"
+   ],
+   "key": {
+    "n": "cronicas_despertar:nucleo_a",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:nucleo_s",
+    "count": 1
+   }
+  },
+  "vela_ladrona": {
+   "pattern": [
+    "p",
+    "h",
+    "a"
+   ],
+   "key": {
+    "p": "cronicas_despertar:pabilo_negro",
+    "h": "minecraft:honeycomb",
+    "a": "cronicas_despertar:amatista_tallada"
+   },
+   "result": {
+    "id": "cronicas_despertar:vela_ladrona",
+    "count": 2
+   }
   }
+ },
+ "sueltas": {
+  "cocido_mazmorra": [
+   "minecraft:bowl",
+   "cronicas_despertar:espiga_terca",
+   "cronicas_despertar:fruto_trepadera",
+   "cronicas_despertar:lapa_cruda",
+   "minecraft:potato",
+   "minecraft:carrot"
+  ],
+  "fruto_asado": [
+   "cronicas_despertar:fruto_trepadera"
+  ],
+  "hogaza_terca": [
+   "cronicas_despertar:espiga_terca",
+   "cronicas_despertar:espiga_terca",
+   "cronicas_despertar:espiga_terca",
+   "minecraft:honey_bottle"
+  ],
+  "lapa_plancha": [
+   "cronicas_despertar:lapa_cruda"
+  ],
+  "polo_mudo": [
+   "cronicas_despertar:copo_mudo",
+   "cronicas_despertar:copo_mudo",
+   "minecraft:sweet_berries",
+   "minecraft:stick"
+  ]
  },
  "tratos": {
   "1": [
@@ -389,6 +615,32 @@
     "max_uses": 12,
     "xp": 10,
     "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "cronicas_despertar:remache_suelto",
+     "count": 6
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 2
+    },
+    "max_uses": 12,
+    "xp": 8,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "cronicas_despertar:barro_antiguo",
+     "count": 6
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 2
+    },
+    "max_uses": 12,
+    "xp": 8,
+    "reputation_discount": 0.05
    }
   ],
   "3": [
@@ -429,6 +681,32 @@
     },
     "max_uses": 12,
     "xp": 20,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "cronicas_despertar:pabilo_negro",
+     "count": 5
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 3
+    },
+    "max_uses": 12,
+    "xp": 15,
+    "reputation_discount": 0.05
+   },
+   {
+    "wants": {
+     "id": "cronicas_despertar:hilo_vacio",
+     "count": 4
+    },
+    "gives": {
+     "id": "minecraft:emerald",
+     "count": 3
+    },
+    "max_uses": 12,
+    "xp": 15,
     "reputation_discount": 0.05
    }
   ],
