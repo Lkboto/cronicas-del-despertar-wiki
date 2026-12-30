@@ -29,9 +29,8 @@ function buscar() {
   const v = plano(q.value.trim()), ps = v.split(/\s+/).filter(Boolean);
   sel = -1; res = [];
   if (v) {
-    const una = v.length === 1; // una sola letra: se busca la tecla
     res = datos.map(d => {
-      if (una ? !(d.k === 'Tecla' && d.pt.startsWith(v + ' ')) : !ps.every(p => d.px.includes(p))) return null;
+      if (!ps.every(p => d.px.includes(p))) return null;
       return { d, n: (d.pt === v ? 0 : d.pt.startsWith(v) ? 1 : d.pt.split(/[^a-z0-9]+/).some(w => w.startsWith(v)) ? 2 : d.pt.includes(v) ? 3 : 5) + (d.k === 'Mensaje' ? .5 : 0) };
     }).filter(Boolean).sort((a, b) => a.n - b.n).slice(0, 12).map(r => r.d);
   }
@@ -64,28 +63,19 @@ q.addEventListener('keydown', e => {
 });
 $('.busca').addEventListener('submit', e => { e.preventDefault(); if (res.length) ir(res[Math.max(0, sel)]); });
 
-// --- Teclado: se puede pulsar en la pantalla o en el teclado de verdad ---
+// --- Acciones: en la portada, al pulsar una se ve al lado qué hace ---
 const teclas = $$('.viva'), visor = $('.visor');
-const cual = k => { k = k === ' ' ? 'Espacio' : k.toUpperCase(); return /^[1-9]$/.test(k) ? '1-9' : k; };
 function ensena(k) {
-  if (!teclas.some(t => t.dataset.k === k)) return false;
   teclas.forEach(t => t.classList.toggle('sel', t.dataset.k === k));
-  if (visor) $$('.mando', visor).forEach(m => { m.hidden = m.dataset.de !== k; });
-  else location.hash = teclas.find(t => t.dataset.k === k).hash;
-  return true;
+  $$('.mando', visor).forEach(m => { m.hidden = m.dataset.de !== k; });
 }
-if (teclas.length) {
-  if (visor) {
-    teclas.forEach(t => t.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); ensena(t.dataset.k); }));
-    ensena('M');
-  }
+if (visor) {
+  teclas.forEach(t => t.addEventListener('click', e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); ensena(t.dataset.k); }));
+  ensena('meditar');
 }
 addEventListener('keydown', e => {
   if (e.ctrlKey || e.altKey || e.metaKey || e.target.closest('input,select,textarea')) return;
   if (e.key === '/') { e.preventDefault(); q.focus(); }
-  else if (teclas.length && e.key.length === 1 && !(e.key === ' ' && (!visor || e.target.closest('a,button')))) {
-    if (ensena(cual(e.key)) && e.key === ' ') e.preventDefault();
-  }
 });
 
 // --- Tabla de hechizos ---

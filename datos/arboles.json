@@ -8797,7 +8797,7 @@
     "ascension": null,
     "rama": null,
     "comprados": 8,
-    "da": "−15 % de coste del Viaje del Viento y +40 de maná máximo"
+    "da": "−15 % de coste de tus movimientos de afinidad y +40 de maná máximo"
    },
    {
     "id": "ascenso_1",
@@ -32800,7 +32800,7 @@
     "ascension": null,
     "rama": null,
     "comprados": 8,
-    "da": "−10 % de coste del Viaje del Viento y +10 % de curación"
+    "da": "−10 % de coste de tus movimientos de afinidad y +10 % de curación"
    },
    {
     "id": "ascenso_1",
@@ -46135,7 +46135,7 @@
     "ascension": null,
     "rama": null,
     "comprados": 8,
-    "da": "−15 % de coste del Viaje del Viento y +30 de estamina máxima"
+    "da": "−15 % de coste de tus movimientos de afinidad y +30 de estamina máxima"
    },
    {
     "id": "ascenso_1",
@@ -47024,7 +47024,7 @@
     "ascension": null,
     "rama": null,
     "comprados": 8,
-    "da": "+4 de vida máxima y −10 % de coste del Viaje del Viento"
+    "da": "+4 de vida máxima y −10 % de coste de tus movimientos de afinidad"
    },
    {
     "id": "ascenso_1",
@@ -47913,7 +47913,7 @@
     "ascension": null,
     "rama": null,
     "comprados": 8,
-    "da": "−20 % de coste del Viaje del Viento y +3 % de velocidad"
+    "da": "−20 % de coste de tus movimientos de afinidad y +3 % de velocidad"
    },
    {
     "id": "ascenso_1",
@@ -48952,7 +48952,7 @@
    },
    {
     "id": "salto",
-    "nombre": "Salto en el aire",
+    "nombre": "Pies ligeros",
     "x": 2,
     "y": 2,
     "coste": 90,
@@ -48964,7 +48964,7 @@
     "ascension": null,
     "rama": null,
     "comprados": null,
-    "da": "+1 saltos en el aire"
+    "da": "+1 mejora de tus movimientos de afinidad"
    },
    {
     "id": "piel_2",
@@ -49016,7 +49016,7 @@
    },
    {
     "id": "salto_2",
-    "nombre": "Otro salto en el aire",
+    "nombre": "Pies de liebre",
     "x": 3,
     "y": 3,
     "coste": 200,
@@ -49028,7 +49028,7 @@
     "ascension": null,
     "rama": null,
     "comprados": null,
-    "da": "+1 saltos en el aire"
+    "da": "+1 mejora de tus movimientos de afinidad"
    },
    {
     "id": "centinela",
@@ -49125,7 +49125,7 @@
     "ascension": null,
     "rama": null,
     "comprados": null,
-    "da": "+1 saltos en el aire"
+    "da": "+1 mejora de tus movimientos de afinidad"
    },
    {
     "id": "sangre",
@@ -49512,7 +49512,7 @@
     "ascension": null,
     "rama": null,
     "comprados": null,
-    "da": "−25 % de coste del Viaje del Viento"
+    "da": "−25 % de coste de tus movimientos de afinidad"
    },
    {
     "id": "esencia",
@@ -49576,7 +49576,7 @@
     "ascension": null,
     "rama": null,
     "comprados": null,
-    "da": "−20 % de coste del Viaje del Viento"
+    "da": "−20 % de coste de tus movimientos de afinidad"
    },
    {
     "id": "esencia_2",
@@ -49657,7 +49657,7 @@
     "ascension": null,
     "rama": null,
     "comprados": null,
-    "da": "−15 % de coste del Viaje del Viento"
+    "da": "−15 % de coste de tus movimientos de afinidad"
    },
    {
     "id": "canal_5",

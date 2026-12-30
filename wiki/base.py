@@ -7,7 +7,7 @@ lee = lambda n: json.loads((RAIZ / f'datos/{n}.json').read_text(encoding='utf-8'
 HECHIZOS, ARBOLES, OBJ, TXT = lee('hechizos'), lee('arboles'), lee('objetos'), lee('textos')
 HID = {h['id']: h for h in HECHIZOS}
 C = 'cronicas_despertar.'
-ACTUALIZADO = '24 de diciembre de 2026'
+ACTUALIZADO = '30 de diciembre de 2026'
 
 AF = {'fuego': 'Fuego', 'agua': 'Agua', 'tierra': 'Tierra', 'viento': 'Viento', 'rayo': 'Rayo', 'metal': 'Metal', 'naturaleza': 'Naturaleza', 'luz': 'Luz', 'oscuridad': 'Oscuridad', 'espacio': 'Espacio'}
 VENCE = {'agua': ['fuego'], 'fuego': ['viento', 'naturaleza'], 'viento': ['tierra'], 'tierra': ['rayo'], 'rayo': ['agua', 'metal'], 'metal': ['naturaleza'], 'naturaleza': ['tierra'], 'luz': ['oscuridad'], 'oscuridad': ['luz', 'espacio'], 'espacio': ['metal']}
@@ -66,10 +66,15 @@ def runa(a):
     return f'<svg class="runa" viewBox="0 0 5 9" aria-hidden="true">{celdas}</svg>'
 
 
+# Ninguna tecla viene puesta: cada jugador elige las suyas. Aquí se nombra la acción, igual que en el juego.
+ACCION = {'meditar': 'Meditar', 'conjuro_1': 'Conjuro 1', 'conjuro_2': 'Conjuro 2', 'conjuro_3': 'Conjuro 3', 'conjuro_4': 'Conjuro 4', 'panel': 'Panel de conjuros', 'sellos': 'Trazar sellos', 'habilidad': 'Usar habilidad', 'taller': 'Taller de conjuros',
+    'cultivo': 'Menú de cultivo', 'interior': 'Mundo Interior', 'saberes': 'Saberes y encargos', 'impulso': 'Impulso', 'movimiento': 'Movimiento', 'ojo': 'Activar el ojo', 'cambiar_ojo': 'Cambiar de ojo', 'salto': 'Saltar', '1-9': '1 a 9'}
+GASTA = {**{f'conjuro_{n}': 'mana' for n in range(1, 5)}, 'sellos': 'mana', 'ojo': 'mana', 'impulso': 'est', 'salto': 'est', 'movimiento': 'dos'}
+
+
 def tecla(*ks):
-    """Teclas del mod. El color dice qué gastan: maná, estamina, las dos o nada."""
-    gasta = {'Z': 'mana', 'X': 'mana', 'C': 'mana', 'V': 'mana', 'B': 'mana', 'H': 'mana', 'R': 'est', 'Espacio': 'est', 'U': 'dos'}
-    return ' '.join(f'<kbd class="{gasta.get(k, "")}">{k}</kbd>' for k in ks)
+    """La acción, como sale en el juego. El color dice qué gasta: maná, estamina, las dos o nada."""
+    return ' '.join(f'<kbd class="{GASTA.get(k, "")}">{ACCION[k]}</kbd>' for k in ks)
 
 
 def icono(i, clase='icono'):
@@ -105,7 +110,7 @@ def cuadro(cab, filas, nums=(), ids=None):
 # --- Páginas ---
 GRUPOS = [
     ('Empezar', ['primeros-pasos', 'controles', 'camino', 'mensajes']),
-    ('Mecánicas', ['meditar', 'lanzar', 'combate', 'recursos', 'reinos', 'poder', 'afinidades', 'ascension', 'mundo-interior', 'moverse', 'ojos', 'artefactos', 'habilidades', 'taller', 'corrupcion', 'encargos']),
+    ('Mecánicas', ['meditar', 'lanzar', 'combate', 'recursos', 'reinos', 'poder', 'afinidades', 'rueda-del-destino', 'ascension', 'mundo-interior', 'moverse', 'ojos', 'artefactos', 'habilidades', 'taller', 'corrupcion', 'encargos']),
     ('Hechizos', ['hechizos', 'fuego', 'agua', 'tierra', 'viento', 'rayo', 'metal', 'naturaleza', 'luz', 'oscuridad', 'espacio', 'fusiones', 'arboles']),
     ('Mundo y objetos', ['criaturas', 'moradores', 'jefes', 'brechas', 'estructuras', 'lugares', 'objetos', 'runas', 'arcanista']),
     ('Del mod', ['ajustes', 'hoja-de-ruta']),
@@ -186,7 +191,7 @@ def montar():
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <div class="lado">
 <div class="marca"><a href="index.html"{' aria-current="page"' if r == "index" else ""}>Crónicas del Despertar</a><button type="button" class="abre" aria-expanded="false" aria-controls="indice">Índice</button></div>
-<form class="busca" role="search"><label for="q">Buscar en la wiki</label><input id="q" type="search" placeholder="géiser, incienso, N…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hallados" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd><ul id="hallados" role="listbox" aria-label="Resultados" hidden></ul></form>
+<form class="busca" role="search"><label for="q">Buscar en la wiki</label><input id="q" type="search" placeholder="géiser, incienso, ojo…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hallados" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd><ul id="hallados" role="listbox" aria-label="Resultados" hidden></ul></form>
 <nav id="indice" aria-label="Índice de la wiki">{_indice(r)}</nav>
 </div>
 <main id="contenido">

@@ -81,21 +81,20 @@ tbody th{font-weight:700}
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr:target{background:#fff;box-shadow:0 0 0 6px #fff}article:target h3,section:target>h2{text-decoration:underline;text-decoration-thickness:3px}
 
-/* Teclado */
-.teclado{background:var(--pizarra);padding:clamp(.5rem,1.6vw,1.25rem);--k:clamp(1.65rem,4.35vw,3.7rem);width:max-content;max-width:100%}
-.fila{display:flex;gap:calc(var(--k)*.1);margin-bottom:calc(var(--k)*.1)}.fila:last-child{margin-bottom:0}
-.f1{margin-left:calc(var(--k)*.4)}.f2{margin-left:calc(var(--k)*.65)}.f3{margin-left:calc(var(--k)*1.1)}.f4{margin-left:calc(var(--k)*2.8)}
-.t{width:var(--k);height:var(--k);display:grid;place-items:center;font:400 calc(var(--k)*.52)/1 Bloque,monospace;color:#70777b;background:#2e3238;text-decoration:none;flex:none}
-.viva{background:var(--claro);color:var(--tinta);box-shadow:inset 0 calc(var(--k)*-.1) rgb(0 0 0/.24)}
+/* Acciones: cada una es una tecla que pone el jugador */
+.acciones{background:var(--pizarra);color:var(--claro);padding:clamp(.8rem,1.8vw,1.35rem);display:grid;gap:1rem;max-width:44rem}
+.grupo b{display:block;font:400 1.3rem/1 Bloque,monospace;color:var(--gris);margin-bottom:.45rem}.grupo>div{display:flex;flex-wrap:wrap;gap:.5rem}
+.viva{font:400 1.35rem/1 Bloque,monospace;padding:.42em .6em .5em;background:var(--claro);color:var(--tinta);text-decoration:none;box-shadow:inset 0 -4px rgb(0 0 0/.24)}
 .viva.mana{background:var(--mana)}.viva.est{background:var(--est)}.viva.dos{background:linear-gradient(90deg,var(--mana) 50%,var(--est) 50%)}
-.larga{width:calc(var(--k)*5.4)}
-.viva:hover,.viva.sel{box-shadow:none;outline:3px solid #fff;outline-offset:0;transform:translateY(2px)}
+.viva:hover,.viva.sel{box-shadow:none;outline:3px solid #fff;outline-offset:0}
 .viva:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.movs{list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17rem,100%),1fr));gap:1.6rem 1.4rem;max-width:62rem}
+.movs img{display:block;width:100%;height:auto;image-rendering:pixelated}.movs h3{margin:.6rem 0 .3rem}.movs p{margin:0 0 .4em}
 .leyenda{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;font-size:.95rem;margin:.6rem 0 0}
 .leyenda i{display:inline-block;width:.85em;height:.85em;margin-right:.4em;background:var(--claro);box-shadow:0 0 0 1.5px var(--tinta)}
 .leyenda .mana{background:var(--mana)}.leyenda .est{background:var(--est)}.leyenda .dos{background:linear-gradient(90deg,var(--mana) 50%,var(--est) 50%)}
 .portada p{font-size:1.15rem;margin-top:.9rem;max-width:62ch}.portada p+p{margin-top:0}
-.mandos{display:grid;grid-template-columns:max-content minmax(15rem,1fr);gap:2rem 2.5rem;margin-top:1.75rem}
+.mandos{display:grid;grid-template-columns:minmax(0,44rem) minmax(15rem,1fr);gap:2rem 2.5rem;margin-top:1.75rem}
 .visor{align-self:center;min-height:15rem}.mando h2 kbd{margin-right:.2em}.mando h2{margin-bottom:.8rem}
 html:not(.js) .visor{display:none}
 .tecla{border-top:3px solid var(--tinta);padding:1rem 0 .6rem}.tecla h3{margin:0 0 .5rem}.tecla h3 kbd{margin-right:.25em}
@@ -166,7 +165,6 @@ footer p{font-size:.92rem;margin-top:2rem;color:var(--suave)}
  .hechizo,.cosa{grid-template-columns:1fr}.hechizo figure{max-width:13.5rem}
 }
 @media(max-width:44rem){
- .teclado{width:auto;--k:calc((100vw - 3.4rem)/11.4);padding:.6rem .4rem}
  .runas a{padding:.8rem}.runas .runa{height:4.2rem;grid-row:auto}.runas span{grid-column:1/-1;margin-top:.4rem;font-size:.95rem}.runas strong{font-size:1.7rem;align-self:center}
  .regla a{grid-template-columns:2rem 1fr}.regla span{grid-column:2}
  .titulo .runa{height:5.5rem}.titulo{gap:1.1rem}

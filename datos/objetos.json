@@ -47,7 +47,7 @@
   "fragmento_ascension": "Fragmento de Ascensión",
   "fragmento_ascension.desc": "Lo sueltan los jefes. Hace falta para el ritual de Ascensión y las últimas rupturas.",
   "piedra_renacer": "Piedra del Renacer",
-  "piedra_renacer.desc": "Vuelve a tirar tu despertar: afinidad, eco y talento. No se puede deshacer.",
+  "piedra_renacer.desc": "Te da un giro en la Rueda del Destino: una afinidad, un eco y un talento nuevos, y tú decides si te los quedas.",
   "llave_brecha": "Llave de Brecha",
   "llave_brecha.desc": "Abre una Brecha de tu rango donde estés.",
   "grimorio_rayo": "Grimorio de Rayo",
@@ -129,7 +129,10 @@
   "talisman_oscuridad": "Talismán de Oscuridad",
   "anillo_espacio": "Anillo de Espacio",
   "amuleto_espacio": "Amuleto de Espacio",
-  "talisman_espacio": "Talismán de Espacio"
+  "talisman_espacio": "Talismán de Espacio",
+  "cuaderno.de": "Cuaderno de %s",
+  "cuaderno": "Cuaderno del Despertar",
+  "cuaderno.desc": "Lo básico de tu afinidad, tus teclas y quién vence a quién."
  },
  "bloques": {
   "tierra_conjurada": "Tierra conjurada",
@@ -514,6 +517,10 @@
    "cronicas_despertar:lapa_cruda",
    "minecraft:potato",
    "minecraft:carrot"
+  ],
+  "cuaderno": [
+   "minecraft:book",
+   "minecraft:amethyst_shard"
   ],
   "fruto_asado": [
    "cronicas_despertar:fruto_trepadera"
